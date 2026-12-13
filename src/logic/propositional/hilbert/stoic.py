@@ -38,9 +38,9 @@ def prove_mtpor(sys: System) -> Proof:
     (Proof shortened by Andrew Salmon, 11-Jul-2011.)
     """
     lb = ProofBuilder(sys, "mtpor")
-    mtpor_min = lb.hyp("mtpor.min", "-. ph")
-    mtpor_max = lb.hyp("mtpor.max", "( ph \\/ ps )")
-    s1 = lb.ref("s1", "( -. ph -> ps )", mtpor_max, ref="ori", note="ori")
+    mtpor_min = lb.hyp("mtpor.min", "¬ φ")
+    mtpor_max = lb.hyp("mtpor.max", "( φ ∨ ψ )")
+    s1 = lb.ref("s1", "( ¬ φ → ψ )", mtpor_max, ref="ori", note="ori")
     res = lb.mp("res", mtpor_min, s1, "MP mtpor.min, ori(mtpor.max)")
     return lb.build(res)
 
@@ -69,9 +69,9 @@ def prove_stoic1a(sys: System) -> Proof:
     (Contributed by NM, ...)
     """
     lb = ProofBuilder(sys, "stoic1a")
-    h1 = lb.hyp("stoic1.1", r"( ( ph /\ ps ) -> th )")
-    s1 = lb.ref("s1", "( ph -> ( ps -> th ) )", h1, ref="ex", note="ex")
-    res = lb.ref("res", r"( ( ph /\ -. th ) -> -. ps )", s1, ref="con3dimp", note="con3dimp")
+    h1 = lb.hyp("stoic1.1", r"( ( φ ∧ ψ ) → θ )")
+    s1 = lb.ref("s1", "( φ → ( ψ → θ ) )", h1, ref="ex", note="ex")
+    res = lb.ref("res", r"( ( φ ∧ ¬ θ ) → ¬ ψ )", s1, ref="con3dimp", note="con3dimp")
     return lb.build(res)
 
 

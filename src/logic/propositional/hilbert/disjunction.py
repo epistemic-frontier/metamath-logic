@@ -85,14 +85,14 @@ def prove_pm1_5(sys: System) -> Proof:
     Swap the first disjunct with a disjunction of the second and third.
     """
     lb = ProofBuilder(sys, "pm1.5")
-    s1 = lb.ref("s1", r"ph -> ( ph \/ ch )", ref="orc", note="orc")
-    s2 = lb.ref("s2", r"ph -> ( ps \/ ( ph \/ ch ) )", s1, ref="olcd", note="olcd(orc)")
-    s3 = lb.ref("s3", r"ch -> ( ph \/ ch )", ref="olc", note="olc")
+    s1 = lb.ref("s1", r"φ → ( φ ∨ χ )", ref="orc", note="orc")
+    s2 = lb.ref("s2", r"φ → ( ψ ∨ ( φ ∨ χ ) )", s1, ref="olcd", note="olcd(orc)")
+    s3 = lb.ref("s3", r"χ → ( φ ∨ χ )", ref="olc", note="olc")
     s4 = lb.ref(
-        "s4", r"( ps \/ ch ) -> ( ps \/ ( ph \/ ch ) )", s3, ref="orim2i", note="orim2i(olc)"
+        "s4", r"( ψ ∨ χ ) → ( ψ ∨ ( φ ∨ χ ) )", s3, ref="orim2i", note="orim2i(olc)"
     )
     res = lb.ref(
-        "res", r"( ph \/ ( ps \/ ch ) ) -> ( ps \/ ( ph \/ ch ) )", s2, s4, ref="jaoi", note="jaoi"
+        "res", r"( φ ∨ ( ψ ∨ χ ) ) → ( ψ ∨ ( φ ∨ χ ) )", s2, s4, ref="jaoi", note="jaoi"
     )
     return lb.build(res)
 
@@ -106,14 +106,14 @@ def prove_or12(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "or12")
     s1 = lb.ref(
-        "s1", r"( ph \/ ( ps \/ ch ) ) -> ( ps \/ ( ph \/ ch ) )", ref="pm1.5", note="pm1.5"
+        "s1", r"( φ ∨ ( ψ ∨ χ ) ) → ( ψ ∨ ( φ ∨ χ ) )", ref="pm1.5", note="pm1.5"
     )
     s2 = lb.ref(
-        "s2", r"( ps \/ ( ph \/ ch ) ) -> ( ph \/ ( ps \/ ch ) )", ref="pm1.5", note="pm1.5"
+        "s2", r"( ψ ∨ ( φ ∨ χ ) ) → ( φ ∨ ( ψ ∨ χ ) )", ref="pm1.5", note="pm1.5"
     )
     res = lb.ref(
         "res",
-        r"( ( ph \/ ( ps \/ ch ) ) <-> ( ps \/ ( ph \/ ch ) ) )",
+        r"( ( φ ∨ ( ψ ∨ χ ) ) ↔ ( ψ ∨ ( φ ∨ χ ) ) )",
         s1,
         s2,
         ref="impbii",
@@ -128,9 +128,9 @@ def prove_orcom(sys: System) -> Proof:
     Commutative law for disjunction.  (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "orcom")
-    s1 = lb.ref("s1", "( ph ∨ ps ) -> ( ps ∨ ph )", ref="pm1.4", note="pm1.4")
-    s2 = lb.ref("s2", "( ps ∨ ph ) -> ( ph ∨ ps )", ref="pm1.4", note="pm1.4")
-    res = lb.ref("res", "( ( ph ∨ ps ) <-> ( ps ∨ ph ) )", s1, s2, ref="impbii", note="impbii")
+    s1 = lb.ref("s1", "( φ ∨ ψ ) → ( ψ ∨ φ )", ref="pm1.4", note="pm1.4")
+    s2 = lb.ref("s2", "( ψ ∨ φ ) → ( φ ∨ ψ )", ref="pm1.4", note="pm1.4")
+    res = lb.ref("res", "( ( φ ∨ ψ ) ↔ ( ψ ∨ φ ) )", s1, s2, ref="impbii", note="impbii")
     return lb.build(res)
 
 
@@ -140,9 +140,9 @@ def prove_orcomd(sys: System) -> Proof:
     Deduction form of orcom.
     """
     lb = ProofBuilder(sys, "orcomd")
-    h1 = lb.hyp("orcomd.1", "( ph → ( ps ∨ ch ) )")
-    s1 = lb.ref("s1", "( ( ps ∨ ch ) ↔ ( ch ∨ ps ) )", ref="orcom", note="orcom")
-    res = lb.ref("res", "( ph → ( ch ∨ ps ) )", h1, s1, ref="sylib", note="sylib")
+    h1 = lb.hyp("orcomd.1", "( φ → ( ψ ∨ χ ) )")
+    s1 = lb.ref("s1", "( ( ψ ∨ χ ) ↔ ( χ ∨ ψ ) )", ref="orcom", note="orcom")
+    res = lb.ref("res", "( φ → ( χ ∨ ψ ) )", h1, s1, ref="sylib", note="sylib")
     return lb.build(res)
 
 
@@ -347,12 +347,12 @@ def prove_jaodan(sys: System) -> Proof:
     set.mm proof: wo + ex + jaod + imp.
     """
     lb = ProofBuilder(sys, "jaodan")
-    h1 = lb.hyp("jaodan.1", r"( ph /\ ps ) -> ch")
-    h2 = lb.hyp("jaodan.2", r"( ph /\ th ) -> ch")
-    s1 = lb.ref("s1", "ph -> ( ps -> ch )", h1, ref="ex", note="ex(jaodan.1)")
-    s2 = lb.ref("s2", "ph -> ( th -> ch )", h2, ref="ex", note="ex(jaodan.2)")
-    s3 = lb.ref("s3", r"ph -> ( ( ps \/ th ) -> ch )", s1, s2, ref="jaod", note="jaod")
-    res = lb.ref("res", r"( ph /\ ( ps \/ th ) ) -> ch", s3, ref="imp", note="imp")
+    h1 = lb.hyp("jaodan.1", r"( φ ∧ ψ ) → χ")
+    h2 = lb.hyp("jaodan.2", r"( φ ∧ θ ) → χ")
+    s1 = lb.ref("s1", "φ → ( ψ → χ )", h1, ref="ex", note="ex(jaodan.1)")
+    s2 = lb.ref("s2", "φ → ( θ → χ )", h2, ref="ex", note="ex(jaodan.2)")
+    s3 = lb.ref("s3", r"φ → ( ( ψ ∨ θ ) → χ )", s1, s2, ref="jaod", note="jaod")
+    res = lb.ref("res", r"( φ ∧ ( ψ ∨ θ ) ) → χ", s3, ref="imp", note="imp")
     return lb.build(res)
 
 
@@ -364,11 +364,11 @@ def prove_mpjaodan(sys: System) -> Proof:
     set.mm proof: wo + jaodan + mpdan.
     """
     lb = ProofBuilder(sys, "mpjaodan")
-    h1 = lb.hyp("mpjaodan.1", r"( ph /\ ps ) -> ch")
-    h2 = lb.hyp("mpjaodan.2", r"( ph /\ th ) -> ch")
-    h3 = lb.hyp("mpjaodan.3", r"ph -> ( ps \/ th )")
-    s1 = lb.ref("s1", r"( ph /\ ( ps \/ th ) ) -> ch", h1, h2, ref="jaodan", note="jaodan")
-    res = lb.ref("res", "ph -> ch", h3, s1, ref="mpdan", note="mpdan")
+    h1 = lb.hyp("mpjaodan.1", r"( φ ∧ ψ ) → χ")
+    h2 = lb.hyp("mpjaodan.2", r"( φ ∧ θ ) → χ")
+    h3 = lb.hyp("mpjaodan.3", r"φ → ( ψ ∨ θ )")
+    s1 = lb.ref("s1", r"( φ ∧ ( ψ ∨ θ ) ) → χ", h1, h2, ref="jaodan", note="jaodan")
+    res = lb.ref("res", "φ → χ", h3, s1, ref="mpdan", note="mpdan")
 
     return lb.build(res)
 
@@ -487,12 +487,12 @@ def prove_jaoian(sys: System) -> Proof:
     set.mm proof: ex + jaoi + imp.
     """
     lb = ProofBuilder(sys, "jaoian")
-    h1 = lb.hyp("jaoian.1", r"( ph /\ ps ) -> ch")
-    h2 = lb.hyp("jaoian.2", r"( th /\ ps ) -> ch")
-    s1 = lb.ref("s1", "ph -> ( ps -> ch )", h1, ref="ex", note="ex(jaoian.1)")
-    s2 = lb.ref("s2", "th -> ( ps -> ch )", h2, ref="ex", note="ex(jaoian.2)")
-    s3 = lb.ref("s3", r"( ph \/ th ) -> ( ps -> ch )", s1, s2, ref="jaoi", note="jaoi")
-    res = lb.ref("res", r"( ( ph \/ th ) /\ ps ) -> ch", s3, ref="imp", note="imp")
+    h1 = lb.hyp("jaoian.1", r"( φ ∧ ψ ) → χ")
+    h2 = lb.hyp("jaoian.2", r"( θ ∧ ψ ) → χ")
+    s1 = lb.ref("s1", "φ → ( ψ → χ )", h1, ref="ex", note="ex(jaoian.1)")
+    s2 = lb.ref("s2", "θ → ( ψ → χ )", h2, ref="ex", note="ex(jaoian.2)")
+    s3 = lb.ref("s3", r"( φ ∨ θ ) → ( ψ → χ )", s1, s2, ref="jaoi", note="jaoi")
+    res = lb.ref("res", r"( ( φ ∨ θ ) ∧ ψ ) → χ", s3, ref="imp", note="imp")
     return lb.build(res)
 
 
@@ -503,19 +503,19 @@ def prove_ccase(sys: System) -> Proof:
     set.mm proof: jaoian + jaodan.
     """
     lb = ProofBuilder(sys, "ccase")
-    h1 = lb.hyp("ccase.1", r"( ph /\ ps ) -> ta")
-    h2 = lb.hyp("ccase.2", r"( ch /\ ps ) -> ta")
-    h3 = lb.hyp("ccase.3", r"( ph /\ th ) -> ta")
-    h4 = lb.hyp("ccase.4", r"( ch /\ th ) -> ta")
+    h1 = lb.hyp("ccase.1", r"( φ ∧ ψ ) → τ")
+    h2 = lb.hyp("ccase.2", r"( χ ∧ ψ ) → τ")
+    h3 = lb.hyp("ccase.3", r"( φ ∧ θ ) → τ")
+    h4 = lb.hyp("ccase.4", r"( χ ∧ θ ) → τ")
 
     s1 = lb.ref(
-        "s1", r"( ( ph \/ ch ) /\ ps ) -> ta", h1, h2, ref="jaoian", note="jaoian(ccase.1, ccase.2)"
+        "s1", r"( ( φ ∨ χ ) ∧ ψ ) → τ", h1, h2, ref="jaoian", note="jaoian(ccase.1, ccase.2)"
     )
     s2 = lb.ref(
-        "s2", r"( ( ph \/ ch ) /\ th ) -> ta", h3, h4, ref="jaoian", note="jaoian(ccase.3, ccase.4)"
+        "s2", r"( ( φ ∨ χ ) ∧ θ ) → τ", h3, h4, ref="jaoian", note="jaoian(ccase.3, ccase.4)"
     )
     res = lb.ref(
-        "res", r"( ( ph \/ ch ) /\ ( ps \/ th ) ) -> ta", s1, s2, ref="jaodan", note="jaodan"
+        "res", r"( ( φ ∨ χ ) ∧ ( ψ ∨ θ ) ) → τ", s1, s2, ref="jaodan", note="jaodan"
     )
     return lb.build(res)
 
@@ -545,19 +545,19 @@ def prove_ccased(sys: System) -> Proof:
     set.mm proof: com12 + ccase.
     """
     lb = ProofBuilder(sys, "ccased")
-    h1 = lb.hyp("ccased.1", r"ph -> ( ( ps /\ ch ) -> et )")
-    h2 = lb.hyp("ccased.2", r"ph -> ( ( th /\ ch ) -> et )")
-    h3 = lb.hyp("ccased.3", r"ph -> ( ( ps /\ ta ) -> et )")
-    h4 = lb.hyp("ccased.4", r"ph -> ( ( th /\ ta ) -> et )")
+    h1 = lb.hyp("ccased.1", r"φ → ( ( ψ ∧ χ ) → η )")
+    h2 = lb.hyp("ccased.2", r"φ → ( ( θ ∧ χ ) → η )")
+    h3 = lb.hyp("ccased.3", r"φ → ( ( ψ ∧ τ ) → η )")
+    h4 = lb.hyp("ccased.4", r"φ → ( ( θ ∧ τ ) → η )")
 
-    s1 = lb.ref("s1", r"( ps /\ ch ) -> ( ph -> et )", h1, ref="com12", note="com12(ccased.1)")
-    s2 = lb.ref("s2", r"( th /\ ch ) -> ( ph -> et )", h2, ref="com12", note="com12(ccased.2)")
-    s3 = lb.ref("s3", r"( ps /\ ta ) -> ( ph -> et )", h3, ref="com12", note="com12(ccased.3)")
-    s4 = lb.ref("s4", r"( th /\ ta ) -> ( ph -> et )", h4, ref="com12", note="com12(ccased.4)")
+    s1 = lb.ref("s1", r"( ψ ∧ χ ) → ( φ → η )", h1, ref="com12", note="com12(ccased.1)")
+    s2 = lb.ref("s2", r"( θ ∧ χ ) → ( φ → η )", h2, ref="com12", note="com12(ccased.2)")
+    s3 = lb.ref("s3", r"( ψ ∧ τ ) → ( φ → η )", h3, ref="com12", note="com12(ccased.3)")
+    s4 = lb.ref("s4", r"( θ ∧ τ ) → ( φ → η )", h4, ref="com12", note="com12(ccased.4)")
 
     s5 = lb.ref(
         "s5",
-        r"( ( ps \/ th ) /\ ( ch \/ ta ) ) -> ( ph -> et )",
+        r"( ( ψ ∨ θ ) ∧ ( χ ∨ τ ) ) → ( φ → η )",
         s1,
         s2,
         s3,
@@ -567,7 +567,7 @@ def prove_ccased(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        r"ph -> ( ( ( ps \/ th ) /\ ( ch \/ ta ) ) -> et )",
+        r"φ → ( ( ( ψ ∨ θ ) ∧ ( χ ∨ τ ) ) → η )",
         s5,
         ref="com12",
         note="com12(s5)",
@@ -840,9 +840,9 @@ def prove_pm2_41(sys: System) -> Proof:
     set.mm proof: olc + id + jaoi.
     """
     lb = ProofBuilder(sys, "pm2.41")
-    s1 = lb.ref("s1", r"ψ → ( φ \/ ψ )", ref="olc", note="olc")
-    s2 = lb.ref("s2", r"( φ \/ ψ ) → ( φ \/ ψ )", ref="id", note="id")
-    res = lb.ref("res", r"( ψ \/ ( φ \/ ψ ) ) → ( φ \/ ψ )", s1, s2, ref="jaoi", note="jaoi")
+    s1 = lb.ref("s1", r"ψ → ( φ ∨ ψ )", ref="olc", note="olc")
+    s2 = lb.ref("s2", r"( φ ∨ ψ ) → ( φ ∨ ψ )", ref="id", note="id")
+    res = lb.ref("res", r"( ψ ∨ ( φ ∨ ψ ) ) → ( φ ∨ ψ )", s1, s2, ref="jaoi", note="jaoi")
     return lb.build(res)
 
 
@@ -854,7 +854,7 @@ def prove_pm2_07(sys: System) -> Proof:
     set.mm proof: olc.
     """
     lb = ProofBuilder(sys, "pm2.07")
-    res = lb.ref("res", r"( φ → ( φ \/ φ ) )", ref="olc", note="olc")
+    res = lb.ref("res", r"( φ → ( φ ∨ φ ) )", ref="olc", note="olc")
     return lb.build(res)
 
 
@@ -866,9 +866,9 @@ def prove_pm2_3(sys: System) -> Proof:
     set.mm proof: pm1.4 orim2i.
     """
     lb = ProofBuilder(sys, "pm2.3")
-    s1 = lb.ref("s1", r"( ps \/ ch ) -> ( ch \/ ps )", ref="pm1.4", note="pm1.4")
+    s1 = lb.ref("s1", r"( ψ ∨ χ ) → ( χ ∨ ψ )", ref="pm1.4", note="pm1.4")
     res = lb.ref(
-        "res", r"( ph \/ ( ps \/ ch ) ) -> ( ph \/ ( ch \/ ps ) )", s1, ref="orim2i", note="orim2i"
+        "res", r"( φ ∨ ( ψ ∨ χ ) ) → ( φ ∨ ( χ ∨ ψ ) )", s1, ref="orim2i", note="orim2i"
     )
     return lb.build(res)
 
@@ -882,11 +882,11 @@ def prove_pm2_31(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "pm2.31")
     s1 = lb.ref(
-        "s1", r"( ( ph \/ ps ) \/ ch ) <-> ( ph \/ ( ps \/ ch ) )", ref="orass", note="orass"
+        "s1", r"( ( φ ∨ ψ ) ∨ χ ) ↔ ( φ ∨ ( ψ ∨ χ ) )", ref="orass", note="orass"
     )
     res = lb.ref(
         "res",
-        r"( ph \/ ( ps \/ ch ) ) -> ( ( ph \/ ps ) \/ ch )",
+        r"( φ ∨ ( ψ ∨ χ ) ) → ( ( φ ∨ ψ ) ∨ χ )",
         s1,
         ref="biimpri",
         note="biimpri",
@@ -904,10 +904,10 @@ def prove_pm2_32(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "pm2.32")
     s1 = lb.ref(
-        "s1", r"( ( ph \/ ps ) \/ ch ) <-> ( ph \/ ( ps \/ ch ) )", ref="orass", note="orass"
+        "s1", r"( ( φ ∨ ψ ) ∨ χ ) ↔ ( φ ∨ ( ψ ∨ χ ) )", ref="orass", note="orass"
     )
     res = lb.ref(
-        "res", r"( ( ph \/ ps ) \/ ch ) -> ( ph \/ ( ps \/ ch ) )", s1, ref="biimpi", note="biimpi"
+        "res", r"( ( φ ∨ ψ ) ∨ χ ) → ( φ ∨ ( ψ ∨ χ ) )", s1, ref="biimpi", note="biimpi"
     )
 
     return lb.build(res)
@@ -1209,10 +1209,10 @@ def prove_dfor2(sys: System) -> Proof:
     set.mm proof: pm2.62 pm2.68 impbii.
     """
     lb = ProofBuilder(sys, "dfor2")
-    s1 = lb.ref("s1", "( ph ∨ ps ) -> ( ( ph -> ps ) -> ps )", ref="pm2.62", note="pm2.62")
-    s2 = lb.ref("s2", "( ( ph -> ps ) -> ps ) -> ( ph ∨ ps )", ref="pm2.68", note="pm2.68")
+    s1 = lb.ref("s1", "( φ ∨ ψ ) → ( ( φ → ψ ) → ψ )", ref="pm2.62", note="pm2.62")
+    s2 = lb.ref("s2", "( ( φ → ψ ) → ψ ) → ( φ ∨ ψ )", ref="pm2.68", note="pm2.68")
     res = lb.ref(
-        "res", "( ( ph ∨ ps ) <-> ( ( ph -> ps ) -> ps ) )", s1, s2, ref="impbii", note="impbii"
+        "res", "( ( φ ∨ ψ ) ↔ ( ( φ → ψ ) → ψ ) )", s1, s2, ref="impbii", note="impbii"
     )
     return lb.build(res)
 
@@ -1322,14 +1322,14 @@ def prove_pm2_76(sys: System) -> Proof:
     # orimdi: ( ( ph \/ ( ps -> ch ) ) <-> ( ( ph \/ ps ) -> ( ph \/ ch ) ) )
     s1 = lb.ref(
         "s1",
-        r"( ( ph \/ ( ps -> ch ) ) <-> ( ( ph \/ ps ) -> ( ph \/ ch ) ) )",
+        r"( ( φ ∨ ( ψ → χ ) ) ↔ ( ( φ ∨ ψ ) → ( φ ∨ χ ) ) )",
         ref="orimdi",
         note="orimdi",
     )
     # biimpi: forward direction
     res = lb.ref(
         "res",
-        r"( ( ph \/ ( ps -> ch ) ) -> ( ( ph \/ ps ) -> ( ph \/ ch ) ) )",
+        r"( ( φ ∨ ( ψ → χ ) ) → ( ( φ ∨ ψ ) → ( φ ∨ χ ) ) )",
         s1,
         ref="biimpi",
         note="biimpi",
@@ -1400,14 +1400,14 @@ def prove_pm2_85(sys: System) -> Proof:
     # orimdi: ( ( ph \/ ( ps -> ch ) ) <-> ( ( ph \/ ps ) -> ( ph \/ ch ) ) )
     s1 = lb.ref(
         "s1",
-        r"( ( ph \/ ( ps -> ch ) ) <-> ( ( ph \/ ps ) -> ( ph \/ ch ) ) )",
+        r"( ( φ ∨ ( ψ → χ ) ) ↔ ( ( φ ∨ ψ ) → ( φ ∨ χ ) ) )",
         ref="orimdi",
         note="orimdi",
     )
     # biimpri: reverse direction
     res = lb.ref(
         "res",
-        r"( ( ( ph \/ ps ) -> ( ph \/ ch ) ) -> ( ph \/ ( ps -> ch ) ) )",
+        r"( ( ( φ ∨ ψ ) → ( φ ∨ χ ) ) → ( φ ∨ ( ψ → χ ) ) )",
         s1,
         ref="biimpri",
         note="biimpri",
@@ -1531,8 +1531,8 @@ def prove_pm2_1(sys: System) -> Proof:
     set.mm proof: id imori.
     """
     lb = ProofBuilder(sys, "pm2.1")
-    s1 = lb.ref("s1", "( ph -> ph )", ref="id", note="id")
-    res = lb.ref("res", r"( -. ph \/ ph )", s1, ref="imori", note="imori")
+    s1 = lb.ref("s1", "( φ → φ )", ref="id", note="id")
+    res = lb.ref("res", r"( ¬ φ ∨ φ )", s1, ref="imori", note="imori")
     return lb.build(res)
 
 
@@ -1580,12 +1580,12 @@ def prove_pm3_2ni(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "pm3.2ni")
     h1 = lb.hyp("pm3.2ni.1", "¬ φ")
-    h2 = lb.hyp("pm3.2ni.2", "-. ψ")
+    h2 = lb.hyp("pm3.2ni.2", "¬ ψ")
 
     s1 = lb.ref("s1", "φ → φ", ref="id", note="id")
     s2 = lb.ref("s2", "ψ → φ", h2, ref="pm2.21i", note="pm2.21i")
     s3 = lb.ref("s3", "( φ ∨ ψ ) → φ", s1, s2, ref="jaoi", note="jaoi")
-    res = lb.ref("res", "-. ( φ ∨ ψ )", h1, s3, ref="mto", note="mto")
+    res = lb.ref("res", "¬ ( φ ∨ ψ )", h1, s3, ref="mto", note="mto")
     return lb.build(res)
 
 
@@ -1598,13 +1598,13 @@ def prove_3pm3_2ni(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "3pm3.2ni")
     h1 = lb.hyp("3pm3.2ni.1", "¬ φ")
-    h2 = lb.hyp("3pm3.2ni.2", "-. ψ")
-    h3 = lb.hyp("3pm3.2ni.3", "-. χ")
+    h2 = lb.hyp("3pm3.2ni.2", "¬ ψ")
+    h3 = lb.hyp("3pm3.2ni.3", "¬ χ")
 
     # pm3.2ni with ¬ φ and -. ψ
-    s1 = lb.ref("s1", "-. ( φ ∨ ψ )", h1, h2, ref="pm3.2ni", note="pm3.2ni")
+    s1 = lb.ref("s1", "¬ ( φ ∨ ψ )", h1, h2, ref="pm3.2ni", note="pm3.2ni")
     # pm3.2ni with -. ( φ ∨ ψ ) and -. χ
-    s2 = lb.ref("s2", "-. ( ( φ ∨ ψ ) ∨ χ )", s1, h3, ref="pm3.2ni", note="pm3.2ni")
+    s2 = lb.ref("s2", "¬ ( ( φ ∨ ψ ) ∨ χ )", s1, h3, ref="pm3.2ni", note="pm3.2ni")
     # df-3or: ( φ ∨ ψ ∨ χ ) ↔ ( ( φ ∨ ψ ) ∨ χ )
     s3 = lb.ref(
         "s3",
@@ -1613,7 +1613,7 @@ def prove_3pm3_2ni(sys: System) -> Proof:
         note="df-3or",
     )
     # mtbir: -. ( ( φ ∨ ψ ) ∨ χ ) + biconditional → -. ( φ ∨ ψ ∨ χ )
-    res = lb.ref("res", "-. ( φ ∨ ψ ∨ χ )", s2, s3, ref="mtbir", note="mtbir")
+    res = lb.ref("res", "¬ ( φ ∨ ψ ∨ χ )", s2, s3, ref="mtbir", note="mtbir")
     return lb.build(res)
 
 
@@ -1733,7 +1733,7 @@ def prove_pm4_62(sys: System) -> Proof:
     imor with -. ps for ps.
     """
     lb = ProofBuilder(sys, "pm4.62")
-    res = lb.ref("res", r"( ( ph -> -. ps ) <-> ( -. ph \/ -. ps ) )", ref="imor", note="imor")
+    res = lb.ref("res", r"( ( φ → ¬ ψ ) ↔ ( ¬ φ ∨ ¬ ψ ) )", ref="imor", note="imor")
     return lb.build(res)
 
 
@@ -1978,7 +1978,7 @@ def prove_pm5_6(sys: System) -> Proof:
     # impexp: ( ( ( ph /\ -. ps ) -> ch ) <-> ( ph -> ( -. ps -> ch ) ) )
     s1 = lb.ref(
         "s1",
-        r"( ( ( ph /\ -. ps ) -> ch ) <-> ( ph -> ( -. ps -> ch ) ) )",
+        r"( ( ( φ ∧ ¬ ψ ) → χ ) ↔ ( φ → ( ¬ ψ → χ ) ) )",
         ref="impexp",
         note="impexp",
     )
@@ -1986,7 +1986,7 @@ def prove_pm5_6(sys: System) -> Proof:
     # df-or: ( ( ps \/ ch ) <-> ( -. ps -> ch ) )
     s2 = lb.ref(
         "s2",
-        r"( ( ps \/ ch ) <-> ( -. ps -> ch ) )",
+        r"( ( ψ ∨ χ ) ↔ ( ¬ ψ → χ ) )",
         ref="df-or",
         note="df-or",
     )
@@ -1995,7 +1995,7 @@ def prove_pm5_6(sys: System) -> Proof:
     # ( ( ph -> ( ps \/ ch ) ) <-> ( ph -> ( -. ps -> ch ) ) )
     s3 = lb.ref(
         "s3",
-        r"( ( ph -> ( ps \/ ch ) ) <-> ( ph -> ( -. ps -> ch ) ) )",
+        r"( ( φ → ( ψ ∨ χ ) ) ↔ ( φ → ( ¬ ψ → χ ) ) )",
         s2,
         ref="imbi2i",
         note="imbi2i",
@@ -2004,7 +2004,7 @@ def prove_pm5_6(sys: System) -> Proof:
     # bitr4i: combine s1 and s3, both share RHS ( ph -> ( -. ps -> ch ) )
     res = lb.ref(
         "res",
-        r"( ( ( ph /\ -. ps ) -> ch ) <-> ( ph -> ( ps \/ ch ) ) )",
+        r"( ( ( φ ∧ ¬ ψ ) → χ ) ↔ ( φ → ( ψ ∨ χ ) ) )",
         s1,
         s3,
         ref="bitr4i",
@@ -2135,7 +2135,7 @@ def prove_pm5_7(sys: System) -> Proof:
     # orcom: ( ( ph \/ ch ) <-> ( ch \/ ph ) )
     s1 = lb.ref(
         "s1",
-        r"( ( ph \/ ch ) <-> ( ch \/ ph ) )",
+        r"( ( φ ∨ χ ) ↔ ( χ ∨ φ ) )",
         ref="orcom",
         note="orcom",
     )
@@ -2143,7 +2143,7 @@ def prove_pm5_7(sys: System) -> Proof:
     # orcom: ( ( ps \/ ch ) <-> ( ch \/ ps ) )
     s2 = lb.ref(
         "s2",
-        r"( ( ps \/ ch ) <-> ( ch \/ ps ) )",
+        r"( ( ψ ∨ χ ) ↔ ( χ ∨ ψ ) )",
         ref="orcom",
         note="orcom",
     )
@@ -2151,7 +2151,7 @@ def prove_pm5_7(sys: System) -> Proof:
     # bibi12i: from s1 and s2, get the biconditional of biconditionals
     s3 = lb.ref(
         "s3",
-        r"( ( ( ph \/ ch ) <-> ( ps \/ ch ) ) <-> ( ( ch \/ ph ) <-> ( ch \/ ps ) ) )",
+        r"( ( ( φ ∨ χ ) ↔ ( ψ ∨ χ ) ) ↔ ( ( χ ∨ φ ) ↔ ( χ ∨ ψ ) ) )",
         s1,
         s2,
         ref="bibi12i",
@@ -2161,7 +2161,7 @@ def prove_pm5_7(sys: System) -> Proof:
     # orbidi: ( ( ch \/ ( ph <-> ps ) ) <-> ( ( ch \/ ph ) <-> ( ch \/ ps ) ) )
     s4 = lb.ref(
         "s4",
-        r"( ( ch \/ ( ph <-> ps ) ) <-> ( ( ch \/ ph ) <-> ( ch \/ ps ) ) )",
+        r"( ( χ ∨ ( φ ↔ ψ ) ) ↔ ( ( χ ∨ φ ) ↔ ( χ ∨ ψ ) ) )",
         ref="orbidi",
         note="orbidi",
     )
@@ -2169,7 +2169,7 @@ def prove_pm5_7(sys: System) -> Proof:
     # bicomi: reverse s3 to get ( ( ch \/ ph ) <-> ( ch \/ ps ) ) <-> ( ( ph \/ ch ) <-> ( ps \/ ch ) )
     s5 = lb.ref(
         "s5",
-        r"( ( ( ch \/ ph ) <-> ( ch \/ ps ) ) <-> ( ( ph \/ ch ) <-> ( ps \/ ch ) ) )",
+        r"( ( ( χ ∨ φ ) ↔ ( χ ∨ ψ ) ) ↔ ( ( φ ∨ χ ) ↔ ( ψ ∨ χ ) ) )",
         s3,
         ref="bicomi",
         note="bicomi",
@@ -2178,7 +2178,7 @@ def prove_pm5_7(sys: System) -> Proof:
     # bitr2i: from s4 and s5, get the final result
     res = lb.ref(
         "res",
-        r"( ( ( ph \/ ch ) <-> ( ps \/ ch ) ) <-> ( ch \/ ( ph <-> ps ) ) )",
+        r"( ( ( φ ∨ χ ) ↔ ( ψ ∨ χ ) ) ↔ ( χ ∨ ( φ ↔ ψ ) ) )",
         s4,
         s5,
         ref="bitr2i",
@@ -2221,8 +2221,8 @@ def prove_pm5_12(sys: System) -> Proof:
     set.mm proof: pm2.51 orri.
     """
     lb = ProofBuilder(sys, "pm5.12")
-    s1 = lb.ref("s1", "( -. ( φ → ψ ) → ( φ → -. ψ ) )", ref="pm2.51", note="pm2.51")
-    res = lb.ref("res", "( ( φ → ψ ) ∨ ( φ → -. ψ ) )", s1, ref="orri", note="orri")
+    s1 = lb.ref("s1", "( ¬ ( φ → ψ ) → ( φ → ¬ ψ ) )", ref="pm2.51", note="pm2.51")
+    res = lb.ref("res", "( ( φ → ψ ) ∨ ( φ → ¬ ψ ) )", s1, ref="orri", note="orri")
     return lb.build(res)
 
 
@@ -2299,11 +2299,11 @@ def prove_orrd(sys: System) -> Proof:
     set.mm proof: pm2.54 syl.
     """
     lb = ProofBuilder(sys, "orrd")
-    h1 = lb.hyp("orrd.1", "ph -> ( -. ps -> ch )")
+    h1 = lb.hyp("orrd.1", "φ → ( ¬ ψ → χ )")
 
-    s1 = lb.ref("s1", "( ( ps ∨ ch ) <-> ( -. ps -> ch ) )", ref="df-or", note="df-or")
-    s2 = lb.ref("s2", "( -. ps -> ch ) -> ( ps ∨ ch )", s1, ref="biimpri", note="biimpri df-or")
-    res = lb.ref("res", "( ph -> ( ps ∨ ch ) )", h1, s2, ref="syl", note="syl orrd.1, s2")
+    s1 = lb.ref("s1", "( ( ψ ∨ χ ) ↔ ( ¬ ψ → χ ) )", ref="df-or", note="df-or")
+    s2 = lb.ref("s2", "( ¬ ψ → χ ) → ( ψ ∨ χ )", s1, ref="biimpri", note="biimpri df-or")
+    res = lb.ref("res", "( φ → ( ψ ∨ χ ) )", h1, s2, ref="syl", note="syl orrd.1, s2")
     return lb.build(res)
 
 
@@ -2315,8 +2315,8 @@ def prove_orc(sys: System) -> Proof:
     set.mm proof: pm2.24 orrd.
     """
     lb = ProofBuilder(sys, "orc")
-    s1 = lb.ref("s1", "( ph -> ( -. ph -> ps ) )", ref="pm2.24", note="pm2.24")
-    res = lb.ref("res", "( ph -> ( ph ∨ ps ) )", s1, ref="orrd", note="orrd")
+    s1 = lb.ref("s1", "( φ → ( ¬ φ → ψ ) )", ref="pm2.24", note="pm2.24")
+    res = lb.ref("res", "( φ → ( φ ∨ ψ ) )", s1, ref="orrd", note="orrd")
     return lb.build(res)
 
 
@@ -2327,9 +2327,9 @@ def prove_orcd(sys: System) -> Proof:
     set.mm proof: orc syl.
     """
     lb = ProofBuilder(sys, "orcd")
-    h1 = lb.hyp("orcd.1", "( ph -> ps )")
-    s1 = lb.ref("s1", "( ps -> ( ps ∨ ch ) )", ref="orc", note="orc")
-    res = lb.ref("res", "( ph -> ( ps ∨ ch ) )", h1, s1, ref="syl", note="syl orcd.1, s1")
+    h1 = lb.hyp("orcd.1", "( φ → ψ )")
+    s1 = lb.ref("s1", "( ψ → ( ψ ∨ χ ) )", ref="orc", note="orc")
+    res = lb.ref("res", "( φ → ( ψ ∨ χ ) )", h1, s1, ref="syl", note="syl orcd.1, s1")
     return lb.build(res)
 
 
@@ -2341,9 +2341,9 @@ def prove_olcd(sys: System) -> Proof:
     a left-hand disjunct.  set.mm proof: orcd orcomd.
     """
     lb = ProofBuilder(sys, "olcd")
-    h1 = lb.hyp("olcd.1", "( ph -> ps )")
-    s1 = lb.ref("s1", "( ph -> ( ps ∨ ch ) )", h1, ref="orcd", note="orcd")
-    res = lb.ref("res", "( ph -> ( ch ∨ ps ) )", s1, ref="orcomd", note="orcomd")
+    h1 = lb.hyp("olcd.1", "( φ → ψ )")
+    s1 = lb.ref("s1", "( φ → ( ψ ∨ χ ) )", h1, ref="orcd", note="orcd")
+    res = lb.ref("res", "( φ → ( χ ∨ ψ ) )", s1, ref="orcomd", note="orcomd")
     return lb.build(res)
 
 
@@ -2355,9 +2355,9 @@ def prove_biorf(sys: System) -> Proof:
     set.mm proof: olc orel1 impbid2.
     """
     lb = ProofBuilder(sys, "biorf")
-    s1 = lb.ref("s1", "( ps → ( ph ∨ ps ) )", ref="olc", note="olc")
-    s2 = lb.ref("s2", "( -. ph → ( ( ph ∨ ps ) → ps ) )", ref="orel1", note="orel1")
-    res = lb.ref("res", "( -. ph → ( ps ↔ ( ph ∨ ps ) ) )", s1, s2, ref="impbid2", note="impbid2")
+    s1 = lb.ref("s1", "( ψ → ( φ ∨ ψ ) )", ref="olc", note="olc")
+    s2 = lb.ref("s2", "( ¬ φ → ( ( φ ∨ ψ ) → ψ ) )", ref="orel1", note="orel1")
+    res = lb.ref("res", "( ¬ φ → ( ψ ↔ ( φ ∨ ψ ) ) )", s1, s2, ref="impbid2", note="impbid2")
     return lb.build(res)
 
 
@@ -2369,9 +2369,9 @@ def prove_biort(sys: System) -> Proof:
     set.mm proof: id orc 2thd.
     """
     lb = ProofBuilder(sys, "biort")
-    s1 = lb.ref("s1", "( ph -> ph )", ref="id", note="id")
-    s2 = lb.ref("s2", r"( ph -> ( ph \/ ps ) )", ref="orc", note="orc")
-    res = lb.ref("res", r"( ph -> ( ph <-> ( ph \/ ps ) ) )", s1, s2, ref="2thd", note="2thd")
+    s1 = lb.ref("s1", "( φ → φ )", ref="id", note="id")
+    s2 = lb.ref("s2", r"( φ → ( φ ∨ ψ ) )", ref="orc", note="orc")
+    res = lb.ref("res", r"( φ → ( φ ↔ ( φ ∨ ψ ) ) )", s1, s2, ref="2thd", note="2thd")
     return lb.build(res)
 
 
@@ -2383,9 +2383,9 @@ def prove_biortn(sys: System) -> Proof:
     set.mm proof: notnot biorf syl.
     """
     lb = ProofBuilder(sys, "biortn")
-    s1 = lb.ref("s1", "ph -> -. -. ph", ref="notnot", note="notnot")
-    s2 = lb.ref("s2", r"( -. -. ph -> ( ps <-> ( -. ph \/ ps ) ) )", ref="biorf", note="biorf")
-    res = lb.ref("res", r"( ph -> ( ps <-> ( -. ph \/ ps ) ) )", s1, s2, ref="syl", note="syl")
+    s1 = lb.ref("s1", "φ → ¬ ¬ φ", ref="notnot", note="notnot")
+    s2 = lb.ref("s2", r"( ¬ ¬ φ → ( ψ ↔ ( ¬ φ ∨ ψ ) ) )", ref="biorf", note="biorf")
+    res = lb.ref("res", r"( φ → ( ψ ↔ ( ¬ φ ∨ ψ ) ) )", s1, s2, ref="syl", note="syl")
     return lb.build(res)
 
 
@@ -2398,8 +2398,8 @@ def prove_biorfi(sys: System) -> Proof:
     set.mm proof: biorf ax-mp.
     """
     lb = ProofBuilder(sys, "biorfi")
-    h1 = lb.hyp("biorfi.1", "-. ph")
-    s1 = lb.ref("s1", "( -. ph → ( ps ↔ ( ph ∨ ps ) ) )", ref="biorf", note="biorf")
+    h1 = lb.hyp("biorfi.1", "¬ φ")
+    s1 = lb.ref("s1", "( ¬ φ → ( ψ ↔ ( φ ∨ ψ ) ) )", ref="biorf", note="biorf")
     res = lb.mp("res", h1, s1, note="MP biorfi.1, biorf => ax-mp")
     return lb.build(res)
 
@@ -2414,10 +2414,10 @@ def prove_biorfri(sys: System) -> Proof:
     set.mm proof: biorfi orcom bitri.
     """
     lb = ProofBuilder(sys, "biorfri")
-    h1 = lb.hyp("biorfri.1", "-. ph")
-    s1 = lb.ref("s1", r"( ps <-> ( ph \/ ps ) )", h1, ref="biorfi", note="biorfi")
-    s2 = lb.ref("s2", r"( ( ph \/ ps ) <-> ( ps \/ ph ) )", ref="orcom", note="orcom")
-    res = lb.ref("res", r"( ps <-> ( ps \/ ph ) )", s1, s2, ref="bitri", note="bitri")
+    h1 = lb.hyp("biorfri.1", "¬ φ")
+    s1 = lb.ref("s1", r"( ψ ↔ ( φ ∨ ψ ) )", h1, ref="biorfi", note="biorfi")
+    s2 = lb.ref("s2", r"( ( φ ∨ ψ ) ↔ ( ψ ∨ φ ) )", ref="orcom", note="orcom")
+    res = lb.ref("res", r"( ψ ↔ ( ψ ∨ φ ) )", s1, s2, ref="bitri", note="bitri")
     return lb.build(res)
 
 
@@ -2429,26 +2429,26 @@ def prove_biorfriOLD(sys: System) -> Proof:
     set.mm proof: orc pm2.53 mt3i impbii.
     """
     lb = ProofBuilder(sys, "biorfriOLD")
-    h1 = lb.hyp("biorfri.1", "-. ph")
+    h1 = lb.hyp("biorfri.1", "¬ φ")
     # orc: ( ps -> ( ps \/ ph ) )
-    s1 = lb.ref("s1", r"( ps -> ( ps \/ ph ) )", ref="orc", note="orc")
+    s1 = lb.ref("s1", r"( ψ → ( ψ ∨ φ ) )", ref="orc", note="orc")
     df_or = lb.ref(
         "df_or",
-        r"( ( ps \/ ph ) <-> ( -. ps -> ph ) )",
+        r"( ( ψ ∨ φ ) ↔ ( ¬ ψ → φ ) )",
         ref="df-or",
         note="df-or",
     )
     s2 = lb.ref(
         "s2",
-        r"( ( ps \/ ph ) -> ( -. ps -> ph ) )",
+        r"( ( ψ ∨ φ ) → ( ¬ ψ → φ ) )",
         df_or,
         ref="biimpi",
         note="biimpi",
     )
     # mt3i with mt3i.1 = -. ph (h1), mt3i.2 = s2
-    s3 = lb.ref("s3", r"( ( ps \/ ph ) -> ps )", h1, s2, ref="mt3i", note="mt3i")
+    s3 = lb.ref("s3", r"( ( ψ ∨ φ ) → ψ )", h1, s2, ref="mt3i", note="mt3i")
     # impbii with the two directions
-    res = lb.ref("res", r"( ps <-> ( ps \/ ph ) )", s1, s3, ref="impbii", note="impbii")
+    res = lb.ref("res", r"( ψ ↔ ( ψ ∨ φ ) )", s1, s3, ref="impbii", note="impbii")
     return lb.build(res)
 
 
@@ -2460,15 +2460,15 @@ def prove_imor(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "imor")
     # s1: notnotb -> ( ph <-> -. -. ph )
-    s1 = lb.ref("s1", "( ph <-> -. -. ph )", ref="notnotb", note="notnotb")
+    s1 = lb.ref("s1", "( φ ↔ ¬ ¬ φ )", ref="notnotb", note="notnotb")
     # s2: imbi1i(s1) -> ( ( ph -> ps ) <-> ( -. -. ph -> ps ) )
-    s2 = lb.ref("s2", "( ( ph -> ps ) <-> ( -. -. ph -> ps ) )", s1, ref="imbi1i", note="imbi1i")
+    s2 = lb.ref("s2", "( ( φ → ψ ) ↔ ( ¬ ¬ φ → ψ ) )", s1, ref="imbi1i", note="imbi1i")
     # s3: df-or (with -. ph for ph) -> ( ( -. ph \/ ps ) <-> ( -. -. ph -> ps ) )
-    s3 = lb.ref("s3", r"( ( -. ph \/ ps ) <-> ( -. -. ph -> ps ) )", ref="df-or", note="df-or")
+    s3 = lb.ref("s3", r"( ( ¬ φ ∨ ψ ) ↔ ( ¬ ¬ φ → ψ ) )", ref="df-or", note="df-or")
     # s4: bitr4i(s3, s2) -> ( ( -. ph \/ ps ) <-> ( ph -> ps ) )
-    s4 = lb.ref("s4", r"( ( -. ph \/ ps ) <-> ( ph -> ps ) )", s3, s2, ref="bitr4i", note="bitr4i")
+    s4 = lb.ref("s4", r"( ( ¬ φ ∨ ψ ) ↔ ( φ → ψ ) )", s3, s2, ref="bitr4i", note="bitr4i")
     # res: bicomi(s4) -> ( ( ph -> ps ) <-> ( -. ph \/ ps ) )
-    res = lb.ref("res", r"( ( ph -> ps ) <-> ( -. ph \/ ps ) )", s4, ref="bicomi", note="bicomi")
+    res = lb.ref("res", r"( ( φ → ψ ) ↔ ( ¬ φ ∨ ψ ) )", s4, ref="bicomi", note="bicomi")
     return lb.build(res)
 
 
@@ -2479,14 +2479,14 @@ def prove_imori(sys: System) -> Proof:
     set.mm proof: imor mpbi.
     """
     lb = ProofBuilder(sys, "imori")
-    h1 = lb.hyp("imori.1", "( ph -> ps )")
+    h1 = lb.hyp("imori.1", "( φ → ψ )")
     imor_th = lb.ref(
         "imor_th",
-        r"( ( ph -> ps ) <-> ( -. ph \/ ps ) )",
+        r"( ( φ → ψ ) ↔ ( ¬ φ ∨ ψ ) )",
         ref="imor",
         note="imor",
     )
-    res = lb.ref("res", r"( -. ph \/ ps )", h1, imor_th, ref="mpbi", note="mpbi")
+    res = lb.ref("res", r"( ¬ φ ∨ ψ )", h1, imor_th, ref="mpbi", note="mpbi")
     return lb.build(res)
 
 
@@ -2497,14 +2497,14 @@ def prove_imorri(sys: System) -> Proof:
     set.mm proof: imor mpbir.
     """
     lb = ProofBuilder(sys, "imorri")
-    h1 = lb.hyp("imorri.1", r"( -. ph \/ ps )")
+    h1 = lb.hyp("imorri.1", r"( ¬ φ ∨ ψ )")
     imor_th = lb.ref(
         "imor_th",
-        r"( ( ph -> ps ) <-> ( -. ph \/ ps ) )",
+        r"( ( φ → ψ ) ↔ ( ¬ φ ∨ ψ ) )",
         ref="imor",
         note="imor",
     )
-    res = lb.ref("res", "( ph -> ps )", h1, imor_th, ref="mpbir", note="mpbir")
+    res = lb.ref("res", "( φ → ψ )", h1, imor_th, ref="mpbir", note="mpbir")
     return lb.build(res)
 
 
@@ -2515,9 +2515,9 @@ def prove_anmp(sys: System) -> Proof:
     set.mm proof: imorri ax-mp.
     """
     lb = ProofBuilder(sys, "anmp")
-    h1 = lb.hyp("anmp.min", "ph")
-    h2 = lb.hyp("anmp.maj", r"( -. ph \/ ps )")
-    s1 = lb.ref("s1", "( ph -> ps )", h2, ref="imorri", note="imorri")
+    h1 = lb.hyp("anmp.min", "φ")
+    h2 = lb.hyp("anmp.maj", r"( ¬ φ ∨ ψ )")
+    s1 = lb.ref("s1", "( φ → ψ )", h2, ref="imorri", note="imorri")
     res = lb.mp("res", h1, s1, note="MP anmp.min, imorri")
     return lb.build(res)
 
@@ -2529,9 +2529,9 @@ def prove_orcoms(sys: System) -> Proof:
     set.mm proof: pm1.4 syl.
     """
     lb = ProofBuilder(sys, "orcoms")
-    h1 = lb.hyp("orcoms.1", "( ph ∨ ps ) → ch")
-    s1 = lb.ref("s1", "( ps ∨ ph ) → ( ph ∨ ps )", ref="pm1.4", note="pm1.4")
-    res = lb.ref("res", "( ps ∨ ph ) → ch", s1, h1, ref="syl", note="syl(pm1.4, orcoms.1)")
+    h1 = lb.hyp("orcoms.1", "( φ ∨ ψ ) → χ")
+    s1 = lb.ref("s1", "( ψ ∨ φ ) → ( φ ∨ ψ )", ref="pm1.4", note="pm1.4")
+    res = lb.ref("res", "( ψ ∨ φ ) → χ", s1, h1, ref="syl", note="syl(pm1.4, orcoms.1)")
     return lb.build(res)
 
 
@@ -2543,9 +2543,9 @@ def prove_orcs(sys: System) -> Proof:
     set.mm proof: orc syl.
     """
     lb = ProofBuilder(sys, "orcs")
-    h1 = lb.hyp("orcs.1", "( ( ph ∨ ps ) -> ch )")
-    s1 = lb.ref("s1", "( ph -> ( ph ∨ ps ) )", ref="orc", note="orc")
-    res = lb.ref("res", "( ph -> ch )", s1, h1, ref="syl", note="syl orc, orcs.1")
+    h1 = lb.hyp("orcs.1", "( ( φ ∨ ψ ) → χ )")
+    s1 = lb.ref("s1", "( φ → ( φ ∨ ψ ) )", ref="orc", note="orc")
+    res = lb.ref("res", "( φ → χ )", s1, h1, ref="syl", note="syl orc, orcs.1")
     return lb.build(res)
 
 
@@ -2571,12 +2571,12 @@ def prove_orim12i(sys: System) -> Proof:
     set.mm proof: orcd olcd jaoi.
     """
     lb = ProofBuilder(sys, "orim12i")
-    h1 = lb.hyp("orim12i.1", "( ph -> ps )")
-    h2 = lb.hyp("orim12i.2", "( ch -> th )")
+    h1 = lb.hyp("orim12i.1", "( φ → ψ )")
+    h2 = lb.hyp("orim12i.2", "( χ → θ )")
 
-    s1 = lb.ref("s1", "( ph -> ( ps ∨ th ) )", h1, ref="orcd", note="orcd(orim12i.1)")
-    s2 = lb.ref("s2", "( ch -> ( ps ∨ th ) )", h2, ref="olcd", note="olcd(orim12i.2)")
-    res = lb.ref("res", "( ( ph ∨ ch ) -> ( ps ∨ th ) )", s1, s2, ref="jaoi", note="jaoi")
+    s1 = lb.ref("s1", "( φ → ( ψ ∨ θ ) )", h1, ref="orcd", note="orcd(orim12i.1)")
+    s2 = lb.ref("s2", "( χ → ( ψ ∨ θ ) )", h2, ref="olcd", note="olcd(orim12i.2)")
+    res = lb.ref("res", "( ( φ ∨ χ ) → ( ψ ∨ θ ) )", s1, s2, ref="jaoi", note="jaoi")
     return lb.build(res)
 
 
@@ -2589,10 +2589,10 @@ def prove_orim1i(sys: System) -> Proof:
     set.mm proof: id orim12i.
     """
     lb = ProofBuilder(sys, "orim1i")
-    h1 = lb.hyp("orim1i.1", "( ph -> ps )")
+    h1 = lb.hyp("orim1i.1", "( φ → ψ )")
 
-    s1 = lb.ref("s1", "( ch -> ch )", ref="id", note="id")
-    res = lb.ref("res", r"( ( ph \/ ch ) -> ( ps \/ ch ) )", h1, s1, ref="orim12i", note="orim12i")
+    s1 = lb.ref("s1", "( χ → χ )", ref="id", note="id")
+    res = lb.ref("res", r"( ( φ ∨ χ ) → ( ψ ∨ χ ) )", h1, s1, ref="orim12i", note="orim12i")
     return lb.build(res)
 
 
@@ -2605,10 +2605,10 @@ def prove_orim2i(sys: System) -> Proof:
     set.mm proof: id orim12i.
     """
     lb = ProofBuilder(sys, "orim2i")
-    h1 = lb.hyp("orim2i.1", "( ph -> ps )")
+    h1 = lb.hyp("orim2i.1", "( φ → ψ )")
 
-    s1 = lb.ref("s1", "( ch -> ch )", ref="id", note="id")
-    res = lb.ref("res", "( ( ch \\/ ph ) -> ( ch \\/ ps ) )", s1, h1, ref="orim12i", note="orim12i")
+    s1 = lb.ref("s1", "( χ → χ )", ref="id", note="id")
+    res = lb.ref("res", "( ( χ ∨ φ ) → ( χ ∨ ψ ) )", s1, h1, ref="orim12i", note="orim12i")
     return lb.build(res)
 
 
@@ -2623,7 +2623,7 @@ def prove_orimdi(sys: System) -> Proof:
     # ( -. ph -> ( ps -> ch ) ) <-> ( ( -. ph -> ps ) -> ( -. ph -> ch ) )
     s1 = lb.ref(
         "s1",
-        "( ( -. ph -> ( ps -> ch ) ) <-> ( ( -. ph -> ps ) -> ( -. ph -> ch ) ) )",
+        "( ( ¬ φ → ( ψ → χ ) ) ↔ ( ( ¬ φ → ψ ) → ( ¬ φ → χ ) ) )",
         ref="imdi",
         note="imdi",
     )
@@ -2632,7 +2632,7 @@ def prove_orimdi(sys: System) -> Proof:
     # ( ph \/ ( ps -> ch ) ) <-> ( -. ph -> ( ps -> ch ) )
     s2 = lb.ref(
         "s2",
-        r"( ( ph \/ ( ps -> ch ) ) <-> ( -. ph -> ( ps -> ch ) ) )",
+        r"( ( φ ∨ ( ψ → χ ) ) ↔ ( ¬ φ → ( ψ → χ ) ) )",
         ref="df-or",
         note="df-or",
     )
@@ -2641,14 +2641,14 @@ def prove_orimdi(sys: System) -> Proof:
     # ( ph \/ ps ) <-> ( -. ph -> ps )
     s3 = lb.ref(
         "s3",
-        r"( ( ph \/ ps ) <-> ( -. ph -> ps ) )",
+        r"( ( φ ∨ ψ ) ↔ ( ¬ φ → ψ ) )",
         ref="df-or",
         note="df-or",
     )
     # ( ph \/ ch ) <-> ( -. ph -> ch )
     s4 = lb.ref(
         "s4",
-        r"( ( ph \/ ch ) <-> ( -. ph -> ch ) )",
+        r"( ( φ ∨ χ ) ↔ ( ¬ φ → χ ) )",
         ref="df-or",
         note="df-or",
     )
@@ -2657,7 +2657,7 @@ def prove_orimdi(sys: System) -> Proof:
     # ( ( ph \/ ps ) -> ( ph \/ ch ) ) <-> ( ( -. ph -> ps ) -> ( -. ph -> ch ) )
     s5 = lb.ref(
         "s5",
-        r"( ( ( ph \/ ps ) -> ( ph \/ ch ) ) <-> ( ( -. ph -> ps ) -> ( -. ph -> ch ) ) )",
+        r"( ( ( φ ∨ ψ ) → ( φ ∨ χ ) ) ↔ ( ( ¬ φ → ψ ) → ( ¬ φ → χ ) ) )",
         s3,
         s4,
         ref="imbi12i",
@@ -2668,7 +2668,7 @@ def prove_orimdi(sys: System) -> Proof:
     # ( ( ph \/ ( ps -> ch ) ) <-> ( ( ph \/ ps ) -> ( ph \/ ch ) ) )
     res = lb.ref(
         "res",
-        r"( ( ph \/ ( ps -> ch ) ) <-> ( ( ph \/ ps ) -> ( ph \/ ch ) ) )",
+        r"( ( φ ∨ ( ψ → χ ) ) ↔ ( ( φ ∨ ψ ) → ( φ ∨ χ ) ) )",
         s1,
         s2,
         s5,
@@ -2688,22 +2688,22 @@ def prove_orbi2i(sys: System) -> Proof:
     set.mm proof: biimpi orim2i biimpri impbii.
     """
     lb = ProofBuilder(sys, "orbi2i")
-    h1 = lb.hyp("orbi2i.1", "( ph <-> ps )")
+    h1 = lb.hyp("orbi2i.1", "( φ ↔ ψ )")
 
     # biimpi: ( ph <-> ps ) -> ( ph -> ps )
-    s1 = lb.ref("s1", "( ph -> ps )", h1, ref="biimpi", note="biimpi")
+    s1 = lb.ref("s1", "( φ → ψ )", h1, ref="biimpi", note="biimpi")
 
     # orim2i: ( ph -> ps ) -> ( ( ch \\/ ph ) -> ( ch \\/ ps ) )
-    s2 = lb.ref("s2", "( ( ch \\/ ph ) -> ( ch \\/ ps ) )", s1, ref="orim2i", note="orim2i")
+    s2 = lb.ref("s2", "( ( χ ∨ φ ) → ( χ ∨ ψ ) )", s1, ref="orim2i", note="orim2i")
 
     # biimpri: ( ph <-> ps ) -> ( ps -> ph )
-    s3 = lb.ref("s3", "( ps -> ph )", h1, ref="biimpri", note="biimpri")
+    s3 = lb.ref("s3", "( ψ → φ )", h1, ref="biimpri", note="biimpri")
 
     # orim2i: ( ps -> ph ) -> ( ( ch \\/ ps ) -> ( ch \\/ ph ) )
-    s4 = lb.ref("s4", "( ( ch \\/ ps ) -> ( ch \\/ ph ) )", s3, ref="orim2i", note="orim2i")
+    s4 = lb.ref("s4", "( ( χ ∨ ψ ) → ( χ ∨ φ ) )", s3, ref="orim2i", note="orim2i")
 
     # impbii: combine the two directions
-    res = lb.ref("res", "( ( ch \\/ ph ) <-> ( ch \\/ ps ) )", s2, s4, ref="impbii", note="impbii")
+    res = lb.ref("res", "( ( χ ∨ φ ) ↔ ( χ ∨ ψ ) )", s2, s4, ref="impbii", note="impbii")
 
     return lb.build(res)
 
@@ -2718,20 +2718,20 @@ def prove_orbi1i(sys: System) -> Proof:
     set.mm proof: orcom orbi2i 3bitri.
     """
     lb = ProofBuilder(sys, "orbi1i")
-    h1 = lb.hyp("orbi1i.1", "( ph <-> ps )")
+    h1 = lb.hyp("orbi1i.1", "( φ ↔ ψ )")
 
     # orcom: ( ( ph \\/ ch ) <-> ( ch \\/ ph ) )
-    s1 = lb.ref("s1", "( ( ph \\/ ch ) <-> ( ch \\/ ph ) )", ref="orcom", note="orcom")
+    s1 = lb.ref("s1", "( ( φ ∨ χ ) ↔ ( χ ∨ φ ) )", ref="orcom", note="orcom")
 
     # orbi2i: ( ph <-> ps ) -> ( ( ch \\/ ph ) <-> ( ch \\/ ps ) )
-    s2 = lb.ref("s2", "( ( ch \\/ ph ) <-> ( ch \\/ ps ) )", h1, ref="orbi2i", note="orbi2i")
+    s2 = lb.ref("s2", "( ( χ ∨ φ ) ↔ ( χ ∨ ψ ) )", h1, ref="orbi2i", note="orbi2i")
 
     # orcom: ( ( ch \\/ ps ) <-> ( ps \\/ ch ) )
-    s3 = lb.ref("s3", "( ( ch \\/ ps ) <-> ( ps \\/ ch ) )", ref="orcom", note="orcom")
+    s3 = lb.ref("s3", "( ( χ ∨ ψ ) ↔ ( ψ ∨ χ ) )", ref="orcom", note="orcom")
 
     # 3bitri: chain the three biconditionals
     res = lb.ref(
-        "res", "( ( ph \\/ ch ) <-> ( ps \\/ ch ) )", s1, s2, s3, ref="3bitri", note="3bitri"
+        "res", "( ( φ ∨ χ ) ↔ ( ψ ∨ χ ) )", s1, s2, s3, ref="3bitri", note="3bitri"
     )
 
     return lb.build(res)
@@ -2771,17 +2771,17 @@ def prove_orbi12i(sys: System) -> Proof:
     set.mm proof: orbi2i orbi1i bitri.
     """
     lb = ProofBuilder(sys, "orbi12i")
-    h1 = lb.hyp("orbi12i.1", "( ph <-> ps )")
-    h2 = lb.hyp("orbi12i.2", "( ch <-> th )")
+    h1 = lb.hyp("orbi12i.1", "( φ ↔ ψ )")
+    h2 = lb.hyp("orbi12i.2", "( χ ↔ θ )")
 
     # orbi2i: ( ch <-> th ) -> ( ( ph \/ ch ) <-> ( ph \/ th ) )
-    s1 = lb.ref("s1", "( ( ph \\/ ch ) <-> ( ph \\/ th ) )", h2, ref="orbi2i", note="orbi2i")
+    s1 = lb.ref("s1", "( ( φ ∨ χ ) ↔ ( φ ∨ θ ) )", h2, ref="orbi2i", note="orbi2i")
 
     # orbi1i: ( ph <-> ps ) -> ( ( ph \/ th ) <-> ( ps \/ th ) )
-    s2 = lb.ref("s2", "( ( ph \\/ th ) <-> ( ps \\/ th ) )", h1, ref="orbi1i", note="orbi1i")
+    s2 = lb.ref("s2", "( ( φ ∨ θ ) ↔ ( ψ ∨ θ ) )", h1, ref="orbi1i", note="orbi1i")
 
     # bitri: combine the two biconditionals
-    res = lb.ref("res", "( ( ph \\/ ch ) <-> ( ps \\/ th ) )", s1, s2, ref="bitri", note="bitri")
+    res = lb.ref("res", "( ( φ ∨ χ ) ↔ ( ψ ∨ θ ) )", s1, s2, ref="bitri", note="bitri")
 
     return lb.build(res)
 
@@ -2798,7 +2798,7 @@ def prove_orbidi(sys: System) -> Proof:
     # ( -. ph -> ( ps <-> ch ) ) <-> ( ( -. ph -> ps ) <-> ( -. ph -> ch ) )
     s1 = lb.ref(
         "s1",
-        "( ( -. ph -> ( ps <-> ch ) ) <-> ( ( -. ph -> ps ) <-> ( -. ph -> ch ) ) )",
+        "( ( ¬ φ → ( ψ ↔ χ ) ) ↔ ( ( ¬ φ → ψ ) ↔ ( ¬ φ → χ ) ) )",
         ref="pm5.74",
         note="pm5.74",
     )
@@ -2807,7 +2807,7 @@ def prove_orbidi(sys: System) -> Proof:
     # ( ph \/ ( ps <-> ch ) ) <-> ( -. ph -> ( ps <-> ch ) )
     s2 = lb.ref(
         "s2",
-        r"( ( ph \/ ( ps <-> ch ) ) <-> ( -. ph -> ( ps <-> ch ) ) )",
+        r"( ( φ ∨ ( ψ ↔ χ ) ) ↔ ( ¬ φ → ( ψ ↔ χ ) ) )",
         ref="df-or",
         note="df-or",
     )
@@ -2816,14 +2816,14 @@ def prove_orbidi(sys: System) -> Proof:
     # ( ph \/ ps ) <-> ( -. ph -> ps )
     s3 = lb.ref(
         "s3",
-        r"( ( ph \/ ps ) <-> ( -. ph -> ps ) )",
+        r"( ( φ ∨ ψ ) ↔ ( ¬ φ → ψ ) )",
         ref="df-or",
         note="df-or",
     )
     # ( ph \/ ch ) <-> ( -. ph -> ch )
     s4 = lb.ref(
         "s4",
-        r"( ( ph \/ ch ) <-> ( -. ph -> ch ) )",
+        r"( ( φ ∨ χ ) ↔ ( ¬ φ → χ ) )",
         ref="df-or",
         note="df-or",
     )
@@ -2832,7 +2832,7 @@ def prove_orbidi(sys: System) -> Proof:
     # ( ( ph \/ ps ) <-> ( ph \/ ch ) ) <-> ( ( -. ph -> ps ) <-> ( -. ph -> ch ) )
     s5 = lb.ref(
         "s5",
-        r"( ( ( ph \/ ps ) <-> ( ph \/ ch ) ) <-> ( ( -. ph -> ps ) <-> ( -. ph -> ch ) ) )",
+        r"( ( ( φ ∨ ψ ) ↔ ( φ ∨ χ ) ) ↔ ( ( ¬ φ → ψ ) ↔ ( ¬ φ → χ ) ) )",
         s3,
         s4,
         ref="bibi12i",
@@ -2843,7 +2843,7 @@ def prove_orbidi(sys: System) -> Proof:
     # ( ( ph \/ ( ps <-> ch ) ) <-> ( ( ph \/ ps ) <-> ( ph \/ ch ) ) )
     res = lb.ref(
         "res",
-        r"( ( ph \/ ( ps <-> ch ) ) <-> ( ( ph \/ ps ) <-> ( ph \/ ch ) ) )",
+        r"( ( φ ∨ ( ψ ↔ χ ) ) ↔ ( ( φ ∨ ψ ) ↔ ( φ ∨ χ ) ) )",
         s1,
         s2,
         s5,
@@ -2861,32 +2861,32 @@ def prove_pm4_72(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "pm4.72")
     # First direction: ( ph → ps ) → ( ps ↔ ( ph ∨ ps ) )
-    s1 = lb.ref("s1", "( ps → ( ph ∨ ps ) )", ref="olc", note="olc")
+    s1 = lb.ref("s1", "( ψ → ( φ ∨ ψ ) )", ref="olc", note="olc")
     s2 = lb.ref(
         "s2",
-        "( ( ph → ps ) → ( ( ph ∨ ps ) → ps ) )",
+        "( ( φ → ψ ) → ( ( φ ∨ ψ ) → ψ ) )",
         ref="pm2.621",
         note="pm2.621",
     )
     s3 = lb.ref(
         "s3",
-        "( ( ph → ps ) → ( ps ↔ ( ph ∨ ps ) ) )",
+        "( ( φ → ψ ) → ( ψ ↔ ( φ ∨ ψ ) ) )",
         s1,
         s2,
         ref="impbid2",
         note="impbid2",
     )
     # Second direction: ( ps ↔ ( ph ∨ ps ) ) → ( ph → ps )
-    s4 = lb.ref("s4", "( ph → ( ph ∨ ps ) )", ref="orc", note="orc")
+    s4 = lb.ref("s4", "( φ → ( φ ∨ ψ ) )", ref="orc", note="orc")
     s5 = lb.ref(
         "s5",
-        "( ( ps ↔ ( ph ∨ ps ) ) → ( ( ph ∨ ps ) → ps ) )",
+        "( ( ψ ↔ ( φ ∨ ψ ) ) → ( ( φ ∨ ψ ) → ψ ) )",
         ref="biimpr",
         note="biimpr",
     )
     s6 = lb.ref(
         "s6",
-        "( ( ps ↔ ( ph ∨ ps ) ) → ( ph → ps ) )",
+        "( ( ψ ↔ ( φ ∨ ψ ) ) → ( φ → ψ ) )",
         s4,
         s5,
         ref="syl5",
@@ -2895,7 +2895,7 @@ def prove_pm4_72(sys: System) -> Proof:
     # Combine both directions
     res = lb.ref(
         "res",
-        "( ( ph → ps ) ↔ ( ps ↔ ( ph ∨ ps ) ) )",
+        "( ( φ → ψ ) ↔ ( ψ ↔ ( φ ∨ ψ ) ) )",
         s3,
         s6,
         ref="impbii",
@@ -2911,10 +2911,10 @@ def prove_norbi(sys: System) -> Proof:
     set.mm proof: wo orc olc pm5.21ni.
     """
     lb = ProofBuilder(sys, "norbi")
-    s1 = lb.ref("s1", "( ph -> ( ph ∨ ps ) )", ref="orc", note="orc")
-    s2 = lb.ref("s2", "( ps -> ( ph ∨ ps ) )", ref="olc", note="olc(ps, ph)")
+    s1 = lb.ref("s1", "( φ → ( φ ∨ ψ ) )", ref="orc", note="orc")
+    s2 = lb.ref("s2", "( ψ → ( φ ∨ ψ ) )", ref="olc", note="olc(ps, ph)")
     res = lb.ref(
-        "res", "( -. ( ph ∨ ps ) -> ( ph <-> ps ) )", s1, s2, ref="pm5.21ni", note="pm5.21ni"
+        "res", "( ¬ ( φ ∨ ψ ) → ( φ ↔ ψ ) )", s1, s2, ref="pm5.21ni", note="pm5.21ni"
     )
     return lb.build(res)
 
@@ -2926,8 +2926,8 @@ def prove_nbior(sys: System) -> Proof:
     set.mm proof: norbi con1i.
     """
     lb = ProofBuilder(sys, "nbior")
-    s1 = lb.ref("s1", "( -. ( ph ∨ ps ) -> ( ph <-> ps ) )", ref="norbi", note="norbi")
-    res = lb.ref("res", "( -. ( ph <-> ps ) -> ( ph ∨ ps ) )", s1, ref="con1i", note="con1i")
+    s1 = lb.ref("s1", "( ¬ ( φ ∨ ψ ) → ( φ ↔ ψ ) )", ref="norbi", note="norbi")
+    res = lb.ref("res", "( ¬ ( φ ↔ ψ ) → ( φ ∨ ψ ) )", s1, ref="con1i", note="con1i")
     return lb.build(res)
 
 
@@ -2940,25 +2940,25 @@ def prove_oibabs(sys: System) -> Proof:
     lb = ProofBuilder(sys, "oibabs")
 
     # ja.1: ¬ ( ph ∨ ps ) → ( ph <-> ps )  [norbi]
-    s1 = lb.ref("s1", "( -. ( ph ∨ ps ) -> ( ph <-> ps ) )", ref="norbi", note="norbi")
+    s1 = lb.ref("s1", "( ¬ ( φ ∨ ψ ) → ( φ ↔ ψ ) )", ref="norbi", note="norbi")
 
     # ja.2: ( ph <-> ps ) → ( ph <-> ps )  [id]
-    s2 = lb.ref("s2", "( ( ph <-> ps ) -> ( ph <-> ps ) )", ref="id", note="id")
+    s2 = lb.ref("s2", "( ( φ ↔ ψ ) → ( φ ↔ ψ ) )", ref="id", note="id")
 
     # ja: ( ( ph ∨ ps ) → ( ph <-> ps ) ) → ( ph <-> ps )
     s3 = lb.ref(
-        "s3", "( ( ( ph ∨ ps ) -> ( ph <-> ps ) ) -> ( ph <-> ps ) )", s1, s2, ref="ja", note="ja"
+        "s3", "( ( ( φ ∨ ψ ) → ( φ ↔ ψ ) ) → ( φ ↔ ψ ) )", s1, s2, ref="ja", note="ja"
     )
 
     # ax-1: ( ph <-> ps ) → ( ( ph ∨ ps ) → ( ph <-> ps ) )
     s4 = lb.ref(
-        "s4", "( ( ph <-> ps ) -> ( ( ph ∨ ps ) -> ( ph <-> ps ) ) )", ref="ax-1", note="ax-1"
+        "s4", "( ( φ ↔ ψ ) → ( ( φ ∨ ψ ) → ( φ ↔ ψ ) ) )", ref="ax-1", note="ax-1"
     )
 
     # impbii: ( ( ( ph ∨ ps ) → ( ph <-> ps ) ) <-> ( ph <-> ps ) )
     res = lb.ref(
         "res",
-        "( ( ( ph ∨ ps ) -> ( ph <-> ps ) ) <-> ( ph <-> ps ) )",
+        "( ( ( φ ∨ ψ ) → ( φ ↔ ψ ) ) ↔ ( φ ↔ ψ ) )",
         s3,
         s4,
         ref="impbii",
@@ -2976,7 +2976,7 @@ def prove_pm4_25(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "pm4.25")
     s1 = lb.ref("s1", "( φ ∨ φ ) ↔ φ", ref="oridm", note="oridm")
-    res = lb.ref("res", "φ <-> ( φ ∨ φ )", s1, ref="bicomi", note="bicomi")
+    res = lb.ref("res", "φ ↔ ( φ ∨ φ )", s1, ref="bicomi", note="bicomi")
     return lb.build(res)
 
 
@@ -3075,11 +3075,11 @@ def prove_orim12dALT(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "orim12dALT")
-    h1 = lb.hyp("orim12dALT.1", "ph → ( ps → ch )")
-    h2 = lb.hyp("orim12dALT.2", "ph → ( th → ta )")
+    h1 = lb.hyp("orim12dALT.1", "φ → ( ψ → χ )")
+    h2 = lb.hyp("orim12dALT.2", "φ → ( θ → τ )")
     res = lb.ref(
         "res",
-        "ph → ( ( ps ∨ th ) → ( ch ∨ ta ) )",
+        "φ → ( ( ψ ∨ θ ) → ( χ ∨ τ ) )",
         h1,
         h2,
         ref="orim12d",
@@ -3259,10 +3259,10 @@ def prove_rb_ax2(sys: System) -> Proof:
     set.mm proof: pm1.4 con3i con1i orri.
     """
     lb = ProofBuilder(sys, "rb-ax2")
-    s1 = lb.ref("s1", "( ph ∨ ps ) → ( ps ∨ ph )", ref="pm1.4", note="pm1.4")
-    s2 = lb.ref("s2", "¬ ( ps ∨ ph ) → ¬ ( ph ∨ ps )", s1, ref="con3i", note="con3i")
-    s3 = lb.ref("s3", "¬ ¬ ( ph ∨ ps ) → ( ps ∨ ph )", s2, ref="con1i", note="con1i")
-    res = lb.ref("res", "( ¬ ( ph ∨ ps ) ∨ ( ps ∨ ph ) )", s3, ref="orri", note="orri")
+    s1 = lb.ref("s1", "( φ ∨ ψ ) → ( ψ ∨ φ )", ref="pm1.4", note="pm1.4")
+    s2 = lb.ref("s2", "¬ ( ψ ∨ φ ) → ¬ ( φ ∨ ψ )", s1, ref="con3i", note="con3i")
+    s3 = lb.ref("s3", "¬ ¬ ( φ ∨ ψ ) → ( ψ ∨ φ )", s2, ref="con1i", note="con1i")
+    res = lb.ref("res", "( ¬ ( φ ∨ ψ ) ∨ ( ψ ∨ φ ) )", s3, ref="orri", note="orri")
     return lb.build(res)
 
 
@@ -3273,9 +3273,9 @@ def prove_rb_ax3(sys: System) -> Proof:
     set.mm proof: pm2.46 con1i orri.
     """
     lb = ProofBuilder(sys, "rb-ax3")
-    s1 = lb.ref("s1", "¬ ( ps ∨ ph ) → ¬ ph", ref="pm2.46", note="pm2.46")
-    s2 = lb.ref("s2", "¬ ¬ ph → ( ps ∨ ph )", s1, ref="con1i", note="con1i")
-    res = lb.ref("res", "( ¬ ph ∨ ( ps ∨ ph ) )", s2, ref="orri", note="orri")
+    s1 = lb.ref("s1", "¬ ( ψ ∨ φ ) → ¬ φ", ref="pm2.46", note="pm2.46")
+    s2 = lb.ref("s2", "¬ ¬ φ → ( ψ ∨ φ )", s1, ref="con1i", note="con1i")
+    res = lb.ref("res", "( ¬ φ ∨ ( ψ ∨ φ ) )", s2, ref="orri", note="orri")
     return lb.build(res)
 
 
@@ -3989,16 +3989,16 @@ def prove_orass(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "orass")
     s1 = lb.ref(
-        "s1", r"( ( ph \/ ps ) \/ ch ) <-> ( ch \/ ( ph \/ ps ) )", ref="orcom", note="orcom"
+        "s1", r"( ( φ ∨ ψ ) ∨ χ ) ↔ ( χ ∨ ( φ ∨ ψ ) )", ref="orcom", note="orcom"
     )
-    s2 = lb.ref("s2", r"( ch \/ ( ph \/ ps ) ) <-> ( ph \/ ( ch \/ ps ) )", ref="or12", note="or12")
-    s3 = lb.ref("s3", r"( ch \/ ps ) <-> ( ps \/ ch )", ref="orcom", note="orcom")
+    s2 = lb.ref("s2", r"( χ ∨ ( φ ∨ ψ ) ) ↔ ( φ ∨ ( χ ∨ ψ ) )", ref="or12", note="or12")
+    s3 = lb.ref("s3", r"( χ ∨ ψ ) ↔ ( ψ ∨ χ )", ref="orcom", note="orcom")
     s4 = lb.ref(
-        "s4", r"( ph \/ ( ch \/ ps ) ) <-> ( ph \/ ( ps \/ ch ) )", s3, ref="orbi2i", note="orbi2i"
+        "s4", r"( φ ∨ ( χ ∨ ψ ) ) ↔ ( φ ∨ ( ψ ∨ χ ) )", s3, ref="orbi2i", note="orbi2i"
     )
     res = lb.ref(
         "res",
-        r"( ( ph \/ ps ) \/ ch ) <-> ( ph \/ ( ps \/ ch ) )",
+        r"( ( φ ∨ ψ ) ∨ χ ) ↔ ( φ ∨ ( ψ ∨ χ ) )",
         s1,
         s2,
         s4,
@@ -4017,14 +4017,14 @@ def prove_3orass(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "3orass")
     s1 = lb.ref(
-        "s1", r"( ( ph \/ ps \/ ch ) <-> ( ( ph \/ ps ) \/ ch ) )", ref="df-3or", note="df-3or"
+        "s1", r"( ( φ ∨ ψ ∨ χ ) ↔ ( ( φ ∨ ψ ) ∨ χ ) )", ref="df-3or", note="df-3or"
     )
     s2 = lb.ref(
-        "s2", r"( ( ( ph \/ ps ) \/ ch ) <-> ( ph \/ ( ps \/ ch ) ) )", ref="orass", note="orass"
+        "s2", r"( ( ( φ ∨ ψ ) ∨ χ ) ↔ ( φ ∨ ( ψ ∨ χ ) ) )", ref="orass", note="orass"
     )
     res = lb.ref(
         "res",
-        r"( ( ph \/ ps \/ ch ) <-> ( ph \/ ( ps \/ ch ) ) )",
+        r"( ( φ ∨ ψ ∨ χ ) ↔ ( φ ∨ ( ψ ∨ χ ) ) )",
         s1,
         s2,
         ref="bitri",
@@ -4042,22 +4042,22 @@ def prove_3orcoma(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "3orcoma")
     s1 = lb.ref(
-        "s1", r"( ( ph \/ ps \/ ch ) <-> ( ( ph \/ ps ) \/ ch ) )", ref="df-3or", note="df-3or"
+        "s1", r"( ( φ ∨ ψ ∨ χ ) ↔ ( ( φ ∨ ψ ) ∨ χ ) )", ref="df-3or", note="df-3or"
     )
     s2 = lb.ref(
-        "s2", r"( ( ps \/ ph \/ ch ) <-> ( ( ps \/ ph ) \/ ch ) )", ref="df-3or", note="df-3or"
+        "s2", r"( ( ψ ∨ φ ∨ χ ) ↔ ( ( ψ ∨ φ ) ∨ χ ) )", ref="df-3or", note="df-3or"
     )
-    swapped = lb.ref("swapped", r"( ( ph \/ ps ) <-> ( ps \/ ph ) )", ref="orcom", note="orcom")
+    swapped = lb.ref("swapped", r"( ( φ ∨ ψ ) ↔ ( ψ ∨ φ ) )", ref="orcom", note="orcom")
     s3 = lb.ref(
         "s3",
-        r"( ( ( ph \/ ps ) \/ ch ) <-> ( ( ps \/ ph ) \/ ch ) )",
+        r"( ( ( φ ∨ ψ ) ∨ χ ) ↔ ( ( ψ ∨ φ ) ∨ χ ) )",
         swapped,
         ref="orbi1i",
         note="orbi1i",
     )
     res = lb.ref(
         "res",
-        r"( ( ph \/ ps \/ ch ) <-> ( ps \/ ph \/ ch ) )",
+        r"( ( φ ∨ ψ ∨ χ ) ↔ ( ψ ∨ φ ∨ χ ) )",
         s3,
         s1,
         s2,
@@ -4076,11 +4076,11 @@ def prove_3orcomb(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "3orcomb")
     s1 = lb.ref(
-        "s1", r"( ( ph \/ ps \/ ch ) <-> ( ps \/ ph \/ ch ) )", ref="3orcoma", note="3orcoma"
+        "s1", r"( ( φ ∨ ψ ∨ χ ) ↔ ( ψ ∨ φ ∨ χ ) )", ref="3orcoma", note="3orcoma"
     )
-    s2 = lb.ref("s2", r"( ( ps \/ ph \/ ch ) <-> ( ph \/ ch \/ ps ) )", ref="3orrot", note="3orrot")
+    s2 = lb.ref("s2", r"( ( ψ ∨ φ ∨ χ ) ↔ ( φ ∨ χ ∨ ψ ) )", ref="3orrot", note="3orrot")
     res = lb.ref(
-        "res", r"( ( ph \/ ps \/ ch ) <-> ( ph \/ ch \/ ps ) )", s1, s2, ref="bitri", note="bitri"
+        "res", r"( ( φ ∨ ψ ∨ χ ) ↔ ( φ ∨ χ ∨ ψ ) )", s1, s2, ref="bitri", note="bitri"
     )
     return lb.build(res)
 
@@ -4094,17 +4094,17 @@ def prove_3orrot(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "3orrot")
     s1 = lb.ref(
-        "s1", r"( ( ph \/ ps \/ ch ) <-> ( ph \/ ( ps \/ ch ) ) )", ref="3orass", note="3orass"
+        "s1", r"( ( φ ∨ ψ ∨ χ ) ↔ ( φ ∨ ( ψ ∨ χ ) ) )", ref="3orass", note="3orass"
     )
     s2 = lb.ref(
-        "s2", r"( ( ps \/ ch \/ ph ) <-> ( ( ps \/ ch ) \/ ph ) )", ref="df-3or", note="df-3or"
+        "s2", r"( ( ψ ∨ χ ∨ φ ) ↔ ( ( ψ ∨ χ ) ∨ φ ) )", ref="df-3or", note="df-3or"
     )
     s3 = lb.ref(
-        "s3", r"( ( ph \/ ( ps \/ ch ) ) <-> ( ( ps \/ ch ) \/ ph ) )", ref="orcom", note="orcom"
+        "s3", r"( ( φ ∨ ( ψ ∨ χ ) ) ↔ ( ( ψ ∨ χ ) ∨ φ ) )", ref="orcom", note="orcom"
     )
     res = lb.ref(
         "res",
-        r"( ( ph \/ ps \/ ch ) <-> ( ps \/ ch \/ ph ) )",
+        r"( ( φ ∨ ψ ∨ χ ) ↔ ( ψ ∨ χ ∨ φ ) )",
         s3,
         s1,
         s2,
@@ -4212,29 +4212,29 @@ def prove_or4(sys: System) -> Proof:
     lb = ProofBuilder(sys, "or4")
     s1 = lb.ref(
         "s1",
-        r"( ( ( ph \/ ps ) \/ ( ch \/ th ) ) <-> ( ph \/ ( ps \/ ( ch \/ th ) ) ) )",
+        r"( ( ( φ ∨ ψ ) ∨ ( χ ∨ θ ) ) ↔ ( φ ∨ ( ψ ∨ ( χ ∨ θ ) ) ) )",
         ref="orass",
         note="orass",
     )
     s2 = lb.ref(
-        "s2", r"( ( ps \/ ( ch \/ th ) ) <-> ( ch \/ ( ps \/ th ) ) )", ref="or12", note="or12"
+        "s2", r"( ( ψ ∨ ( χ ∨ θ ) ) ↔ ( χ ∨ ( ψ ∨ θ ) ) )", ref="or12", note="or12"
     )
     s3 = lb.ref(
         "s3",
-        r"( ( ph \/ ( ps \/ ( ch \/ th ) ) ) <-> ( ph \/ ( ch \/ ( ps \/ th ) ) ) )",
+        r"( ( φ ∨ ( ψ ∨ ( χ ∨ θ ) ) ) ↔ ( φ ∨ ( χ ∨ ( ψ ∨ θ ) ) ) )",
         s2,
         ref="orbi2i",
         note="orbi2i",
     )
     s4 = lb.ref(
         "s4",
-        r"( ( ( ph \/ ch ) \/ ( ps \/ th ) ) <-> ( ph \/ ( ch \/ ( ps \/ th ) ) ) )",
+        r"( ( ( φ ∨ χ ) ∨ ( ψ ∨ θ ) ) ↔ ( φ ∨ ( χ ∨ ( ψ ∨ θ ) ) ) )",
         ref="orass",
         note="orass",
     )
     res = lb.ref(
         "res",
-        r"( ( ( ph \/ ps ) \/ ( ch \/ th ) ) <-> ( ( ph \/ ch ) \/ ( ps \/ th ) ) )",
+        r"( ( ( φ ∨ ψ ) ∨ ( χ ∨ θ ) ) ↔ ( ( φ ∨ χ ) ∨ ( ψ ∨ θ ) ) )",
         s3,
         s1,
         s4,
@@ -4253,15 +4253,15 @@ def prove_or32(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "or32")
     s1 = lb.ref(
-        "s1", r"( ( ph \/ ps ) \/ ch ) <-> ( ph \/ ( ps \/ ch ) )", ref="orass", note="orass"
+        "s1", r"( ( φ ∨ ψ ) ∨ χ ) ↔ ( φ ∨ ( ψ ∨ χ ) )", ref="orass", note="orass"
     )
-    s2 = lb.ref("s2", r"( ph \/ ( ps \/ ch ) ) <-> ( ps \/ ( ph \/ ch ) )", ref="or12", note="or12")
+    s2 = lb.ref("s2", r"( φ ∨ ( ψ ∨ χ ) ) ↔ ( ψ ∨ ( φ ∨ χ ) )", ref="or12", note="or12")
     s3 = lb.ref(
-        "s3", r"( ps \/ ( ph \/ ch ) ) <-> ( ( ph \/ ch ) \/ ps )", ref="orcom", note="orcom"
+        "s3", r"( ψ ∨ ( φ ∨ χ ) ) ↔ ( ( φ ∨ χ ) ∨ ψ )", ref="orcom", note="orcom"
     )
     res = lb.ref(
         "res",
-        r"( ( ( ph \/ ps ) \/ ch ) <-> ( ( ph \/ ch ) \/ ps ) )",
+        r"( ( ( φ ∨ ψ ) ∨ χ ) ↔ ( ( φ ∨ χ ) ∨ ψ ) )",
         s1,
         s2,
         s3,
@@ -4281,21 +4281,21 @@ def prove_or42(sys: System) -> Proof:
     lb = ProofBuilder(sys, "or42")
     s1 = lb.ref(
         "s1",
-        r"( ( ( ph \/ ps ) \/ ( ch \/ th ) ) <-> ( ( ph \/ ch ) \/ ( ps \/ th ) ) )",
+        r"( ( ( φ ∨ ψ ) ∨ ( χ ∨ θ ) ) ↔ ( ( φ ∨ χ ) ∨ ( ψ ∨ θ ) ) )",
         ref="or4",
         note="or4",
     )
-    s2 = lb.ref("s2", r"( ( ps \/ th ) <-> ( th \/ ps ) )", ref="orcom", note="orcom")
+    s2 = lb.ref("s2", r"( ( ψ ∨ θ ) ↔ ( θ ∨ ψ ) )", ref="orcom", note="orcom")
     s3 = lb.ref(
         "s3",
-        r"( ( ( ph \/ ch ) \/ ( ps \/ th ) ) <-> ( ( ph \/ ch ) \/ ( th \/ ps ) ) )",
+        r"( ( ( φ ∨ χ ) ∨ ( ψ ∨ θ ) ) ↔ ( ( φ ∨ χ ) ∨ ( θ ∨ ψ ) ) )",
         s2,
         ref="orbi2i",
         note="orbi2i",
     )
     res = lb.ref(
         "res",
-        r"( ( ( ph \/ ps ) \/ ( ch \/ th ) ) <-> ( ( ph \/ ch ) \/ ( th \/ ps ) ) )",
+        r"( ( ( φ ∨ ψ ) ∨ ( χ ∨ θ ) ) ↔ ( ( φ ∨ χ ) ∨ ( θ ∨ ψ ) ) )",
         s1,
         s3,
         ref="bitri",
@@ -4311,23 +4311,23 @@ def prove_orordi(sys: System) -> Proof:
     set.mm proof: oridm orbi1i or4 bitr3i.
     """
     lb = ProofBuilder(sys, "orordi")
-    s1 = lb.ref("s1", r"( ( ph \/ ph ) <-> ph )", ref="oridm", note="oridm")
+    s1 = lb.ref("s1", r"( ( φ ∨ φ ) ↔ φ )", ref="oridm", note="oridm")
     s2 = lb.ref(
         "s2",
-        r"( ( ( ph \/ ph ) \/ ( ps \/ ch ) ) <-> ( ph \/ ( ps \/ ch ) ) )",
+        r"( ( ( φ ∨ φ ) ∨ ( ψ ∨ χ ) ) ↔ ( φ ∨ ( ψ ∨ χ ) ) )",
         s1,
         ref="orbi1i",
         note="orbi1i",
     )
     s3 = lb.ref(
         "s3",
-        r"( ( ( ph \/ ph ) \/ ( ps \/ ch ) ) <-> ( ( ph \/ ps ) \/ ( ph \/ ch ) ) )",
+        r"( ( ( φ ∨ φ ) ∨ ( ψ ∨ χ ) ) ↔ ( ( φ ∨ ψ ) ∨ ( φ ∨ χ ) ) )",
         ref="or4",
         note="or4",
     )
     res = lb.ref(
         "res",
-        r"( ( ph \/ ( ps \/ ch ) ) <-> ( ( ph \/ ps ) \/ ( ph \/ ch ) ) )",
+        r"( ( φ ∨ ( ψ ∨ χ ) ) ↔ ( ( φ ∨ ψ ) ∨ ( φ ∨ χ ) ) )",
         s2,
         s3,
         ref="bitr3i",
@@ -4477,11 +4477,11 @@ def prove_3mix1(sys: System) -> Proof:
     set.mm proof: orc 3orass sylibr.
     """
     lb = ProofBuilder(sys, "3mix1")
-    s1 = lb.ref("s1", r"( ph -> ( ph \/ ( ps \/ ch ) ) )", ref="orc", note="orc")
+    s1 = lb.ref("s1", r"( φ → ( φ ∨ ( ψ ∨ χ ) ) )", ref="orc", note="orc")
     s2 = lb.ref(
-        "s2", r"( ( ph \/ ps \/ ch ) <-> ( ph \/ ( ps \/ ch ) ) )", ref="3orass", note="3orass"
+        "s2", r"( ( φ ∨ ψ ∨ χ ) ↔ ( φ ∨ ( ψ ∨ χ ) ) )", ref="3orass", note="3orass"
     )
-    res = lb.ref("res", r"( ph -> ( ph \/ ps \/ ch ) )", s1, s2, ref="sylibr", note="sylibr")
+    res = lb.ref("res", r"( φ → ( φ ∨ ψ ∨ χ ) )", s1, s2, ref="sylibr", note="sylibr")
     return lb.build(res)
 
 
@@ -4492,9 +4492,9 @@ def prove_3mix1d(sys: System) -> Proof:
     set.mm proof: w3o 3mix1 syl.
     """
     lb = ProofBuilder(sys, "3mix1d")
-    h1 = lb.hyp("3mix1d.1", "( ph -> ps )")
-    s1 = lb.ref("s1", r"( ps -> ( ps \/ ch \/ th ) )", ref="3mix1", note="3mix1")
-    res = lb.ref("res", r"( ph -> ( ps \/ ch \/ th ) )", h1, s1, ref="syl", note="syl 3mix1d.1, s1")
+    h1 = lb.hyp("3mix1d.1", "( φ → ψ )")
+    s1 = lb.ref("s1", r"( ψ → ( ψ ∨ χ ∨ θ ) )", ref="3mix1", note="3mix1")
+    res = lb.ref("res", r"( φ → ( ψ ∨ χ ∨ θ ) )", h1, s1, ref="syl", note="syl 3mix1d.1, s1")
     return lb.build(res)
 
 
@@ -4505,8 +4505,8 @@ def prove_3mix1i(sys: System) -> Proof:
     set.mm proof: w3o 3mix1 ax-mp.
     """
     lb = ProofBuilder(sys, "3mix1i")
-    h1 = lb.hyp("3mixi.1", "ph")
-    s1 = lb.ref("s1", r"( ph -> ( ph \/ ps \/ ch ) )", ref="3mix1", note="3mix1")
+    h1 = lb.hyp("3mixi.1", "φ")
+    s1 = lb.ref("s1", r"( φ → ( φ ∨ ψ ∨ χ ) )", ref="3mix1", note="3mix1")
     res = lb.mp("res", h1, s1, note="MP 3mixi.1, 3mix1 => ax-mp")
     return lb.build(res)
 
@@ -4518,9 +4518,9 @@ def prove_3mix2(sys: System) -> Proof:
     set.mm proof: 3mix1 3orrot sylibr.
     """
     lb = ProofBuilder(sys, "3mix2")
-    s1 = lb.ref("s1", r"( ph -> ( ph \/ ch \/ ps ) )", ref="3mix1", note="3mix1")
-    s2 = lb.ref("s2", r"( ( ps \/ ph \/ ch ) <-> ( ph \/ ch \/ ps ) )", ref="3orrot", note="3orrot")
-    res = lb.ref("res", r"( ph -> ( ps \/ ph \/ ch ) )", s1, s2, ref="sylibr", note="sylibr")
+    s1 = lb.ref("s1", r"( φ → ( φ ∨ χ ∨ ψ ) )", ref="3mix1", note="3mix1")
+    s2 = lb.ref("s2", r"( ( ψ ∨ φ ∨ χ ) ↔ ( φ ∨ χ ∨ ψ ) )", ref="3orrot", note="3orrot")
+    res = lb.ref("res", r"( φ → ( ψ ∨ φ ∨ χ ) )", s1, s2, ref="sylibr", note="sylibr")
     return lb.build(res)
 
 
@@ -4531,8 +4531,8 @@ def prove_3mix2i(sys: System) -> Proof:
     set.mm proof: w3o 3mix2 ax-mp.
     """
     lb = ProofBuilder(sys, "3mix2i")
-    h1 = lb.hyp("3mixi.1", "ph")
-    s1 = lb.ref("s1", r"( ph -> ( ps \/ ph \/ ch ) )", ref="3mix2", note="3mix2")
+    h1 = lb.hyp("3mixi.1", "φ")
+    s1 = lb.ref("s1", r"( φ → ( ψ ∨ φ ∨ χ ) )", ref="3mix2", note="3mix2")
     res = lb.mp("res", h1, s1, note="MP 3mixi.1, 3mix2 => ax-mp")
     return lb.build(res)
 
@@ -4544,9 +4544,9 @@ def prove_3mix2d(sys: System) -> Proof:
     set.mm proof: w3o 3mix2 syl.
     """
     lb = ProofBuilder(sys, "3mix2d")
-    h1 = lb.hyp("3mix2d.1", "( ph -> ps )")
-    s1 = lb.ref("s1", r"( ps -> ( ch \/ ps \/ th ) )", ref="3mix2", note="3mix2")
-    res = lb.ref("res", r"( ph -> ( ch \/ ps \/ th ) )", h1, s1, ref="syl", note="syl 3mix2d.1, s1")
+    h1 = lb.hyp("3mix2d.1", "( φ → ψ )")
+    s1 = lb.ref("s1", r"( ψ → ( χ ∨ ψ ∨ θ ) )", ref="3mix2", note="3mix2")
+    res = lb.ref("res", r"( φ → ( χ ∨ ψ ∨ θ ) )", h1, s1, ref="syl", note="syl 3mix2d.1, s1")
     return lb.build(res)
 
 
@@ -4557,9 +4557,9 @@ def prove_3mix3(sys: System) -> Proof:
     set.mm proof: 3mix1 3orrot sylib.
     """
     lb = ProofBuilder(sys, "3mix3")
-    s1 = lb.ref("s1", r"( ph -> ( ph \/ ps \/ ch ) )", ref="3mix1", note="3mix1")
-    s2 = lb.ref("s2", r"( ( ph \/ ps \/ ch ) <-> ( ps \/ ch \/ ph ) )", ref="3orrot", note="3orrot")
-    res = lb.ref("res", r"( ph -> ( ps \/ ch \/ ph ) )", s1, s2, ref="sylib", note="sylib")
+    s1 = lb.ref("s1", r"( φ → ( φ ∨ ψ ∨ χ ) )", ref="3mix1", note="3mix1")
+    s2 = lb.ref("s2", r"( ( φ ∨ ψ ∨ χ ) ↔ ( ψ ∨ χ ∨ φ ) )", ref="3orrot", note="3orrot")
+    res = lb.ref("res", r"( φ → ( ψ ∨ χ ∨ φ ) )", s1, s2, ref="sylib", note="sylib")
     return lb.build(res)
 
 
@@ -4570,9 +4570,9 @@ def prove_3mix3d(sys: System) -> Proof:
     set.mm proof: w3o 3mix3 syl.
     """
     lb = ProofBuilder(sys, "3mix3d")
-    h1 = lb.hyp("3mix3d.1", "( ph -> ps )")
-    s1 = lb.ref("s1", r"( ps -> ( ch \/ th \/ ps ) )", ref="3mix3", note="3mix3")
-    res = lb.ref("res", r"( ph -> ( ch \/ th \/ ps ) )", h1, s1, ref="syl", note="syl 3mix3d.1, s1")
+    h1 = lb.hyp("3mix3d.1", "( φ → ψ )")
+    s1 = lb.ref("s1", r"( ψ → ( χ ∨ θ ∨ ψ ) )", ref="3mix3", note="3mix3")
+    res = lb.ref("res", r"( φ → ( χ ∨ θ ∨ ψ ) )", h1, s1, ref="syl", note="syl 3mix3d.1, s1")
     return lb.build(res)
 
 
@@ -4583,8 +4583,8 @@ def prove_3mix3i(sys: System) -> Proof:
     set.mm proof: w3o 3mix3 ax-mp.
     """
     lb = ProofBuilder(sys, "3mix3i")
-    h1 = lb.hyp("3mixi.1", "ph")
-    s1 = lb.ref("s1", r"( ph -> ( ps \/ ch \/ ph ) )", ref="3mix3", note="3mix3")
+    h1 = lb.hyp("3mixi.1", "φ")
+    s1 = lb.ref("s1", r"( φ → ( ψ ∨ χ ∨ φ ) )", ref="3mix3", note="3mix3")
     res = lb.mp("res", h1, s1, note="MP 3mixi.1, 3mix3 => ax-mp")
     return lb.build(res)
 
@@ -4596,7 +4596,7 @@ def prove_pm5_14(sys: System) -> Proof:
     set.mm proof: pm2.521g orri.
     """
     lb = ProofBuilder(sys, "pm5.14")
-    s1 = lb.ref("s1", "( -. ( φ → ψ ) → ( ψ → χ ) )", ref="pm2.521g", note="pm2.521g")
+    s1 = lb.ref("s1", "( ¬ ( φ → ψ ) → ( ψ → χ ) )", ref="pm2.521g", note="pm2.521g")
     res = lb.ref("res", "( ( φ → ψ ) ∨ ( ψ → χ ) )", s1, ref="orri", note="orri")
     return lb.build(res)
 
@@ -4707,12 +4707,12 @@ def prove_pm5_55(sys: System) -> Proof:
     lb = ProofBuilder(sys, "pm5.55")
 
     # biort: ( ph -> ( ph <-> ( ph \/ ps ) ) )
-    s1 = lb.ref("s1", r"( ph -> ( ph <-> ( ph \/ ps ) ) )", ref="biort", note="biort")
+    s1 = lb.ref("s1", r"( φ → ( φ ↔ ( φ ∨ ψ ) ) )", ref="biort", note="biort")
 
     # bicomd: ( ph -> ( ( ph \/ ps ) <-> ph ) )
     s2 = lb.ref(
         "s2",
-        r"( ph -> ( ( ph \/ ps ) <-> ph ) )",
+        r"( φ → ( ( φ ∨ ψ ) ↔ φ ) )",
         s1,
         ref="bicomd",
         note="bicomd",
@@ -4721,7 +4721,7 @@ def prove_pm5_55(sys: System) -> Proof:
     # biorf: ( -. ph -> ( ps <-> ( ph \/ ps ) ) )
     s3 = lb.ref(
         "s3",
-        r"( -. ph -> ( ps <-> ( ph \/ ps ) ) )",
+        r"( ¬ φ → ( ψ ↔ ( φ ∨ ψ ) ) )",
         ref="biorf",
         note="biorf",
     )
@@ -4729,7 +4729,7 @@ def prove_pm5_55(sys: System) -> Proof:
     # bicomd: ( -. ph -> ( ( ph \/ ps ) <-> ps ) )
     s4 = lb.ref(
         "s4",
-        r"( -. ph -> ( ( ph \/ ps ) <-> ps ) )",
+        r"( ¬ φ → ( ( φ ∨ ψ ) ↔ ψ ) )",
         s3,
         ref="bicomd",
         note="bicomd",
@@ -4738,7 +4738,7 @@ def prove_pm5_55(sys: System) -> Proof:
     # nsyl5: ( -. ( ( ph \/ ps ) <-> ph ) -> ( ( ph \/ ps ) <-> ps ) )
     s5 = lb.ref(
         "s5",
-        r"( -. ( ( ph \/ ps ) <-> ph ) -> ( ( ph \/ ps ) <-> ps ) )",
+        r"( ¬ ( ( φ ∨ ψ ) ↔ φ ) → ( ( φ ∨ ψ ) ↔ ψ ) )",
         s2,
         s4,
         ref="nsyl5",
@@ -4748,7 +4748,7 @@ def prove_pm5_55(sys: System) -> Proof:
     # orri: ( ( ( ph \/ ps ) <-> ph ) \/ ( ( ph \/ ps ) <-> ps ) )
     res = lb.ref(
         "res",
-        r"( ( ( ph \/ ps ) <-> ph ) \/ ( ( ph \/ ps ) <-> ps ) )",
+        r"( ( ( φ ∨ ψ ) ↔ φ ) ∨ ( ( φ ∨ ψ ) ↔ ψ ) )",
         s5,
         ref="orri",
         note="orri",
@@ -4770,7 +4770,7 @@ def prove_imimorb(sys: System) -> Proof:
     # ( ( ps -> ch ) -> ( ph -> ch ) ) <-> ( ph -> ( ( ps -> ch ) -> ch ) )
     s1 = lb.ref(
         "s1",
-        r"( ( ps -> ch ) -> ( ph -> ch ) ) <-> ( ph -> ( ( ps -> ch ) -> ch ) )",
+        r"( ( ψ → χ ) → ( φ → χ ) ) ↔ ( φ → ( ( ψ → χ ) → χ ) )",
         ref="bi2.04",
         note="bi2.04",
     )
@@ -4779,7 +4779,7 @@ def prove_imimorb(sys: System) -> Proof:
     # ( ps \/ ch ) <-> ( ( ps -> ch ) -> ch )
     s2 = lb.ref(
         "s2",
-        r"( ps \/ ch ) <-> ( ( ps -> ch ) -> ch )",
+        r"( ψ ∨ χ ) ↔ ( ( ψ → χ ) → χ )",
         ref="dfor2",
         note="dfor2",
     )
@@ -4788,7 +4788,7 @@ def prove_imimorb(sys: System) -> Proof:
     # ( ph -> ( ps \/ ch ) ) <-> ( ph -> ( ( ps -> ch ) -> ch ) )
     s3 = lb.ref(
         "s3",
-        r"( ph -> ( ps \/ ch ) ) <-> ( ph -> ( ( ps -> ch ) -> ch ) )",
+        r"( φ → ( ψ ∨ χ ) ) ↔ ( φ → ( ( ψ → χ ) → χ ) )",
         s2,
         ref="imbi2i",
         note="imbi2i",
@@ -4797,7 +4797,7 @@ def prove_imimorb(sys: System) -> Proof:
     # bitr4i: combine s1 and s3, both share RHS ( ph -> ( ( ps -> ch ) -> ch ) )
     res = lb.ref(
         "res",
-        r"( ( ps -> ch ) -> ( ph -> ch ) ) <-> ( ph -> ( ps \/ ch ) )",
+        r"( ( ψ → χ ) → ( φ → χ ) ) ↔ ( φ → ( ψ ∨ χ ) )",
         s1,
         s3,
         ref="bitr4i",
@@ -4813,12 +4813,12 @@ def prove_3bior1fd(sys: System) -> Proof:
     set.mm proof: biorf syl 3orass bitr4di.
     """
     lb = ProofBuilder(sys, "3bior1fd")
-    h1 = lb.hyp("3biorfd.1", r"( ph -> -. th )")
+    h1 = lb.hyp("3biorfd.1", r"( φ → ¬ θ )")
 
     # biorf: ( -. th -> ( ( ch \/ ps ) <-> ( th \/ ( ch \/ ps ) ) ) )
     s1 = lb.ref(
         "s1",
-        r"( -. th -> ( ( ch \/ ps ) <-> ( th \/ ( ch \/ ps ) ) ) )",
+        r"( ¬ θ → ( ( χ ∨ ψ ) ↔ ( θ ∨ ( χ ∨ ψ ) ) ) )",
         ref="biorf",
         note="biorf",
     )
@@ -4826,7 +4826,7 @@ def prove_3bior1fd(sys: System) -> Proof:
     # syl: ( ph -> ( ( ch \/ ps ) <-> ( th \/ ( ch \/ ps ) ) ) )
     s2 = lb.ref(
         "s2",
-        r"( ph -> ( ( ch \/ ps ) <-> ( th \/ ( ch \/ ps ) ) ) )",
+        r"( φ → ( ( χ ∨ ψ ) ↔ ( θ ∨ ( χ ∨ ψ ) ) ) )",
         h1,
         s1,
         ref="syl",
@@ -4836,7 +4836,7 @@ def prove_3bior1fd(sys: System) -> Proof:
     # 3orass: ( ( th \/ ch \/ ps ) <-> ( th \/ ( ch \/ ps ) ) )
     s3 = lb.ref(
         "s3",
-        r"( ( th \/ ch \/ ps ) <-> ( th \/ ( ch \/ ps ) ) )",
+        r"( ( θ ∨ χ ∨ ψ ) ↔ ( θ ∨ ( χ ∨ ψ ) ) )",
         ref="3orass",
         note="3orass",
     )
@@ -4844,7 +4844,7 @@ def prove_3bior1fd(sys: System) -> Proof:
     # bitr4di: ( ph -> ( ( ch \/ ps ) <-> ( th \/ ch \/ ps ) ) )
     res = lb.ref(
         "res",
-        r"( ph -> ( ( ch \/ ps ) <-> ( th \/ ch \/ ps ) ) )",
+        r"( φ → ( ( χ ∨ ψ ) ↔ ( θ ∨ χ ∨ ψ ) ) )",
         s2,
         s3,
         ref="bitr4di",
@@ -4893,13 +4893,13 @@ def prove_3bior2fd(sys: System) -> Proof:
     set.mm proof: biorf syl 3bior1fd bitrd.
     """
     lb = ProofBuilder(sys, "3bior2fd")
-    h1 = lb.hyp("3biorfd.1", r"( ph -> -. th )")
-    h2 = lb.hyp("3biorfd.2", r"( ph -> -. ch )")
+    h1 = lb.hyp("3biorfd.1", r"( φ → ¬ θ )")
+    h2 = lb.hyp("3biorfd.2", r"( φ → ¬ χ )")
 
     # biorf: ( -. ch -> ( ps <-> ( ch \/ ps ) ) )
     s1 = lb.ref(
         "s1",
-        r"( -. ch -> ( ps <-> ( ch \/ ps ) ) )",
+        r"( ¬ χ → ( ψ ↔ ( χ ∨ ψ ) ) )",
         ref="biorf",
         note="biorf",
     )
@@ -4907,7 +4907,7 @@ def prove_3bior2fd(sys: System) -> Proof:
     # syl: ( ph -> ( ps <-> ( ch \/ ps ) ) )
     s2 = lb.ref(
         "s2",
-        r"( ph -> ( ps <-> ( ch \/ ps ) ) )",
+        r"( φ → ( ψ ↔ ( χ ∨ ψ ) ) )",
         h2,
         s1,
         ref="syl",
@@ -4917,7 +4917,7 @@ def prove_3bior2fd(sys: System) -> Proof:
     # 3bior1fd: ( ph -> ( ( ch \/ ps ) <-> ( th \/ ch \/ ps ) ) )
     s3 = lb.ref(
         "s3",
-        r"( ph -> ( ( ch \/ ps ) <-> ( th \/ ch \/ ps ) ) )",
+        r"( φ → ( ( χ ∨ ψ ) ↔ ( θ ∨ χ ∨ ψ ) ) )",
         h1,
         ref="3bior1fd",
         note="3bior1fd",
@@ -4926,7 +4926,7 @@ def prove_3bior2fd(sys: System) -> Proof:
     # bitrd: ( ph -> ( ps <-> ( th \/ ch \/ ps ) ) )
     res = lb.ref(
         "res",
-        r"( ph -> ( ps <-> ( th \/ ch \/ ps ) ) )",
+        r"( φ → ( ψ ↔ ( θ ∨ χ ∨ ψ ) ) )",
         s2,
         s3,
         ref="bitrd",
@@ -4948,7 +4948,7 @@ def prove_norasslem1(sys: System) -> Proof:
     # s1: imor -> ( ( ( ph \\/ ps ) -> ch ) <-> ( -. ( ph \\/ ps ) \\/ ch ) )
     s1 = lb.ref(
         "s1",
-        r"( ( ( ph \/ ps ) -> ch ) <-> ( -. ( ph \/ ps ) \/ ch ) )",
+        r"( ( ( φ ∨ ψ ) → χ ) ↔ ( ¬ ( φ ∨ ψ ) ∨ χ ) )",
         ref="imor",
         note="imor",
     )
@@ -4956,7 +4956,7 @@ def prove_norasslem1(sys: System) -> Proof:
     # s2: df-nor -> ( ( ph -\/ ps ) <-> -. ( ph \\/ ps ) )
     s2 = lb.ref(
         "s2",
-        r"( ( ph -\/ ps ) <-> -. ( ph \/ ps ) )",
+        r"( ( φ ⊽ ψ ) ↔ ¬ ( φ ∨ ψ ) )",
         ref="df-nor",
         note="df-nor",
     )
@@ -4964,7 +4964,7 @@ def prove_norasslem1(sys: System) -> Proof:
     # s3: orbi1i(s2) -> ( ( ( ph -\\/ ps ) \\/ ch ) <-> ( -. ( ph \\/ ps ) \\/ ch ) )
     s3 = lb.ref(
         "s3",
-        r"( ( ( ph -\/ ps ) \/ ch ) <-> ( -. ( ph \/ ps ) \/ ch ) )",
+        r"( ( ( φ ⊽ ψ ) ∨ χ ) ↔ ( ¬ ( φ ∨ ψ ) ∨ χ ) )",
         s2,
         ref="orbi1i",
         note="orbi1i",
@@ -4973,7 +4973,7 @@ def prove_norasslem1(sys: System) -> Proof:
     # res: bitr4i(s1, s3) -> ( ( ( ph \\/ ps ) -> ch ) <-> ( ( ph -\\/ ps ) \\/ ch ) )
     res = lb.ref(
         "res",
-        r"( ( ( ph \/ ps ) -> ch ) <-> ( ( ph -\/ ps ) \/ ch ) )",
+        r"( ( ( φ ∨ ψ ) → χ ) ↔ ( ( φ ⊽ ψ ) ∨ χ ) )",
         s1,
         s3,
         ref="bitr4i",

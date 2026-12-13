@@ -40,21 +40,21 @@ def prove_cad11(sys: System) -> Proof:
     # orc: ( ph /\ ps ) -> ( ( ph /\ ps ) \/ ( ch /\ ( ph \/_ ps ) ) )
     s1 = lb.ref(
         "s1",
-        r"( ( ph /\ ps ) -> ( ( ph /\ ps ) \/ ( ch /\ ( ph \/_ ps ) ) ) )",
+        r"( ( φ ∧ ψ ) → ( ( φ ∧ ψ ) ∨ ( χ ∧ ( φ ⊻ ψ ) ) ) )",
         ref="orc",
         note="orc",
     )
     # df-cad: cadd ph ps ch <-> ( ( ph /\ ps ) \/ ( ch /\ ( ph \/_ ps ) ) )
     s2 = lb.ref(
         "s2",
-        r"cadd ph ps ch <-> ( ( ph /\ ps ) \/ ( ch /\ ( ph \/_ ps ) ) )",
+        r"cadd φ ψ χ ↔ ( ( φ ∧ ψ ) ∨ ( χ ∧ ( φ ⊻ ψ ) ) )",
         ref="df-cad",
         note="df-cad",
     )
     # sylibr: combine
     res = lb.ref(
         "res",
-        r"( ( ph /\ ps ) -> cadd ph ps ch )",
+        r"( ( φ ∧ ψ ) → cadd φ ψ χ )",
         s1,
         s2,
         ref="sylibr",
@@ -413,13 +413,13 @@ def prove_cadtru(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "cadtru")
     # tru: T.
-    s1 = lb.ref("s1", "T.", ref="tru", note="tru")
+    s1 = lb.ref("s1", "⊤", ref="tru", note="tru")
     # tru: T.
-    s2 = lb.ref("s2", "T.", ref="tru", note="tru")
+    s2 = lb.ref("s2", "⊤", ref="tru", note="tru")
     # cad11: ( T. ∧ T. ) → cadd T. T. φ
-    s3 = lb.ref("s3", "( T. ∧ T. ) → cadd T. T. φ", ref="cad11", note="cad11")
+    s3 = lb.ref("s3", "( ⊤ ∧ ⊤ ) → cadd ⊤ ⊤ φ", ref="cad11", note="cad11")
     # mp2an: cadd T. T. φ
-    res = lb.ref("res", "cadd T. T. φ", s1, s2, s3, ref="mp2an", note="mp2an")
+    res = lb.ref("res", "cadd ⊤ ⊤ φ", s1, s2, s3, ref="mp2an", note="mp2an")
     return lb.build(res)
 
 
@@ -435,16 +435,16 @@ def prove_cadbi123i(sys: System) -> Proof:
     h3 = lb.hyp("cadbii.3", "( τ ↔ η )")
 
     # a1i: T. → ( φ ↔ ψ )
-    s1 = lb.ref("s1", "T. → ( φ ↔ ψ )", h1, ref="a1i", note="a1i")
+    s1 = lb.ref("s1", "⊤ → ( φ ↔ ψ )", h1, ref="a1i", note="a1i")
     # a1i: T. → ( χ ↔ θ )
-    s2 = lb.ref("s2", "T. → ( χ ↔ θ )", h2, ref="a1i", note="a1i")
+    s2 = lb.ref("s2", "⊤ → ( χ ↔ θ )", h2, ref="a1i", note="a1i")
     # a1i: T. → ( τ ↔ η )
-    s3 = lb.ref("s3", "T. → ( τ ↔ η )", h3, ref="a1i", note="a1i")
+    s3 = lb.ref("s3", "⊤ → ( τ ↔ η )", h3, ref="a1i", note="a1i")
 
     # cadbi123d: T. → ( cadd φ χ τ ↔ cadd ψ θ η )
     s4 = lb.ref(
         "s4",
-        "T. → ( cadd φ χ τ ↔ cadd ψ θ η )",
+        "⊤ → ( cadd φ χ τ ↔ cadd ψ θ η )",
         s1,
         s2,
         s3,
@@ -476,16 +476,16 @@ def prove_hadbi123i(sys: System) -> Proof:
     h3 = lb.hyp("hadbii.3", "( τ ↔ η )")
 
     # a1i: T. → ( φ ↔ ψ )
-    s1 = lb.ref("s1", "T. → ( φ ↔ ψ )", h1, ref="a1i", note="a1i")
+    s1 = lb.ref("s1", "⊤ → ( φ ↔ ψ )", h1, ref="a1i", note="a1i")
     # a1i: T. → ( χ ↔ θ )
-    s2 = lb.ref("s2", "T. → ( χ ↔ θ )", h2, ref="a1i", note="a1i")
+    s2 = lb.ref("s2", "⊤ → ( χ ↔ θ )", h2, ref="a1i", note="a1i")
     # a1i: T. → ( τ ↔ η )
-    s3 = lb.ref("s3", "T. → ( τ ↔ η )", h3, ref="a1i", note="a1i")
+    s3 = lb.ref("s3", "⊤ → ( τ ↔ η )", h3, ref="a1i", note="a1i")
 
     # hadbi123d: T. → ( hadd φ χ τ ↔ hadd ψ θ η )
     s4 = lb.ref(
         "s4",
-        "T. → ( hadd φ χ τ ↔ hadd ψ θ η )",
+        "⊤ → ( hadd φ χ τ ↔ hadd ψ θ η )",
         s1,
         s2,
         s3,

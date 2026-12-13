@@ -125,7 +125,7 @@ def prove_pm2_13(sys: System) -> Proof:
     df-or unification transparently, so orri is not needed.
     """
     lb = ProofBuilder(sys, "pm2.13")
-    s1 = lb.ref("s1", "-. φ → -. -. -. φ", ref="notnot", note="notnot")
+    s1 = lb.ref("s1", "¬ φ → ¬ ¬ ¬ φ", ref="notnot", note="notnot")
     return lb.build(s1)
 
 

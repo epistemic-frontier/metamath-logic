@@ -26,7 +26,7 @@ def prove_alim(sys: System) -> Proof:
     lb = ProofBuilder(sys, "alim")
     res = lb.ref(
         "s1",
-        "A. x ( φ → ψ ) → ( A. x φ → A. x ψ )",
+        "∀ x ( φ → ψ ) → ( ∀ x φ → ∀ x ψ )",
         ref="ax-4",
         note="ax-4 — quantifier distribution",
     )
@@ -43,8 +43,8 @@ def prove_alimi(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "alimi")
     hyp = lb.hyp("alimi.1", "φ → ψ")
-    major = lb.ref("major", "A. x ( φ → ψ ) → ( A. x φ → A. x ψ )", ref="alim")
-    res = lb.ref("res", "A. x φ → A. x ψ", major, hyp, ref="mpg", note="mpg alim, alimi.1")
+    major = lb.ref("major", "∀ x ( φ → ψ ) → ( ∀ x φ → ∀ x ψ )", ref="alim")
+    res = lb.ref("res", "∀ x φ → ∀ x ψ", major, hyp, ref="mpg", note="mpg alim, alimi.1")
     return lb.build(res)
 
 
@@ -60,7 +60,7 @@ def prove_2alimi(sys: System) -> Proof:
     # alimi with variable y: (A. y ph -> A. y ps)
     s1 = lb.ref(
         "s1",
-        "A. y φ → A. y ψ",
+        "∀ y φ → ∀ y ψ",
         hyp,
         ref="alimi",
         note="alimi with y",
@@ -68,7 +68,7 @@ def prove_2alimi(sys: System) -> Proof:
     # alimi with variable x: (A. x A. y ph -> A. x A. y ps)
     res = lb.ref(
         "res",
-        "A. x A. y φ → A. x A. y ψ",
+        "∀ x ∀ y φ → ∀ x ∀ y ψ",
         s1,
         ref="alimi",
         note="alimi with x",
@@ -86,19 +86,19 @@ def prove_al2im(sys: System) -> Proof:
     lb = ProofBuilder(sys, "al2im")
     s1 = lb.ref(
         "s1",
-        "A. x ( φ → ( ψ → χ ) ) → ( A. x φ → A. x ( ψ → χ ) )",
+        "∀ x ( φ → ( ψ → χ ) ) → ( ∀ x φ → ∀ x ( ψ → χ ) )",
         ref="alim",
         note="alim with ps := (ps -> ch)",
     )
     s2 = lb.ref(
         "s2",
-        "A. x ( ψ → χ ) → ( A. x ψ → A. x χ )",
+        "∀ x ( ψ → χ ) → ( ∀ x ψ → ∀ x χ )",
         ref="alim",
         note="alim with ph := ps",
     )
     res = lb.ref(
         "res",
-        "A. x ( φ → ( ψ → χ ) ) → ( A. x φ → ( A. x ψ → A. x χ ) )",
+        "∀ x ( φ → ( ψ → χ ) ) → ( ∀ x φ → ( ∀ x ψ → ∀ x χ ) )",
         s1,
         s2,
         ref="syl6",
@@ -119,11 +119,11 @@ def prove_al2imi(sys: System) -> Proof:
     hyp = lb.hyp("al2imi.1", "φ → ( ψ → χ )")
     major = lb.ref(
         "major",
-        "A. x ( φ → ( ψ → χ ) ) → ( A. x φ → ( A. x ψ → A. x χ ) )",
+        "∀ x ( φ → ( ψ → χ ) ) → ( ∀ x φ → ( ∀ x ψ → ∀ x χ ) )",
         ref="al2im",
         note="al2im",
     )
-    res = lb.ref("res", "A. x φ → ( A. x ψ → A. x χ )", major, hyp, ref="mpg")
+    res = lb.ref("res", "∀ x φ → ( ∀ x ψ → ∀ x χ )", major, hyp, ref="mpg")
     return lb.build(res)
 
 
@@ -143,7 +143,7 @@ def prove_alanimi(sys: System) -> Proof:
     # al2imi: ( φ → ( ψ → χ ) ) ⊢ ( A. x φ → ( A. x ψ → A. x χ ) )
     s2 = lb.ref(
         "s2",
-        "A. x φ → ( A. x ψ → A. x χ )",
+        "∀ x φ → ( ∀ x ψ → ∀ x χ )",
         s1,
         ref="al2imi",
         note="al2imi s1",
@@ -151,7 +151,7 @@ def prove_alanimi(sys: System) -> Proof:
     # imp: ( A. x φ → ( A. x ψ → A. x χ ) ) → ( ( A. x φ ∧ A. x ψ ) → A. x χ )
     res = lb.ref(
         "res",
-        "( ( A. x φ ∧ A. x ψ ) → A. x χ )",
+        "( ( ∀ x φ ∧ ∀ x ψ ) → ∀ x χ )",
         s2,
         ref="imp",
         note="imp s2",
@@ -174,7 +174,7 @@ def prove_alimdh(sys: System) -> Proof:
     # al2imi: (φ → (ψ → χ)) ⊢ (A.x φ → (A.x ψ → A.x χ))
     s1 = lb.ref(
         "s1",
-        "A. x φ → ( A. x ψ → A. x χ )",
+        "∀ x φ → ( ∀ x ψ → ∀ x χ )",
         hyp2,
         ref="al2imi",
         note="al2imi alimdh.2",
@@ -182,7 +182,7 @@ def prove_alimdh(sys: System) -> Proof:
     # syl: (φ → A.x φ), (A.x φ → (A.x ψ → A.x χ)) ⊢ (φ → (A.x ψ → A.x χ))
     res = lb.ref(
         "res",
-        "φ → ( A. x ψ → A. x χ )",
+        "φ → ( ∀ x ψ → ∀ x χ )",
         hyp1,
         s1,
         ref="syl",
@@ -200,13 +200,13 @@ def prove_alimdv(sys: System) -> Proof:
     set.mm proof: ax-5 alimdh.
     """
     lb = ProofBuilder(sys, "alimdv")
-    hyp = lb.hyp("alimdv.1", "ph → ( ps → ch )")
+    hyp = lb.hyp("alimdv.1", "φ → ( ψ → χ )")
     # ax-5: ph → A. x ph
-    s1 = lb.ref("s1", "ph → A. x ph", ref="ax-5", note="ax-5 — ax-5")
+    s1 = lb.ref("s1", "φ → ∀ x φ", ref="ax-5", note="ax-5 — ax-5")
     # alimdh: (ph → A. x ph), (ph → (ps → ch)) ⊢ (ph → (A. x ps → A. x ch))
     res = lb.ref(
         "res",
-        "ph → ( A. x ps → A. x ch )",
+        "φ → ( ∀ x ψ → ∀ x χ )",
         s1,
         hyp,
         ref="alimdh",
@@ -223,11 +223,11 @@ def prove_2alimdv(sys: System) -> Proof:
     set.mm proof: wal alimdv.
     """
     lb = ProofBuilder(sys, "2alimdv")
-    hyp = lb.hyp("2alimdv.1", "ph → ( ps → ch )")
+    hyp = lb.hyp("2alimdv.1", "φ → ( ψ → χ )")
     # alimdv with y: ph → (A. y ps → A. y ch)
     s1 = lb.ref(
         "s1",
-        "ph → ( A. y ps → A. y ch )",
+        "φ → ( ∀ y ψ → ∀ y χ )",
         hyp,
         ref="alimdv",
         note="alimdv with y",
@@ -235,7 +235,7 @@ def prove_2alimdv(sys: System) -> Proof:
     # alimdv with x: ph → (A. x A. y ps → A. x A. y ch)
     res = lb.ref(
         "res",
-        "ph → ( A. x A. y ps → A. x A. y ch )",
+        "φ → ( ∀ x ∀ y ψ → ∀ x ∀ y χ )",
         s1,
         ref="alimdv",
         note="alimdv with x",
@@ -253,12 +253,12 @@ def prove_alrimdh(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "alrimdh")
     hyp1 = lb.hyp("alrimdh.1", "φ → ∀ x φ")
-    hyp2 = lb.hyp("alrimdh.2", "ψ → A. x ψ")
+    hyp2 = lb.hyp("alrimdh.2", "ψ → ∀ x ψ")
     hyp3 = lb.hyp("alrimdh.3", "φ → ( ψ → χ )")
     # alimdh alrimdh.1, alrimdh.3: φ → (A. x ψ → A. x χ)
     s1 = lb.ref(
         "s1",
-        "φ → ( A. x ψ → A. x χ )",
+        "φ → ( ∀ x ψ → ∀ x χ )",
         hyp1,
         hyp3,
         ref="alimdh",
@@ -267,7 +267,7 @@ def prove_alrimdh(sys: System) -> Proof:
     # syl5 alrimdh.2, s1: φ → ( ψ → A. x χ )
     res = lb.ref(
         "res",
-        "φ → ( ψ → A. x χ )",
+        "φ → ( ψ → ∀ x χ )",
         hyp2,
         s1,
         ref="syl5",
@@ -289,11 +289,11 @@ def prove_alrimdv(sys: System) -> Proof:
     # ax-5: φ → A. x φ (valid when x is not free in φ)
     s1 = lb.ref("s1", "φ → ∀ x φ", ref="ax-5", note="ax-5")
     # ax-5: ψ → A. x ψ (valid when x is not free in ψ)
-    s2 = lb.ref("s2", "ψ → A. x ψ", ref="ax-5", note="ax-5")
+    s2 = lb.ref("s2", "ψ → ∀ x ψ", ref="ax-5", note="ax-5")
     # alrimdh: (φ → A.x φ), (ψ → A.x ψ), (φ → (ψ → χ)) ⊢ φ → (ψ → A.x χ)
     res = lb.ref(
         "res",
-        "φ → ( ψ → A. x χ )",
+        "φ → ( ψ → ∀ x χ )",
         s1,
         s2,
         hyp,
@@ -312,7 +312,7 @@ def prove_hbn1(sys: System) -> Proof:
     lb = ProofBuilder(sys, "hbn1")
     res = lb.ref(
         "s1",
-        "¬ A. x φ → A. x ¬ A. x φ",
+        "¬ ∀ x φ → ∀ x ¬ ∀ x φ",
         ref="ax-10",
         note="ax-10 — ax-10",
     )
@@ -535,21 +535,21 @@ def prove_ax6ev(sys: System) -> Proof:
     # df-ex with ph := x = y: ( E. x x = y <-> ¬ A. x ¬ x = y )
     s1 = lb.ref(
         "s1",
-        "E. x x = y ↔ ¬ A. x ¬ x = y",
+        "∃ x x = y ↔ ¬ ∀ x ¬ x = y",
         ref="df-ex",
         note="df-ex",
     )
     # ax6v: ¬ A. x ¬ x = y
     s2 = lb.ref(
         "s2",
-        "¬ A. x ¬ x = y",
+        "¬ ∀ x ¬ x = y",
         ref="ax6v",
         note="ax6v",
     )
     # mpbir: from biconditional and RHS, conclude E. x x = y
     res = lb.ref(
         "res",
-        "E. x x = y",
+        "∃ x x = y",
         s2,
         s1,
         ref="mpbir",
@@ -1103,7 +1103,7 @@ def prove_ax8v(sys: System) -> Proof:
     lb = ProofBuilder(sys, "ax8v")
     res = lb.ref(
         "s1",
-        "x = y → ( x e. z → y e. z )",
+        "x = y → ( x ∈ z → y ∈ z )",
         ref="ax-8",
         note="ax-8 — ax-8",
     )
@@ -1118,7 +1118,7 @@ def prove_ax8v1(sys: System) -> Proof:
     lb = ProofBuilder(sys, "ax8v1")
     res = lb.ref(
         "s1",
-        "x = y → ( x e. z → y e. z )",
+        "x = y → ( x ∈ z → y ∈ z )",
         ref="ax8v",
         note="ax8v",
     )
@@ -1133,7 +1133,7 @@ def prove_ax8v2(sys: System) -> Proof:
     lb = ProofBuilder(sys, "ax8v2")
     res = lb.ref(
         "s1",
-        "x = y → ( x e. z → y e. z )",
+        "x = y → ( x ∈ z → y ∈ z )",
         ref="ax8v",
         note="ax8v",
     )
@@ -1223,7 +1223,7 @@ def prove_ax9v(sys: System) -> Proof:
     lb = ProofBuilder(sys, "ax9v")
     res = lb.ref(
         "s1",
-        "x = y → ( z e. x → z e. y )",
+        "x = y → ( z ∈ x → z ∈ y )",
         ref="ax-9",
         note="ax-9 — ax-9",
     )
@@ -1238,7 +1238,7 @@ def prove_ax9v2(sys: System) -> Proof:
     lb = ProofBuilder(sys, "ax9v2")
     res = lb.ref(
         "s1",
-        "x = y → ( z e. x → z e. y )",
+        "x = y → ( z ∈ x → z ∈ y )",
         ref="ax9v",
         note="ax9v",
     )
@@ -1253,7 +1253,7 @@ def prove_ax9v1(sys: System) -> Proof:
     lb = ProofBuilder(sys, "ax9v1")
     res = lb.ref(
         "s1",
-        "x = y → ( z e. x → z e. y )",
+        "x = y → ( z ∈ x → z ∈ y )",
         ref="ax9v",
         note="ax9v",
     )
@@ -1279,7 +1279,7 @@ def prove_ax9(sys: System) -> Proof:
     # ax9v2 with x:=x, y:=t: x = t → ( z e. x → z e. t )
     s2 = lb.ref(
         "s2",
-        "x = t → ( z e. x → z e. t )",
+        "x = t → ( z ∈ x → z ∈ t )",
         ref="ax9v2",
         note="ax9v2",
     )
@@ -1287,7 +1287,7 @@ def prove_ax9(sys: System) -> Proof:
     # equcoms s2: t = x → ( z e. x → z e. t )
     s3 = lb.ref(
         "s3",
-        "t = x → ( z e. x → z e. t )",
+        "t = x → ( z ∈ x → z ∈ t )",
         s2,
         ref="equcoms",
         note="equcoms",
@@ -1296,7 +1296,7 @@ def prove_ax9(sys: System) -> Proof:
     # ax9v1 with x:=t, y:=y: t = y → ( z e. t → z e. y )
     s4 = lb.ref(
         "s4",
-        "t = y → ( z e. t → z e. y )",
+        "t = y → ( z ∈ t → z ∈ y )",
         ref="ax9v1",
         note="ax9v1",
     )
@@ -1304,7 +1304,7 @@ def prove_ax9(sys: System) -> Proof:
     # sylan9 s3, s4: ( t = x ∧ t = y ) → ( z e. x → z e. y )
     s5 = lb.ref(
         "s5",
-        "( t = x ∧ t = y ) → ( z e. x → z e. y )",
+        "( t = x ∧ t = y ) → ( z ∈ x → z ∈ y )",
         s3,
         s4,
         ref="sylan9",
@@ -1314,7 +1314,7 @@ def prove_ax9(sys: System) -> Proof:
     # exlimiv s5: ∃ t ( t = x ∧ t = y ) → ( z e. x → z e. y )
     s6 = lb.ref(
         "s6",
-        "∃ t ( t = x ∧ t = y ) → ( z e. x → z e. y )",
+        "∃ t ( t = x ∧ t = y ) → ( z ∈ x → z ∈ y )",
         s5,
         ref="exlimiv",
         note="exlimiv",
@@ -1323,7 +1323,7 @@ def prove_ax9(sys: System) -> Proof:
     # sylbi s1, s6: x = y → ( z e. x → z e. y )
     res = lb.ref(
         "res",
-        "x = y → ( z e. x → z e. y )",
+        "x = y → ( z ∈ x → z ∈ y )",
         s1,
         s6,
         ref="sylbi",
@@ -1346,7 +1346,7 @@ def prove_elequ1(sys: System) -> Proof:
     # ax8: x = y → (x e. z → y e. z) — forward direction
     s_forward = lb.ref(
         "s_forward",
-        "x = y → ( x e. z → y e. z )",
+        "x = y → ( x ∈ z → y ∈ z )",
         ref="ax8",
         note="ax8",
     )
@@ -1354,7 +1354,7 @@ def prove_elequ1(sys: System) -> Proof:
     # ax8 with x,y swapped: y = x → (y e. z → x e. z)
     s_ax8_swap = lb.ref(
         "s_ax8_swap",
-        "y = x → ( y e. z → x e. z )",
+        "y = x → ( y ∈ z → x ∈ z )",
         ref="ax8",
         note="ax8 with x:=y, y:=x",
     )
@@ -1362,7 +1362,7 @@ def prove_elequ1(sys: System) -> Proof:
     # equcoms: from y = x → φ derive x = y → φ
     s_reverse = lb.ref(
         "s_reverse",
-        "x = y → ( y e. z → x e. z )",
+        "x = y → ( y ∈ z → x ∈ z )",
         s_ax8_swap,
         ref="equcoms",
         note="equcoms",
@@ -1371,7 +1371,7 @@ def prove_elequ1(sys: System) -> Proof:
     # impbid combines both directions into a biconditional
     res = lb.ref(
         "res",
-        "x = y → ( x e. z ↔ y e. z )",
+        "x = y → ( x ∈ z ↔ y ∈ z )",
         s_forward,
         s_reverse,
         ref="impbid",
@@ -1393,14 +1393,14 @@ def prove_cleljust(sys: System) -> Proof:
     # elequ1: z = x → ( z e. y ↔ x e. y )
     s1 = lb.ref(
         "s1",
-        "z = x → ( z e. y ↔ x e. y )",
+        "z = x → ( z ∈ y ↔ x ∈ y )",
         ref="elequ1",
         note="elequ1",
     )
     # equsexvw: ∃ z ( z = x ∧ z e. y ) ↔ x e. y
     s2 = lb.ref(
         "s2",
-        "∃ z ( z = x ∧ z e. y ) ↔ x e. y",
+        "∃ z ( z = x ∧ z ∈ y ) ↔ x ∈ y",
         s1,
         ref="equsexvw",
         note="equsexvw elequ1",
@@ -1408,7 +1408,7 @@ def prove_cleljust(sys: System) -> Proof:
     # bicomi: x e. y ↔ ∃ z ( z = x ∧ z e. y )
     res = lb.ref(
         "res",
-        "x e. y ↔ ∃ z ( z = x ∧ z e. y )",
+        "x ∈ y ↔ ∃ z ( z = x ∧ z ∈ y )",
         s2,
         ref="bicomi",
         note="bicomi",
@@ -1429,7 +1429,7 @@ def prove_elequ2(sys: System) -> Proof:
     # ax9: x = y → (z e. x → z e. y) — forward direction
     s_forward = lb.ref(
         "s_forward",
-        "x = y → ( z e. x → z e. y )",
+        "x = y → ( z ∈ x → z ∈ y )",
         ref="ax9",
         note="ax9",
     )
@@ -1437,7 +1437,7 @@ def prove_elequ2(sys: System) -> Proof:
     # ax9 with x,y swapped: y = x → (z e. y → z e. x)
     s_ax9_swap = lb.ref(
         "s_ax9_swap",
-        "y = x → ( z e. y → z e. x )",
+        "y = x → ( z ∈ y → z ∈ x )",
         ref="ax9",
         note="ax9 with x:=y, y:=x",
     )
@@ -1445,7 +1445,7 @@ def prove_elequ2(sys: System) -> Proof:
     # equcoms: from y = x → φ derive x = y → φ
     s_reverse = lb.ref(
         "s_reverse",
-        "x = y → ( z e. y → z e. x )",
+        "x = y → ( z ∈ y → z ∈ x )",
         s_ax9_swap,
         ref="equcoms",
         note="equcoms",
@@ -1454,7 +1454,7 @@ def prove_elequ2(sys: System) -> Proof:
     # impbid combines both directions into a biconditional
     res = lb.ref(
         "res",
-        "x = y → ( z e. x ↔ z e. y )",
+        "x = y → ( z ∈ x ↔ z ∈ y )",
         s_forward,
         s_reverse,
         ref="impbid",
@@ -1476,7 +1476,7 @@ def prove_elequ2g(sys: System) -> Proof:
     # elequ2: x = y → ( z e. x ↔ z e. y )
     s1 = lb.ref(
         "s1",
-        "x = y → ( z e. x ↔ z e. y )",
+        "x = y → ( z ∈ x ↔ z ∈ y )",
         ref="elequ2",
         note="elequ2",
     )
@@ -1484,7 +1484,7 @@ def prove_elequ2g(sys: System) -> Proof:
     # alrimiv: ( x = y → ( z e. x ↔ z e. y ) ) ⊢ x = y → ∀ z ( z e. x ↔ z e. y )
     res = lb.ref(
         "res",
-        "x = y → ∀ z ( z e. x ↔ z e. y )",
+        "x = y → ∀ z ( z ∈ x ↔ z ∈ y )",
         s1,
         ref="alrimiv",
         note="alrimiv elequ2",
@@ -1506,7 +1506,7 @@ def prove_elequ12(sys: System) -> Proof:
     # elequ1: x = y → ( x e. z ↔ y e. z )
     s_elequ1 = lb.ref(
         "s_elequ1",
-        "x = y → ( x e. z ↔ y e. z )",
+        "x = y → ( x ∈ z ↔ y ∈ z )",
         ref="elequ1",
         note="elequ1",
     )
@@ -1514,7 +1514,7 @@ def prove_elequ12(sys: System) -> Proof:
     # elequ2 with x:=z, y:=t, z:=y: z = t → ( y e. z ↔ y e. t )
     s_elequ2 = lb.ref(
         "s_elequ2",
-        "z = t → ( y e. z ↔ y e. t )",
+        "z = t → ( y ∈ z ↔ y ∈ t )",
         ref="elequ2",
         note="elequ2 with x:=z, y:=t, z:=y",
     )
@@ -1523,7 +1523,7 @@ def prove_elequ12(sys: System) -> Proof:
     # with φ=x=y, ψ=x e. z, χ=y e. z, θ=z=t, τ=y e. t
     res = lb.ref(
         "res",
-        "( x = y ∧ z = t ) → ( x e. z ↔ y e. t )",
+        "( x = y ∧ z = t ) → ( x ∈ z ↔ y ∈ t )",
         s_elequ1,
         s_elequ2,
         ref="sylan9bb",
@@ -1543,13 +1543,13 @@ def prove_sylgt(sys: System) -> Proof:
     lb = ProofBuilder(sys, "sylgt")
     s1 = lb.ref(
         "s1",
-        "A. x ( ψ → χ ) → ( A. x ψ → A. x χ )",
+        "∀ x ( ψ → χ ) → ( ∀ x ψ → ∀ x χ )",
         ref="alim",
         note="alim",
     )
     res = lb.ref(
         "res",
-        "A. x ( ψ → χ ) → ( ( φ → A. x ψ ) → ( φ → A. x χ ) )",
+        "∀ x ( ψ → χ ) → ( ( φ → ∀ x ψ ) → ( φ → ∀ x χ ) )",
         s1,
         ref="imim2d",
         note="imim2d",
@@ -1566,12 +1566,12 @@ def prove_sylg(sys: System) -> Proof:
     set.mm proof: wal alimi syl.
     """
     lb = ProofBuilder(sys, "sylg")
-    hyp1 = lb.hyp("sylg.1", "φ → A. x ψ")
+    hyp1 = lb.hyp("sylg.1", "φ → ∀ x ψ")
     hyp2 = lb.hyp("sylg.2", "ψ → χ")
     # alimi: (ps -> ch) |- (A. x ps -> A. x ch)
     s1 = lb.ref(
         "s1",
-        "A. x ψ → A. x χ",
+        "∀ x ψ → ∀ x χ",
         hyp2,
         ref="alimi",
         note="alimi sylg.2",
@@ -1579,7 +1579,7 @@ def prove_sylg(sys: System) -> Proof:
     # syl: (ph -> A. x ps), (A. x ps -> A. x ch) |- (ph -> A. x ch)
     res = lb.ref(
         "res",
-        "φ → A. x χ",
+        "φ → ∀ x χ",
         hyp1,
         s1,
         ref="syl",
@@ -1605,7 +1605,7 @@ def prove_alrimih(sys: System) -> Proof:
     #  conclusion: φ → A. x ψ
     res = lb.ref(
         "res",
-        "φ → A. x ψ",
+        "φ → ∀ x ψ",
         hyp1,
         hyp2,
         ref="sylg",
@@ -1629,7 +1629,7 @@ def prove_alrimiv(sys: System) -> Proof:
     # alrimih: (φ → ∀ x φ), (φ → ψ) ⊢ φ → A. x ψ
     res = lb.ref(
         "res",
-        "φ → A. x ψ",
+        "φ → ∀ x ψ",
         s1,
         hyp,
         ref="alrimih",
@@ -1649,9 +1649,9 @@ def prove_alrimivv(sys: System) -> Proof:
     lb = ProofBuilder(sys, "alrimivv")
     hyp = lb.hyp("alrimivv.1", "φ → ψ")
     # alrimiv: (φ → ψ) ⊢ φ → A. y ψ
-    s1 = lb.ref("s1", "φ → A. y ψ", hyp, ref="alrimiv", note="alrimiv alrimivv.1")
+    s1 = lb.ref("s1", "φ → ∀ y ψ", hyp, ref="alrimiv", note="alrimiv alrimivv.1")
     # alrimiv: (φ → A. y ψ) ⊢ φ → A. x A. y ψ
-    res = lb.ref("res", "φ → A. x A. y ψ", s1, ref="alrimiv", note="alrimiv s1")
+    res = lb.ref("res", "φ → ∀ x ∀ y ψ", s1, ref="alrimiv", note="alrimiv s1")
     return lb.build(res)
 
 
@@ -1679,16 +1679,16 @@ def prove_ax12v(sys: System) -> Proof:
     set.mm proof: ax-5 ax-12 syl5.
     """
     lb = ProofBuilder(sys, "ax12v")
-    s1 = lb.ref("s1", "φ → A. y φ", ref="ax-5", note="ax-5")
+    s1 = lb.ref("s1", "φ → ∀ y φ", ref="ax-5", note="ax-5")
     s2 = lb.ref(
         "s2",
-        "x = y → ( A. y φ → A. x ( x = y → φ ) )",
+        "x = y → ( ∀ y φ → ∀ x ( x = y → φ ) )",
         ref="ax-12",
         note="ax-12",
     )
     res = lb.ref(
         "res",
-        "x = y → ( φ → A. x ( x = y → φ ) )",
+        "x = y → ( φ → ∀ x ( x = y → φ ) )",
         s1,
         s2,
         ref="syl5",
@@ -1849,8 +1849,8 @@ def prove_gen2(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "gen2")
     hyp_ph = lb.hyp("hph", "φ")
-    s1 = lb.ref("s1", "A. y φ", hyp_ph, ref="ax-gen", note="ax-gen with y")
-    res = lb.ref("res", "A. x A. y φ", s1, ref="ax-gen", note="ax-gen with x")
+    s1 = lb.ref("s1", "∀ y φ", hyp_ph, ref="ax-gen", note="ax-gen with y")
+    res = lb.ref("res", "∀ x ∀ y φ", s1, ref="ax-gen", note="ax-gen with x")
     return lb.build(res)
 
 
@@ -1862,8 +1862,8 @@ def prove_ax5d(sys: System) -> Proof:
     set.mm proof: ax-5 a1i.
     """
     lb = ProofBuilder(sys, "ax5d")
-    s1 = lb.ref("s1", "ψ → A. x ψ", ref="ax-5", note="ax-5")
-    res = lb.ref("res", "φ → ( ψ → A. x ψ )", s1, ref="a1i", note="a1i")
+    s1 = lb.ref("s1", "ψ → ∀ x ψ", ref="ax-5", note="ax-5")
+    res = lb.ref("res", "φ → ( ψ → ∀ x ψ )", s1, ref="a1i", note="a1i")
     return lb.build(res)
 
 
@@ -1986,9 +1986,9 @@ def prove_nfi(sys: System) -> Proof:
     set.mm proof: df-nf mpbir.
     """
     lb = ProofBuilder(sys, "nfi")
-    hyp = lb.hyp("nfi.1", "E. x φ → A. x φ")
-    s1 = lb.ref("s1", "F/ x φ ↔ ( E. x φ → A. x φ )", ref="df-nf", note="df-nf")
-    res = lb.ref("res", "F/ x φ", hyp, s1, ref="mpbir", note="mpbir nfi.1, df-nf")
+    hyp = lb.hyp("nfi.1", "∃ x φ → ∀ x φ")
+    s1 = lb.ref("s1", "Ⅎ x φ ↔ ( ∃ x φ → ∀ x φ )", ref="df-nf", note="df-nf")
+    res = lb.ref("res", "Ⅎ x φ", hyp, s1, ref="mpbir", note="mpbir nfi.1, df-nf")
     return lb.build(res)
 
 
@@ -2001,11 +2001,11 @@ def prove_nfia1(sys: System) -> Proof:
     set.mm proof: wal nfa1 nfim.
     """
     lb = ProofBuilder(sys, "nfia1")
-    s1 = lb.ref("s1", "F/ x ∀ x φ", ref="nfa1", note="nfa1")
-    s2 = lb.ref("s2", "F/ x ∀ x ψ", ref="nfa1", note="nfa1")
+    s1 = lb.ref("s1", "Ⅎ x ∀ x φ", ref="nfa1", note="nfa1")
+    s2 = lb.ref("s2", "Ⅎ x ∀ x ψ", ref="nfa1", note="nfa1")
     res = lb.ref(
         "res",
-        "F/ x ( ∀ x φ → ∀ x ψ )",
+        "Ⅎ x ( ∀ x φ → ∀ x ψ )",
         s1,
         s2,
         ref="nfim",
@@ -2022,7 +2022,7 @@ def prove_nfv(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "nfv")
     s1 = lb.ref("s1", "∃ x φ → ∀ x φ", ref="ax5ea", note="ax5ea")
-    res = lb.ref("res", "F/ x φ", s1, ref="nfi", note="nfi ax5ea")
+    res = lb.ref("res", "Ⅎ x φ", s1, ref="nfi", note="nfi ax5ea")
     return lb.build(res)
 
 
@@ -2034,8 +2034,8 @@ def prove_nfvd(sys: System) -> Proof:
     (Contributed by NM, 19-Apr-1994.)
     """
     lb = ProofBuilder(sys, "nfvd")
-    s1 = lb.ref("s1", "F/ x ψ", ref="nfv", note="nfv")
-    res = lb.ref("res", "φ → F/ x ψ", s1, ref="a1i", note="a1i")
+    s1 = lb.ref("s1", "Ⅎ x ψ", ref="nfv", note="nfv")
+    res = lb.ref("res", "φ → Ⅎ x ψ", s1, ref="a1i", note="a1i")
     return lb.build(res)
 
 
@@ -2048,8 +2048,8 @@ def prove_nfri(sys: System) -> Proof:
     set.mm proof: df-nf mpbi.
     """
     lb = ProofBuilder(sys, "nfri")
-    hyp = lb.hyp("nfri.1", "F/ x φ")
-    s1 = lb.ref("s1", "F/ x φ ↔ ( ∃ x φ → ∀ x φ )", ref="df-nf", note="df-nf")
+    hyp = lb.hyp("nfri.1", "Ⅎ x φ")
+    s1 = lb.ref("s1", "Ⅎ x φ ↔ ( ∃ x φ → ∀ x φ )", ref="df-nf", note="df-nf")
     res = lb.ref("res", "∃ x φ → ∀ x φ", hyp, s1, ref="mpbi", note="mpbi nfri.1, df-nf")
     return lb.build(res)
 
@@ -2063,9 +2063,9 @@ def prove_nfrd(sys: System) -> Proof:
     set.mm proof: df-nf sylib.
     """
     lb = ProofBuilder(sys, "nfrd")
-    h1 = lb.hyp("nfrd.1", "φ → F/ x ψ")
-    s1 = lb.ref("s1", "F/ x ψ ↔ ( E. x ψ → A. x ψ )", ref="df-nf", note="df-nf")
-    res = lb.ref("res", "φ → ( E. x ψ → A. x ψ )", h1, s1, ref="sylib", note="sylib")
+    h1 = lb.hyp("nfrd.1", "φ → Ⅎ x ψ")
+    s1 = lb.ref("s1", "Ⅎ x ψ ↔ ( ∃ x ψ → ∀ x ψ )", ref="df-nf", note="df-nf")
+    res = lb.ref("res", "φ → ( ∃ x ψ → ∀ x ψ )", h1, s1, ref="sylib", note="sylib")
     return lb.build(res)
 
 
@@ -2078,9 +2078,9 @@ def prove_nfd(sys: System) -> Proof:
     set.mm proof: wex wal wi wnf df-nf sylibr.
     """
     lb = ProofBuilder(sys, "nfd")
-    h1 = lb.hyp("nfd.1", "φ → ( E. x ψ → A. x ψ )")
-    s1 = lb.ref("s1", "F/ x ψ ↔ ( E. x ψ → A. x ψ )", ref="df-nf", note="df-nf")
-    res = lb.ref("res", "φ → F/ x ψ", h1, s1, ref="sylibr", note="sylibr")
+    h1 = lb.hyp("nfd.1", "φ → ( ∃ x ψ → ∀ x ψ )")
+    s1 = lb.ref("s1", "Ⅎ x ψ ↔ ( ∃ x ψ → ∀ x ψ )", ref="df-nf", note="df-nf")
+    res = lb.ref("res", "φ → Ⅎ x ψ", h1, s1, ref="sylibr", note="sylibr")
     return lb.build(res)
 
 
@@ -2091,8 +2091,8 @@ def prove_nfimd(sys: System) -> Proof:
     (Contributed by NM, 10-Jan-1993.)
     """
     lb = ProofBuilder(sys, "nfimd")
-    h1 = lb.hyp("nfimd.1", "φ → F/ x ψ")
-    h2 = lb.hyp("nfimd.2", "φ → F/ x χ")
+    h1 = lb.hyp("nfimd.1", "φ → Ⅎ x ψ")
+    h2 = lb.hyp("nfimd.2", "φ → Ⅎ x χ")
 
     # nfrd: φ → (∃ x ψ → ∀ x ψ)
     s1 = lb.ref("s1", "φ → ( ∃ x ψ → ∀ x ψ )", h1, ref="nfrd", note="nfrd nfimd.1")
@@ -2142,7 +2142,7 @@ def prove_nfimd(sys: System) -> Proof:
     # nfd: φ → F/ x (ψ → χ)
     res = lb.ref(
         "res",
-        "φ → F/ x ( ψ → χ )",
+        "φ → Ⅎ x ( ψ → χ )",
         s7,
         ref="nfd",
         note="nfd",
@@ -2158,13 +2158,13 @@ def prove_nfimt(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "nfimt")
     # simpl: ( F/ x φ ∧ F/ x ψ ) → F/ x φ
-    s1 = lb.ref("s1", "( F/ x φ ∧ F/ x ψ ) → F/ x φ", ref="simpl", note="simpl")
+    s1 = lb.ref("s1", "( Ⅎ x φ ∧ Ⅎ x ψ ) → Ⅎ x φ", ref="simpl", note="simpl")
     # simpr: ( F/ x φ ∧ F/ x ψ ) → F/ x ψ
-    s2 = lb.ref("s2", "( F/ x φ ∧ F/ x ψ ) → F/ x ψ", ref="simpr", note="simpr")
+    s2 = lb.ref("s2", "( Ⅎ x φ ∧ Ⅎ x ψ ) → Ⅎ x ψ", ref="simpr", note="simpr")
     # nfimd: ( F/ x φ ∧ F/ x ψ ) → F/ x ( φ → ψ )
     res = lb.ref(
         "res",
-        "( F/ x φ ∧ F/ x ψ ) → F/ x ( φ → ψ )",
+        "( Ⅎ x φ ∧ Ⅎ x ψ ) → Ⅎ x ( φ → ψ )",
         s1,
         s2,
         ref="nfimd",
@@ -2179,17 +2179,17 @@ def prove_nfim(sys: System) -> Proof:
     Inference form of nfimt. (Contributed by NM, 10-Jan-1993.)
     """
     lb = ProofBuilder(sys, "nfim")
-    h1 = lb.hyp("nfim.1", "F/ x φ")
-    h2 = lb.hyp("nfim.2", "F/ x ψ")
+    h1 = lb.hyp("nfim.1", "Ⅎ x φ")
+    h2 = lb.hyp("nfim.2", "Ⅎ x ψ")
     s1 = lb.ref(
         "s1",
-        "( F/ x φ ∧ F/ x ψ ) → F/ x ( φ → ψ )",
+        "( Ⅎ x φ ∧ Ⅎ x ψ ) → Ⅎ x ( φ → ψ )",
         ref="nfimt",
         note="nfimt",
     )
     res = lb.ref(
         "res",
-        "F/ x ( φ → ψ )",
+        "Ⅎ x ( φ → ψ )",
         h1,
         h2,
         s1,
@@ -2381,7 +2381,7 @@ def prove_nftht(sys: System) -> Proof:
     # ax-1: ph → (ps → ph) with ph := A. x ph, ps := E. x ph
     s1 = lb.ref(
         "s1",
-        "A. x ph → ( E. x ph → A. x ph )",
+        "∀ x φ → ( ∃ x φ → ∀ x φ )",
         ref="ax-1",
         note="ax-1: A. x ph → (E. x ph → A. x ph)",
     )
@@ -2389,7 +2389,7 @@ def prove_nftht(sys: System) -> Proof:
     # Substitute ph := A. x ph, ps := ph → s1 matches the hypothesis
     res = lb.ref(
         "res",
-        "A. x ph → F/ x ph",
+        "∀ x φ → Ⅎ x φ",
         s1,
         ref="nfd",
         note="nfd with hypothesis from ax-1",
@@ -2417,7 +2417,7 @@ def prove_nfntht(sys: System) -> Proof:
     # nfd: from hypothesis (¬ ∃ x φ → (∃ x φ → ∀ x φ)) derive ¬ ∃ x φ → Ⅎ x φ
     res = lb.ref(
         "res",
-        "¬ ∃ x φ → F/ x φ",
+        "¬ ∃ x φ → Ⅎ x φ",
         s1,
         ref="nfd",
         note="nfd with hypothesis from pm2.21",
@@ -2470,8 +2470,8 @@ def prove_nfnth(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "nfnth")
     h1 = lb.hyp("nfnth.1", "¬ φ")
-    s1 = lb.ref("s1", "∀ x ¬ φ → F/ x φ", ref="nfntht2", note="nfntht2")
-    res = lb.ref("res", "F/ x φ", s1, h1, ref="mpg", note="mpg nfntht2, nfnth.1")
+    s1 = lb.ref("s1", "∀ x ¬ φ → Ⅎ x φ", ref="nfntht2", note="nfntht2")
+    res = lb.ref("res", "Ⅎ x φ", s1, h1, ref="mpg", note="mpg nfntht2, nfnth.1")
     return lb.build(res)
 
 
@@ -2483,8 +2483,8 @@ def prove_nffal(sys: System) -> Proof:
     set.mm proof: wfal fal nfnth.
     """
     lb = ProofBuilder(sys, "nffal")
-    s_fal = lb.ref("s_fal", "¬ F.", ref="fal", note="fal")
-    res = lb.ref("res", "F/ x F.", s_fal, ref="nfnth", note="nfnth")
+    s_fal = lb.ref("s_fal", "¬ ⊥", ref="fal", note="fal")
+    res = lb.ref("res", "Ⅎ x ⊥", s_fal, ref="nfnth", note="nfnth")
     return lb.build(res)
 
 
@@ -2496,9 +2496,9 @@ def prove_nfth(sys: System) -> Proof:
     set.mm proof: wnf nftht mpg.
     """
     lb = ProofBuilder(sys, "nfth")
-    h1 = lb.hyp("nfth.1", "ph")
-    s1 = lb.ref("s1", "A. x ph -> F/ x ph", ref="nftht", note="nftht")
-    res = lb.ref("res", "F/ x ph", s1, h1, ref="mpg", note="mpg nftht, nfth.1")
+    h1 = lb.hyp("nfth.1", "φ")
+    s1 = lb.ref("s1", "∀ x φ → Ⅎ x φ", ref="nftht", note="nftht")
+    res = lb.ref("res", "Ⅎ x φ", s1, h1, ref="mpg", note="mpg nftht, nfth.1")
     return lb.build(res)
 
 
@@ -2508,8 +2508,8 @@ def prove_nftru(sys: System) -> Proof:
     Not-free in true. (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "nftru")
-    s_tru = lb.ref("s_tru", "T.", ref="tru", note="tru")
-    res = lb.ref("res", "F/ x T.", s_tru, ref="nfth", note="nfth with T./ph")
+    s_tru = lb.ref("s_tru", "⊤", ref="tru", note="tru")
+    res = lb.ref("res", "Ⅎ x ⊤", s_tru, ref="nfth", note="nfth with T./ph")
     return lb.build(res)
 
 
@@ -2522,7 +2522,7 @@ def prove_nfequid(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "nfequid")
     s_equid = lb.ref("s_equid", "x = x", ref="equid", note="equid")
-    res = lb.ref("res", "F/ y x = x", s_equid, ref="nfth", note="nfth with x = x / ph")
+    res = lb.ref("res", "Ⅎ y x = x", s_equid, ref="nfth", note="nfth with x = x / ph")
     return lb.build(res)
 
 
@@ -2535,7 +2535,7 @@ def prove_nf2(sys: System) -> Proof:
     # df-nf: F/ x φ ↔ (∃ x φ → ∀ x φ)
     s1 = lb.ref(
         "s1",
-        "F/ x φ ↔ ( ∃ x φ → ∀ x φ )",
+        "Ⅎ x φ ↔ ( ∃ x φ → ∀ x φ )",
         ref="df-nf",
         note="df-nf",
     )
@@ -2556,7 +2556,7 @@ def prove_nf2(sys: System) -> Proof:
     # 3bitri: chain the three biconditionals
     res = lb.ref(
         "res",
-        "F/ x φ ↔ ( ∀ x φ ∨ ¬ ∃ x φ )",
+        "Ⅎ x φ ↔ ( ∀ x φ ∨ ¬ ∃ x φ )",
         s1,
         s2,
         s3,
@@ -2575,7 +2575,7 @@ def prove_nf3(sys: System) -> Proof:
     # nf2: F/ x φ ↔ (∀ x φ ∨ ¬ ∃ x φ)
     s1 = lb.ref(
         "s1",
-        "F/ x φ ↔ ( ∀ x φ ∨ ¬ ∃ x φ )",
+        "Ⅎ x φ ↔ ( ∀ x φ ∨ ¬ ∃ x φ )",
         ref="nf2",
         note="nf2",
     )
@@ -2597,7 +2597,7 @@ def prove_nf3(sys: System) -> Proof:
     # bitr4i: F/ x φ ↔ (∀ x φ ∨ ∀ x ¬ φ)
     res = lb.ref(
         "res",
-        "F/ x φ ↔ ( ∀ x φ ∨ ∀ x ¬ φ )",
+        "Ⅎ x φ ↔ ( ∀ x φ ∨ ∀ x ¬ φ )",
         s1,
         s3,
         ref="bitr4i",
@@ -2616,7 +2616,7 @@ def prove_nf4(sys: System) -> Proof:
     # nf3: F/ x φ ↔ ( ∀ x φ ∨ ∀ x ¬ φ )
     s1 = lb.ref(
         "s1",
-        "F/ x φ ↔ ( ∀ x φ ∨ ∀ x ¬ φ )",
+        "Ⅎ x φ ↔ ( ∀ x φ ∨ ∀ x ¬ φ )",
         ref="nf3",
         note="nf3",
     )
@@ -2630,7 +2630,7 @@ def prove_nf4(sys: System) -> Proof:
     # bitri: F/ x φ ↔ ( ¬ ∀ x φ → ∀ x ¬ φ )
     res = lb.ref(
         "res",
-        "F/ x φ ↔ ( ¬ ∀ x φ → ∀ x ¬ φ )",
+        "Ⅎ x φ ↔ ( ¬ ∀ x φ → ∀ x ¬ φ )",
         s1,
         s2,
         ref="bitri",
@@ -2668,7 +2668,7 @@ def prove_nfnbi(sys: System) -> Proof:
     # df-nf: F/ x ¬ φ ↔ ( ∃ x ¬ φ → ∀ x ¬ φ )
     s3 = lb.ref(
         "s3",
-        "F/ x ¬ φ ↔ ( ∃ x ¬ φ → ∀ x ¬ φ )",
+        "Ⅎ x ¬ φ ↔ ( ∃ x ¬ φ → ∀ x ¬ φ )",
         ref="df-nf",
         note="df-nf",
     )
@@ -2676,7 +2676,7 @@ def prove_nfnbi(sys: System) -> Proof:
     # nf4: F/ x φ ↔ ( ¬ ∀ x φ → ∀ x ¬ φ )
     s4 = lb.ref(
         "s4",
-        "F/ x φ ↔ ( ¬ ∀ x φ → ∀ x ¬ φ )",
+        "Ⅎ x φ ↔ ( ¬ ∀ x φ → ∀ x ¬ φ )",
         ref="nf4",
         note="nf4",
     )
@@ -2684,7 +2684,7 @@ def prove_nfnbi(sys: System) -> Proof:
     # 3bitr4ri: chain s2 (ph↔ps), s3 (ch↔ph), s4 (th↔ps) → th↔ch
     res = lb.ref(
         "res",
-        "F/ x φ ↔ F/ x ¬ φ",
+        "Ⅎ x φ ↔ Ⅎ x ¬ φ",
         s2,
         s3,
         s4,
@@ -2705,14 +2705,14 @@ def prove_nfnt(sys: System) -> Proof:
     # nfnbi: F/ x φ ↔ F/ x ¬ φ
     s1 = lb.ref(
         "s1",
-        "F/ x φ ↔ F/ x ¬ φ",
+        "Ⅎ x φ ↔ Ⅎ x ¬ φ",
         ref="nfnbi",
         note="nfnbi",
     )
     # biimpi: infer the forward implication from the biconditional.
     res = lb.ref(
         "res",
-        "F/ x φ → F/ x ¬ φ",
+        "Ⅎ x φ → Ⅎ x ¬ φ",
         s1,
         ref="biimpi",
         note="biimpi nfnbi",
@@ -2728,8 +2728,8 @@ def prove_nfn(sys: System) -> Proof:
     set.mm proof: wnf wn nfnt ax-mp.
     """
     lb = ProofBuilder(sys, "nfn")
-    h1 = lb.hyp("nfn.1", "F/ x φ")
-    s1 = lb.ref("s1", "F/ x φ → F/ x ¬ φ", ref="nfnt", note="nfnt")
+    h1 = lb.hyp("nfn.1", "Ⅎ x φ")
+    s1 = lb.ref("s1", "Ⅎ x φ → Ⅎ x ¬ φ", ref="nfnt", note="nfnt")
     res = lb.mp("res", h1, s1, note="MP nfnt, nfn.1")
     return lb.build(res)
 
@@ -2744,28 +2744,28 @@ def prove_nfnf1(sys: System) -> Proof:
     # df-nf: F/ x φ ↔ ( ∃ x φ → ∀ x φ )
     s1 = lb.ref(
         "s1",
-        "F/ x φ ↔ ( ∃ x φ → ∀ x φ )",
+        "Ⅎ x φ ↔ ( ∃ x φ → ∀ x φ )",
         ref="df-nf",
         note="df-nf",
     )
     # nfe1: F/ x ∃ x φ
     s2 = lb.ref(
         "s2",
-        "F/ x ∃ x φ",
+        "Ⅎ x ∃ x φ",
         ref="nfe1",
         note="nfe1",
     )
     # nfa1: F/ x ∀ x φ
     s3 = lb.ref(
         "s3",
-        "F/ x ∀ x φ",
+        "Ⅎ x ∀ x φ",
         ref="nfa1",
         note="nfa1",
     )
     # nfim: F/ x ( ∃ x φ → ∀ x φ )
     s4 = lb.ref(
         "s4",
-        "F/ x ( ∃ x φ → ∀ x φ )",
+        "Ⅎ x ( ∃ x φ → ∀ x φ )",
         s2,
         s3,
         ref="nfim",
@@ -2774,7 +2774,7 @@ def prove_nfnf1(sys: System) -> Proof:
     # nfxfr: F/ x F/ x φ
     res = lb.ref(
         "res",
-        "F/ x F/ x φ",
+        "Ⅎ x Ⅎ x φ",
         s1,
         s4,
         ref="nfxfr",
@@ -2791,9 +2791,9 @@ def prove_nfnd(sys: System) -> Proof:
     set.mm proof: wnf wn nfnt syl.
     """
     lb = ProofBuilder(sys, "nfnd")
-    h1 = lb.hyp("nfnd.1", "φ → F/ x ψ")
-    s1 = lb.ref("s1", "F/ x ψ → F/ x ¬ ψ", ref="nfnt", note="nfnt")
-    res = lb.ref("res", "φ → F/ x ¬ ψ", h1, s1, ref="syl", note="syl nfnd.1, nfnt")
+    h1 = lb.hyp("nfnd.1", "φ → Ⅎ x ψ")
+    s1 = lb.ref("s1", "Ⅎ x ψ → Ⅎ x ¬ ψ", ref="nfnt", note="nfnt")
+    res = lb.ref("res", "φ → Ⅎ x ¬ ψ", h1, s1, ref="syl", note="syl nfnd.1, nfnt")
     return lb.build(res)
 
 
@@ -2833,7 +2833,7 @@ def prove_nf5_1(sys: System) -> Proof:
     # nfd: from (φ → (∃ x ψ → ∀ x ψ)) get (φ → F/ x ψ)
     res = lb.ref(
         "res",
-        "∀ x ( φ → ∀ x φ ) → F/ x φ",
+        "∀ x ( φ → ∀ x φ ) → Ⅎ x φ",
         s3,
         ref="nfd",
         note="nfd s3",
@@ -2851,13 +2851,13 @@ def prove_nf5i(sys: System) -> Proof:
     h1 = lb.hyp("nf5i.1", "φ → ∀ x φ")
     s1 = lb.ref(
         "s1",
-        "∀ x ( φ → ∀ x φ ) → F/ x φ",
+        "∀ x ( φ → ∀ x φ ) → Ⅎ x φ",
         ref="nf5-1",
         note="nf5-1",
     )
     res = lb.ref(
         "res",
-        "F/ x φ",
+        "Ⅎ x φ",
         s1,
         h1,
         ref="mpg",
@@ -2889,7 +2889,7 @@ def prove_nf5dh(sys: System) -> Proof:
     # nf5-1: ∀ x ( ψ → ∀ x ψ ) → F/ x ψ
     s2 = lb.ref(
         "s2",
-        "∀ x ( ψ → ∀ x ψ ) → F/ x ψ",
+        "∀ x ( ψ → ∀ x ψ ) → Ⅎ x ψ",
         ref="nf5-1",
         note="nf5-1",
     )
@@ -2897,7 +2897,7 @@ def prove_nf5dh(sys: System) -> Proof:
     # syl: φ → F/ x ψ
     res = lb.ref(
         "res",
-        "φ → F/ x ψ",
+        "φ → Ⅎ x ψ",
         s1,
         s2,
         ref="syl",
@@ -2927,7 +2927,7 @@ def prove_nf5dv(sys: System) -> Proof:
     # nf5dh ax-5, nf5dv.1: φ → F/ x ψ
     res = lb.ref(
         "res",
-        "φ → F/ x ψ",
+        "φ → Ⅎ x ψ",
         s1,
         hyp,
         ref="nf5dh",
@@ -2961,7 +2961,7 @@ def prove_nf5d(sys: System) -> Proof:
     # nf5-1: ∀ x ( ψ → ∀ x ψ ) → F/ x ψ
     s2 = lb.ref(
         "s2",
-        "∀ x ( ψ → ∀ x ψ ) → F/ x ψ",
+        "∀ x ( ψ → ∀ x ψ ) → Ⅎ x ψ",
         ref="nf5-1",
         note="nf5-1",
     )
@@ -2969,7 +2969,7 @@ def prove_nf5d(sys: System) -> Proof:
     # syl: φ → F/ x ψ
     res = lb.ref(
         "res",
-        "φ → F/ x ψ",
+        "φ → Ⅎ x ψ",
         s1,
         s2,
         ref="syl",
@@ -2996,7 +2996,7 @@ def prove_nfe1(sys: System) -> Proof:
     # nf5i with hbe1 as hypothesis: F/ x ∃ x φ
     res = lb.ref(
         "res",
-        "F/ x ∃ x φ",
+        "Ⅎ x ∃ x φ",
         s1,
         ref="nf5i",
         note="nf5i hbe1",
@@ -3015,21 +3015,21 @@ def prove_nfbiit(sys: System) -> Proof:
     # exbi: A. x ( φ ↔ ψ ) → ( ∃ x φ ↔ ∃ x ψ )
     s1 = lb.ref(
         "s1",
-        "A. x ( φ ↔ ψ ) → ( ∃ x φ ↔ ∃ x ψ )",
+        "∀ x ( φ ↔ ψ ) → ( ∃ x φ ↔ ∃ x ψ )",
         ref="exbi",
         note="exbi",
     )
     # albi: A. x ( φ ↔ ψ ) → ( A. x φ ↔ A. x ψ )
     s2 = lb.ref(
         "s2",
-        "A. x ( φ ↔ ψ ) → ( A. x φ ↔ A. x ψ )",
+        "∀ x ( φ ↔ ψ ) → ( ∀ x φ ↔ ∀ x ψ )",
         ref="albi",
         note="albi",
     )
     # imbi12d: A. x ( φ ↔ ψ ) → ( ( ∃ x φ → A. x φ ) ↔ ( ∃ x ψ → A. x ψ ) )
     s3 = lb.ref(
         "s3",
-        "A. x ( φ ↔ ψ ) → ( ( ∃ x φ → A. x φ ) ↔ ( ∃ x ψ → A. x ψ ) )",
+        "∀ x ( φ ↔ ψ ) → ( ( ∃ x φ → ∀ x φ ) ↔ ( ∃ x ψ → ∀ x ψ ) )",
         s1,
         s2,
         ref="imbi12d",
@@ -3038,21 +3038,21 @@ def prove_nfbiit(sys: System) -> Proof:
     # df-nf: F/ x φ ↔ ( ∃ x φ → A. x φ )
     s4 = lb.ref(
         "s4",
-        "F/ x φ ↔ ( ∃ x φ → A. x φ )",
+        "Ⅎ x φ ↔ ( ∃ x φ → ∀ x φ )",
         ref="df-nf",
         note="df-nf",
     )
     # df-nf: F/ x ψ ↔ ( ∃ x ψ → A. x ψ )
     s5 = lb.ref(
         "s5",
-        "F/ x ψ ↔ ( ∃ x ψ → A. x ψ )",
+        "Ⅎ x ψ ↔ ( ∃ x ψ → ∀ x ψ )",
         ref="df-nf",
         note="df-nf",
     )
     # 3bitr4g: A. x ( φ ↔ ψ ) → ( F/ x φ ↔ F/ x ψ )
     res = lb.ref(
         "res",
-        "A. x ( φ ↔ ψ ) → ( F/ x φ ↔ F/ x ψ )",
+        "∀ x ( φ ↔ ψ ) → ( Ⅎ x φ ↔ Ⅎ x ψ )",
         s3,
         s4,
         s5,
@@ -3074,13 +3074,13 @@ def prove_nfbii(sys: System) -> Proof:
     hyp = lb.hyp("nfbii.1", "φ ↔ ψ")
     s1 = lb.ref(
         "s1",
-        "A. x ( φ ↔ ψ ) → ( F/ x φ ↔ F/ x ψ )",
+        "∀ x ( φ ↔ ψ ) → ( Ⅎ x φ ↔ Ⅎ x ψ )",
         ref="nfbiit",
         note="nfbiit",
     )
     res = lb.ref(
         "res",
-        "F/ x φ ↔ F/ x ψ",
+        "Ⅎ x φ ↔ Ⅎ x ψ",
         s1,
         hyp,
         ref="mpg",
@@ -3099,11 +3099,11 @@ def prove_nfxfr(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "nfxfr")
     h1 = lb.hyp("nfbii.1", "φ ↔ ψ")
-    h2 = lb.hyp("nfxfr.2", "F/ x ψ")
+    h2 = lb.hyp("nfxfr.2", "Ⅎ x ψ")
     # nfbii: F/ x φ ↔ F/ x ψ
     s1 = lb.ref(
         "s1",
-        "F/ x φ ↔ F/ x ψ",
+        "Ⅎ x φ ↔ Ⅎ x ψ",
         h1,
         ref="nfbii",
         note="nfbii nfbii.1",
@@ -3111,7 +3111,7 @@ def prove_nfxfr(sys: System) -> Proof:
     # mpbir: F/ x φ
     res = lb.ref(
         "res",
-        "F/ x φ",
+        "Ⅎ x φ",
         h2,
         s1,
         ref="mpbir",
@@ -3129,7 +3129,7 @@ def prove_nfs1f(sys: System) -> Proof:
     set.mm proof: wsb sbf nfxfr.
     """
     lb = ProofBuilder(sys, "nfs1f")
-    h1 = lb.hyp("nfs1f.1", "F/ x φ")
+    h1 = lb.hyp("nfs1f.1", "Ⅎ x φ")
     # sbf: [ y x φ ↔ φ
     s1 = lb.ref(
         "s1",
@@ -3141,7 +3141,7 @@ def prove_nfs1f(sys: System) -> Proof:
     # nfxfr: F/ x [ y x φ
     res = lb.ref(
         "res",
-        "F/ x [ y x φ",
+        "Ⅎ x [ y x φ",
         s1,
         h1,
         ref="nfxfr",
@@ -3158,8 +3158,8 @@ def prove_nfor(sys: System) -> Proof:
     set.mm proof: wo wn wi df-or nfn nfim nfxfr.
     """
     lb = ProofBuilder(sys, "nfor")
-    h1 = lb.hyp("nf.1", "F/ x φ")
-    h2 = lb.hyp("nf.2", "F/ x ψ")
+    h1 = lb.hyp("nf.1", "Ⅎ x φ")
+    h2 = lb.hyp("nf.2", "Ⅎ x ψ")
     # df-or: ( φ ∨ ψ ) ↔ ( ¬ φ → ψ )
     s1 = lb.ref(
         "s1",
@@ -3170,7 +3170,7 @@ def prove_nfor(sys: System) -> Proof:
     # nfn: F/ x ¬ φ
     s2 = lb.ref(
         "s2",
-        "F/ x ¬ φ",
+        "Ⅎ x ¬ φ",
         h1,
         ref="nfn",
         note="nfn nf.1",
@@ -3178,7 +3178,7 @@ def prove_nfor(sys: System) -> Proof:
     # nfim: F/ x ( ¬ φ → ψ )
     s3 = lb.ref(
         "s3",
-        "F/ x ( ¬ φ → ψ )",
+        "Ⅎ x ( ¬ φ → ψ )",
         s2,
         h2,
         ref="nfim",
@@ -3187,7 +3187,7 @@ def prove_nfor(sys: System) -> Proof:
     # nfxfr: F/ x ( φ ∨ ψ )
     res = lb.ref(
         "res",
-        "F/ x ( φ ∨ ψ )",
+        "Ⅎ x ( φ ∨ ψ )",
         s1,
         s3,
         ref="nfxfr",
@@ -3204,13 +3204,13 @@ def prove_nf3or(sys: System) -> Proof:
     set.mm proof: w3o wo df-3or nfor nfxfr.
     """
     lb = ProofBuilder(sys, "nf3or")
-    h1 = lb.hyp("nf.1", "F/ x φ")
-    h2 = lb.hyp("nf.2", "F/ x ψ")
-    h3 = lb.hyp("nf.3", "F/ x χ")
+    h1 = lb.hyp("nf.1", "Ⅎ x φ")
+    h2 = lb.hyp("nf.2", "Ⅎ x ψ")
+    h3 = lb.hyp("nf.3", "Ⅎ x χ")
     # nfor: F/ x ( φ ∨ ψ )
     s1 = lb.ref(
         "s1",
-        "F/ x ( φ ∨ ψ )",
+        "Ⅎ x ( φ ∨ ψ )",
         h1,
         h2,
         ref="nfor",
@@ -3219,7 +3219,7 @@ def prove_nf3or(sys: System) -> Proof:
     # nfor: F/ x ( ( φ ∨ ψ ) ∨ χ )
     s2 = lb.ref(
         "s2",
-        "F/ x ( ( φ ∨ ψ ) ∨ χ )",
+        "Ⅎ x ( ( φ ∨ ψ ) ∨ χ )",
         s1,
         h3,
         ref="nfor",
@@ -3235,7 +3235,7 @@ def prove_nf3or(sys: System) -> Proof:
     # nfxfr: F/ x ( φ ∨ ψ ∨ χ )
     res = lb.ref(
         "res",
-        "F/ x ( φ ∨ ψ ∨ χ )",
+        "Ⅎ x ( φ ∨ ψ ∨ χ )",
         s3,
         s2,
         ref="nfxfr",
@@ -3252,13 +3252,13 @@ def prove_nfnan(sys: System) -> Proof:
     set.mm proof: wnan wa wn df-nan nfan nfn nfxfr.
     """
     lb = ProofBuilder(sys, "nfnan")
-    h1 = lb.hyp("nfan.1", "F/ x φ")
-    h2 = lb.hyp("nfan.2", "F/ x ψ")
+    h1 = lb.hyp("nfan.1", "Ⅎ x φ")
+    h2 = lb.hyp("nfan.2", "Ⅎ x ψ")
 
     # nfan: F/ x ( φ ∧ ψ )
     s1 = lb.ref(
         "s1",
-        "F/ x ( φ ∧ ψ )",
+        "Ⅎ x ( φ ∧ ψ )",
         h1,
         h2,
         ref="nfan",
@@ -3268,7 +3268,7 @@ def prove_nfnan(sys: System) -> Proof:
     # nfn: F/ x ¬ ( φ ∧ ψ )
     s2 = lb.ref(
         "s2",
-        "F/ x ¬ ( φ ∧ ψ )",
+        "Ⅎ x ¬ ( φ ∧ ψ )",
         s1,
         ref="nfn",
         note="nfn nfan",
@@ -3285,7 +3285,7 @@ def prove_nfnan(sys: System) -> Proof:
     # nfxfr: F/ x ( φ ⊼ ψ )
     res = lb.ref(
         "res",
-        "F/ x ( φ ⊼ ψ )",
+        "Ⅎ x ( φ ⊼ ψ )",
         s3,
         s2,
         ref="nfxfr",
@@ -3368,11 +3368,11 @@ def prove_nfxfrd(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "nfxfrd")
     h1 = lb.hyp("nfbii.1", "φ ↔ ψ")
-    h2 = lb.hyp("nfxfrd.2", "χ → F/ x ψ")
+    h2 = lb.hyp("nfxfrd.2", "χ → Ⅎ x ψ")
     # nfbii: Ⅎ x φ ↔ Ⅎ x ψ
     s1 = lb.ref(
         "s1",
-        "F/ x φ ↔ F/ x ψ",
+        "Ⅎ x φ ↔ Ⅎ x ψ",
         h1,
         ref="nfbii",
         note="nfbii nfbii.1",
@@ -3380,7 +3380,7 @@ def prove_nfxfrd(sys: System) -> Proof:
     # sylibr: χ → Ⅎ x φ
     res = lb.ref(
         "res",
-        "χ → F/ x φ",
+        "χ → Ⅎ x φ",
         h2,
         s1,
         ref="sylibr",
@@ -3396,8 +3396,8 @@ def prove_nfand(sys: System) -> Proof:
     (Contributed by NM, 10-Jan-1993.)
     """
     lb = ProofBuilder(sys, "nfand")
-    h1 = lb.hyp("nfand.1", "φ → F/ x ψ")
-    h2 = lb.hyp("nfand.2", "φ → F/ x χ")
+    h1 = lb.hyp("nfand.1", "φ → Ⅎ x ψ")
+    h2 = lb.hyp("nfand.2", "φ → Ⅎ x χ")
 
     # df-an: ( ψ ∧ χ ) ↔ ¬ ( ψ → ¬ χ )
     s1 = lb.ref(
@@ -3410,7 +3410,7 @@ def prove_nfand(sys: System) -> Proof:
     # nfnd nfand.2: φ → F/ x ¬ χ
     s2 = lb.ref(
         "s2",
-        "φ → F/ x ¬ χ",
+        "φ → Ⅎ x ¬ χ",
         h2,
         ref="nfnd",
         note="nfnd nfand.2",
@@ -3419,7 +3419,7 @@ def prove_nfand(sys: System) -> Proof:
     # nfimd nfand.1, s2: φ → F/ x ( ψ → ¬ χ )
     s3 = lb.ref(
         "s3",
-        "φ → F/ x ( ψ → ¬ χ )",
+        "φ → Ⅎ x ( ψ → ¬ χ )",
         h1,
         s2,
         ref="nfimd",
@@ -3429,7 +3429,7 @@ def prove_nfand(sys: System) -> Proof:
     # nfnd s3: φ → F/ x ¬ ( ψ → ¬ χ )
     s4 = lb.ref(
         "s4",
-        "φ → F/ x ¬ ( ψ → ¬ χ )",
+        "φ → Ⅎ x ¬ ( ψ → ¬ χ )",
         s3,
         ref="nfnd",
         note="nfnd s3",
@@ -3438,7 +3438,7 @@ def prove_nfand(sys: System) -> Proof:
     # nfxfrd df-an, s4: φ → F/ x ( ψ ∧ χ )
     res = lb.ref(
         "res",
-        "φ → F/ x ( ψ ∧ χ )",
+        "φ → Ⅎ x ( ψ ∧ χ )",
         s1,
         s4,
         ref="nfxfrd",
@@ -3456,13 +3456,13 @@ def prove_nfan(sys: System) -> Proof:
     (Contributed by NM, 10-Jan-1993.)
     """
     lb = ProofBuilder(sys, "nfan")
-    nf1 = lb.hyp("nfan.1", "F/ x φ")
-    nf2 = lb.hyp("nfan.2", "F/ x ψ")
+    nf1 = lb.hyp("nfan.1", "Ⅎ x φ")
+    nf2 = lb.hyp("nfan.2", "Ⅎ x ψ")
 
     # a1i nfan.1: ⊤ → F/ x φ
     s1 = lb.ref(
         "s1",
-        "⊤ → F/ x φ",
+        "⊤ → Ⅎ x φ",
         nf1,
         ref="a1i",
         note="a1i nfan.1",
@@ -3471,7 +3471,7 @@ def prove_nfan(sys: System) -> Proof:
     # a1i nfan.2: ⊤ → F/ x ψ
     s2 = lb.ref(
         "s2",
-        "⊤ → F/ x ψ",
+        "⊤ → Ⅎ x ψ",
         nf2,
         ref="a1i",
         note="a1i nfan.2",
@@ -3480,7 +3480,7 @@ def prove_nfan(sys: System) -> Proof:
     # nfand s1, s2: ⊤ → F/ x ( φ ∧ ψ )
     s3 = lb.ref(
         "s3",
-        "⊤ → F/ x ( φ ∧ ψ )",
+        "⊤ → Ⅎ x ( φ ∧ ψ )",
         s1,
         s2,
         ref="nfand",
@@ -3490,7 +3490,7 @@ def prove_nfan(sys: System) -> Proof:
     # mptru s3: F/ x ( φ ∧ ψ )
     res = lb.ref(
         "res",
-        "F/ x ( φ ∧ ψ )",
+        "Ⅎ x ( φ ∧ ψ )",
         s3,
         ref="mptru",
         note="mptru s3",
@@ -3556,9 +3556,9 @@ def prove_nf3and(sys: System) -> Proof:
     (Contributed by NM, 19-Apr-1994.)
     """
     lb = ProofBuilder(sys, "nf3and")
-    h1 = lb.hyp("nfand.1", "φ → F/ x ψ")
-    h2 = lb.hyp("nfand.2", "φ → F/ x χ")
-    h3 = lb.hyp("nfand.3", "φ → F/ x θ")
+    h1 = lb.hyp("nfand.1", "φ → Ⅎ x ψ")
+    h2 = lb.hyp("nfand.2", "φ → Ⅎ x χ")
+    h3 = lb.hyp("nfand.3", "φ → Ⅎ x θ")
 
     # df-3an: ( ψ ∧ χ ∧ θ ) ↔ ( ( ψ ∧ χ ) ∧ θ )
     s1 = lb.ref(
@@ -3571,7 +3571,7 @@ def prove_nf3and(sys: System) -> Proof:
     # nfand nfand.1, nfand.2: φ → F/ x ( ψ ∧ χ )
     s2 = lb.ref(
         "s2",
-        "φ → F/ x ( ψ ∧ χ )",
+        "φ → Ⅎ x ( ψ ∧ χ )",
         h1,
         h2,
         ref="nfand",
@@ -3581,7 +3581,7 @@ def prove_nf3and(sys: System) -> Proof:
     # nfand s2, nfand.3: φ → F/ x ( ( ψ ∧ χ ) ∧ θ )
     s3 = lb.ref(
         "s3",
-        "φ → F/ x ( ( ψ ∧ χ ) ∧ θ )",
+        "φ → Ⅎ x ( ( ψ ∧ χ ) ∧ θ )",
         s2,
         h3,
         ref="nfand",
@@ -3591,7 +3591,7 @@ def prove_nf3and(sys: System) -> Proof:
     # nfxfrd n, s3: φ → F/ x ( ψ ∧ χ ∧ θ )
     res = lb.ref(
         "res",
-        "φ → F/ x ( ψ ∧ χ ∧ θ )",
+        "φ → Ⅎ x ( ψ ∧ χ ∧ θ )",
         s1,
         s3,
         ref="nfxfrd",
@@ -3610,9 +3610,9 @@ def prove_nf3an(sys: System) -> Proof:
     set.mm proof: w3a wa df-3an nfan nfxfr.
     """
     lb = ProofBuilder(sys, "nf3an")
-    nf1 = lb.hyp("nfan.1", "F/ x φ")
-    nf2 = lb.hyp("nfan.2", "F/ x ψ")
-    nf3 = lb.hyp("nfan.3", "F/ x χ")
+    nf1 = lb.hyp("nfan.1", "Ⅎ x φ")
+    nf2 = lb.hyp("nfan.2", "Ⅎ x ψ")
+    nf3 = lb.hyp("nfan.3", "Ⅎ x χ")
 
     # df-3an: ( φ ∧ ψ ∧ χ ) ↔ ( ( φ ∧ ψ ) ∧ χ )
     s1 = lb.ref(
@@ -3625,7 +3625,7 @@ def prove_nf3an(sys: System) -> Proof:
     # nfan nfan.1, nfan.2: F/ x ( φ ∧ ψ )
     s2 = lb.ref(
         "s2",
-        "F/ x ( φ ∧ ψ )",
+        "Ⅎ x ( φ ∧ ψ )",
         nf1,
         nf2,
         ref="nfan",
@@ -3635,7 +3635,7 @@ def prove_nf3an(sys: System) -> Proof:
     # nfan s2, nfan.3: F/ x ( ( φ ∧ ψ ) ∧ χ )
     s3 = lb.ref(
         "s3",
-        "F/ x ( ( φ ∧ ψ ) ∧ χ )",
+        "Ⅎ x ( ( φ ∧ ψ ) ∧ χ )",
         s2,
         nf3,
         ref="nfan",
@@ -3645,7 +3645,7 @@ def prove_nf3an(sys: System) -> Proof:
     # nfxfr s1, s3: F/ x ( φ ∧ ψ ∧ χ )
     res = lb.ref(
         "res",
-        "F/ x ( φ ∧ ψ ∧ χ )",
+        "Ⅎ x ( φ ∧ ψ ∧ χ )",
         s1,
         s3,
         ref="nfxfr",
@@ -3662,8 +3662,8 @@ def prove_nfbid(sys: System) -> Proof:
     (Contributed by NM, 10-Jan-1993.)
     """
     lb = ProofBuilder(sys, "nfbid")
-    h1 = lb.hyp("nfbid.1", "φ → F/ x ψ")
-    h2 = lb.hyp("nfbid.2", "φ → F/ x χ")
+    h1 = lb.hyp("nfbid.1", "φ → Ⅎ x ψ")
+    h2 = lb.hyp("nfbid.2", "φ → Ⅎ x χ")
 
     # dfbi2: ( ψ ↔ χ ) ↔ ( ( ψ → χ ) ∧ ( χ → ψ ) )
     s1 = lb.ref(
@@ -3676,7 +3676,7 @@ def prove_nfbid(sys: System) -> Proof:
     # nfimd nfbid.1, nfbid.2: φ → F/ x ( ψ → χ )
     s2 = lb.ref(
         "s2",
-        "φ → F/ x ( ψ → χ )",
+        "φ → Ⅎ x ( ψ → χ )",
         h1,
         h2,
         ref="nfimd",
@@ -3686,7 +3686,7 @@ def prove_nfbid(sys: System) -> Proof:
     # nfimd nfbid.2, nfbid.1: φ → F/ x ( χ → ψ )
     s3 = lb.ref(
         "s3",
-        "φ → F/ x ( χ → ψ )",
+        "φ → Ⅎ x ( χ → ψ )",
         h2,
         h1,
         ref="nfimd",
@@ -3696,7 +3696,7 @@ def prove_nfbid(sys: System) -> Proof:
     # nfand s2, s3: φ → F/ x ( ( ψ → χ ) ∧ ( χ → ψ ) )
     s4 = lb.ref(
         "s4",
-        "φ → F/ x ( ( ψ → χ ) ∧ ( χ → ψ ) )",
+        "φ → Ⅎ x ( ( ψ → χ ) ∧ ( χ → ψ ) )",
         s2,
         s3,
         ref="nfand",
@@ -3706,7 +3706,7 @@ def prove_nfbid(sys: System) -> Proof:
     # nfxfrd dfbi2, s4: φ → F/ x ( ψ ↔ χ )
     res = lb.ref(
         "res",
-        "φ → F/ x ( ψ ↔ χ )",
+        "φ → Ⅎ x ( ψ ↔ χ )",
         s1,
         s4,
         ref="nfxfrd",
@@ -3724,13 +3724,13 @@ def prove_nfbi(sys: System) -> Proof:
     (Contributed by NM, 10-Jan-1993.)
     """
     lb = ProofBuilder(sys, "nfbi")
-    nf1 = lb.hyp("nf.1", "F/ x φ")
-    nf2 = lb.hyp("nf.2", "F/ x ψ")
+    nf1 = lb.hyp("nf.1", "Ⅎ x φ")
+    nf2 = lb.hyp("nf.2", "Ⅎ x ψ")
 
     # a1i nf.1: T. → F/ x φ
     s1 = lb.ref(
         "s1",
-        "T. → F/ x φ",
+        "⊤ → Ⅎ x φ",
         nf1,
         ref="a1i",
         note="a1i nf.1",
@@ -3739,7 +3739,7 @@ def prove_nfbi(sys: System) -> Proof:
     # a1i nf.2: T. → F/ x ψ
     s2 = lb.ref(
         "s2",
-        "T. → F/ x ψ",
+        "⊤ → Ⅎ x ψ",
         nf2,
         ref="a1i",
         note="a1i nf.2",
@@ -3748,7 +3748,7 @@ def prove_nfbi(sys: System) -> Proof:
     # nfbid s1, s2: T. → F/ x ( φ ↔ ψ )
     s3 = lb.ref(
         "s3",
-        "T. → F/ x ( φ ↔ ψ )",
+        "⊤ → Ⅎ x ( φ ↔ ψ )",
         s1,
         s2,
         ref="nfbid",
@@ -3758,7 +3758,7 @@ def prove_nfbi(sys: System) -> Proof:
     # mptru s3: F/ x ( φ ↔ ψ )
     res = lb.ref(
         "res",
-        "F/ x ( φ ↔ ψ )",
+        "Ⅎ x ( φ ↔ ψ )",
         s3,
         ref="mptru",
         note="mptru s3",
@@ -3779,9 +3779,9 @@ def prove_mpg(sys: System) -> Proof:
     set.mm proof: wal ax-gen mpg.1 mpg.2.
     """
     lb = ProofBuilder(sys, "mpg")
-    h1 = lb.hyp("mpg.1", "( A. x ph -> ps )")
-    h2 = lb.hyp("mpg.2", "ph")
-    s1 = lb.ref("s1", "A. x ph", h2, ref="ax-gen", note="ax-gen mpg.2")
+    h1 = lb.hyp("mpg.1", "( ∀ x φ → ψ )")
+    h2 = lb.hyp("mpg.2", "φ")
+    s1 = lb.ref("s1", "∀ x φ", h2, ref="ax-gen", note="ax-gen mpg.2")
     res = lb.mp("res", s1, h1, "MP ax-gen, mpg.1")
     return lb.build(res)
 
@@ -3798,10 +3798,10 @@ def prove_mpgbi(sys: System) -> Proof:
     set.mm proof: wal ax-gen mpbi.
     """
     lb = ProofBuilder(sys, "mpgbi")
-    h1 = lb.hyp("mpgbi.1", "( A. x ph <-> ps )")
-    h2 = lb.hyp("mpgbi.2", "ph")
-    s1 = lb.ref("s1", "A. x ph", h2, ref="ax-gen", note="ax-gen mpgbi.2")
-    res = lb.ref("res", "ps", s1, h1, ref="mpbi", note="mpbi s1, mpgbi.1")
+    h1 = lb.hyp("mpgbi.1", "( ∀ x φ ↔ ψ )")
+    h2 = lb.hyp("mpgbi.2", "φ")
+    s1 = lb.ref("s1", "∀ x φ", h2, ref="ax-gen", note="ax-gen mpgbi.2")
+    res = lb.ref("res", "ψ", s1, h1, ref="mpbi", note="mpbi s1, mpgbi.1")
     return lb.build(res)
 
 
@@ -3817,10 +3817,10 @@ def prove_mpgbir(sys: System) -> Proof:
     set.mm proof: wal ax-gen mpbir.
     """
     lb = ProofBuilder(sys, "mpgbir")
-    h1 = lb.hyp("mpgbir.1", "( ph <-> A. x ps )")
-    h2 = lb.hyp("mpgbir.2", "ps")
-    s1 = lb.ref("s1", "A. x ps", h2, ref="ax-gen", note="ax-gen mpgbir.2")
-    res = lb.ref("res", "ph", s1, h1, ref="mpbir", note="mpbir s1, mpgbir.1")
+    h1 = lb.hyp("mpgbir.1", "( φ ↔ ∀ x ψ )")
+    h2 = lb.hyp("mpgbir.2", "ψ")
+    s1 = lb.ref("s1", "∀ x ψ", h2, ref="ax-gen", note="ax-gen mpgbir.2")
+    res = lb.ref("res", "φ", s1, h1, ref="mpbir", note="mpbir s1, mpgbir.1")
     return lb.build(res)
 
 
@@ -3832,8 +3832,8 @@ def prove_alfal(sys: System) -> Proof:
     set.mm proof: wfal wn fal ax-gen.
     """
     lb = ProofBuilder(sys, "alfal")
-    s_fal = lb.ref("s_fal", "-. F.", ref="fal", note="fal")
-    s_gen = lb.ref("s_gen", "-. F. → A. x -. F.", ref="ax-5", note="ax-5 — ax-gen")
+    s_fal = lb.ref("s_fal", "¬ ⊥", ref="fal", note="fal")
+    s_gen = lb.ref("s_gen", "¬ ⊥ → ∀ x ¬ ⊥", ref="ax-5", note="ax-5 — ax-gen")
     res = lb.mp("res", s_fal, s_gen, note="MP fal, ax-5")
     return lb.build(res)
 
@@ -4477,25 +4477,25 @@ def prove_sbn1(sys: System) -> Proof:
     lb = ProofBuilder(sys, "sbn1")
 
     # pm2.21: ¬ φ → ( φ → F. )
-    s1 = lb.ref("s1", "¬ φ → ( φ → F. )", ref="pm2.21", note="pm2.21")
+    s1 = lb.ref("s1", "¬ φ → ( φ → ⊥ )", ref="pm2.21", note="pm2.21")
 
     # sb2imi: ( [ t x ¬ φ → ( [ t x φ → [ t x F. ) )
     s2 = lb.ref(
         "s2",
-        "( [ t x ¬ φ → ( [ t x φ → [ t x F. ) )",
+        "( [ t x ¬ φ → ( [ t x φ → [ t x ⊥ ) )",
         s1,
         ref="sb2imi",
         note="sb2imi pm2.21",
     )
 
     # fal: ¬ F.
-    s3 = lb.ref("s3", "¬ F.", ref="fal", note="fal")
+    s3 = lb.ref("s3", "¬ ⊥", ref="fal", note="fal")
 
     # nsb: ∀ x ¬ F. → ¬ [ t x F.
-    s4 = lb.ref("s4", "∀ x ¬ F. → ¬ [ t x F.", ref="nsb", note="nsb")
+    s4 = lb.ref("s4", "∀ x ¬ ⊥ → ¬ [ t x ⊥", ref="nsb", note="nsb")
 
     # mpg: ¬ [ t x F.
-    s5 = lb.ref("s5", "¬ [ t x F.", s4, s3, ref="mpg", note="mpg nsb, fal")
+    s5 = lb.ref("s5", "¬ [ t x ⊥", s4, s3, ref="mpg", note="mpg nsb, fal")
 
     # mtoi: ( [ t x ¬ φ → ¬ [ t x φ )
     res = lb.ref(
@@ -4625,13 +4625,13 @@ def prove_stdpc5v(sys: System) -> Proof:
     s1 = lb.ref("s1", "φ → ∀ x φ", ref="ax-5", note="ax-5 — ax-5")
     s2 = lb.ref(
         "s2",
-        "A. x ( φ → ψ ) → ( A. x φ → A. x ψ )",
+        "∀ x ( φ → ψ ) → ( ∀ x φ → ∀ x ψ )",
         ref="alim",
         note="alim",
     )
     res = lb.ref(
         "res",
-        "A. x ( φ → ψ ) → ( φ → A. x ψ )",
+        "∀ x ( φ → ψ ) → ( φ → ∀ x ψ )",
         s1,
         s2,
         ref="syl5",
@@ -4650,26 +4650,26 @@ def prove_hbe1a(sys: System) -> Proof:
     lb = ProofBuilder(sys, "hbe1a")
     s1 = lb.ref(
         "s1",
-        "¬ A. x φ → A. x ¬ A. x φ",
+        "¬ ∀ x φ → ∀ x ¬ ∀ x φ",
         ref="hbn1",
         note="hbn1",
     )
     s2 = lb.ref(
         "s2",
-        "¬ A. x ¬ A. x φ → A. x φ",
+        "¬ ∀ x ¬ ∀ x φ → ∀ x φ",
         s1,
         ref="con1i",
         note="con1i hbn1",
     )
     s3 = lb.ref(
         "s3",
-        "E. x A. x φ <-> ¬ A. x ¬ A. x φ",
+        "∃ x ∀ x φ ↔ ¬ ∀ x ¬ ∀ x φ",
         ref="df-ex",
         note="df-ex",
     )
     res = lb.ref(
         "res",
-        "E. x A. x φ → A. x φ",
+        "∃ x ∀ x φ → ∀ x φ",
         s3,
         s2,
         ref="sylbi",
@@ -4688,19 +4688,19 @@ def prove_hbe1(sys: System) -> Proof:
     lb = ProofBuilder(sys, "hbe1")
     s1 = lb.ref(
         "s1",
-        "E. x ph <-> ¬ A. x ¬ ph",
+        "∃ x φ ↔ ¬ ∀ x ¬ φ",
         ref="df-ex",
         note="df-ex",
     )
     s2 = lb.ref(
         "s2",
-        "¬ A. x ¬ ph → A. x ¬ A. x ¬ ph",
+        "¬ ∀ x ¬ φ → ∀ x ¬ ∀ x ¬ φ",
         ref="hbn1",
         note="hbn1",
     )
     res = lb.ref(
         "res",
-        "E. x ph → A. x E. x ph",
+        "∃ x φ → ∀ x ∃ x φ",
         s1,
         s2,
         ref="hbxfrbi",
@@ -4775,13 +4775,13 @@ def prove_alcom(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "alcom")
     # ax-11: A. x A. y φ → A. y A. x φ
-    s1 = lb.ref("s1", "A. x A. y φ → A. y A. x φ", ref="ax-11", note="ax-11")
+    s1 = lb.ref("s1", "∀ x ∀ y φ → ∀ y ∀ x φ", ref="ax-11", note="ax-11")
     # ax-11 with x ↔ y: A. y A. x φ → A. x A. y φ
-    s2 = lb.ref("s2", "A. y A. x φ → A. x A. y φ", ref="ax-11", note="ax-11 x↔y")
+    s2 = lb.ref("s2", "∀ y ∀ x φ → ∀ x ∀ y φ", ref="ax-11", note="ax-11 x↔y")
     # impbi: (A. x A. y φ → A. y A. x φ) → ((A. y A. x φ → A. x A. y φ) → (A. x A. y φ ↔ A. y A. x φ))
     s3 = lb.ref(
         "s3",
-        "( A. x A. y φ → A. y A. x φ ) → ( ( A. y A. x φ → A. x A. y φ ) → ( A. x A. y φ ↔ A. y A. x φ ) )",
+        "( ∀ x ∀ y φ → ∀ y ∀ x φ ) → ( ( ∀ y ∀ x φ → ∀ x ∀ y φ ) → ( ∀ x ∀ y φ ↔ ∀ y ∀ x φ ) )",
         ref="impbi",
         note="impbi",
     )
@@ -4799,11 +4799,11 @@ def prove_alcoms(sys: System) -> Proof:
     set.mm proof: ax-11 syl.
     """
     lb = ProofBuilder(sys, "alcoms")
-    hyp = lb.hyp("alcoms.1", "A. x A. y φ → ψ")
+    hyp = lb.hyp("alcoms.1", "∀ x ∀ y φ → ψ")
     # ax-11 with x and y swapped: A. y A. x φ → A. x A. y φ
-    s1 = lb.ref("s1", "A. y A. x φ → A. x A. y φ", ref="ax-11", note="ax-11 x↔y")
+    s1 = lb.ref("s1", "∀ y ∀ x φ → ∀ x ∀ y φ", ref="ax-11", note="ax-11 x↔y")
     # syl: (A. y A. x φ → A. x A. y φ), (A. x A. y φ → ψ) ⊢ (A. y A. x φ → ψ)
-    res = lb.ref("res", "A. y A. x φ → ψ", s1, hyp, ref="syl", note="syl ax-11, alcoms.1")
+    res = lb.ref("res", "∀ y ∀ x φ → ψ", s1, hyp, ref="syl", note="syl ax-11, alcoms.1")
     return lb.build(res)
 
 
@@ -4988,14 +4988,14 @@ def prove_alrot3(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "alrot3")
     # alcom x,z: A. x A. z ph <-> A. z A. x ph
-    s2 = lb.ref("s2", "A. x A. z ph <-> A. z A. x ph", ref="alcom", note="alcom x,z")
+    s2 = lb.ref("s2", "∀ x ∀ z φ ↔ ∀ z ∀ x φ", ref="alcom", note="alcom x,z")
     # albii y on s2: A. y A. x A. z ph <-> A. y A. z A. x ph
-    s3 = lb.ref("s3", "A. y A. x A. z ph <-> A. y A. z A. x ph", s2, ref="albii", note="albii s2")
+    s3 = lb.ref("s3", "∀ y ∀ x ∀ z φ ↔ ∀ y ∀ z ∀ x φ", s2, ref="albii", note="albii s2")
     # alcom x,y on A. z ph: A. x A. y A. z ph <-> A. y A. x A. z ph
-    s4 = lb.ref("s4", "A. x A. y A. z ph <-> A. y A. x A. z ph", ref="alcom", note="alcom x,y")
+    s4 = lb.ref("s4", "∀ x ∀ y ∀ z φ ↔ ∀ y ∀ x ∀ z φ", ref="alcom", note="alcom x,y")
     # bitri s4, s3: A. x A. y A. z ph <-> A. y A. z A. x ph
     res = lb.ref(
-        "res", "A. x A. y A. z ph <-> A. y A. z A. x ph", s4, s3, ref="bitri", note="bitri s4, s3"
+        "res", "∀ x ∀ y ∀ z φ ↔ ∀ y ∀ z ∀ x φ", s4, s3, ref="bitri", note="bitri s4, s3"
     )
     return lb.build(res)
 
@@ -5097,7 +5097,7 @@ def prove_ala1(sys: System) -> Proof:
     # alimi: generalize both sides of ax-1.
     res = lb.ref(
         "res",
-        "A. x φ → A. x ( ψ → φ )",
+        "∀ x φ → ∀ x ( ψ → φ )",
         s1,
         ref="alimi",
         note="alimi ax-1",
@@ -5304,7 +5304,7 @@ def prove_hbal(sys: System) -> Proof:
     # alimi hbal.1: (ph -> A. x ph) with variable y
     s1 = lb.ref(
         "s1",
-        "A. y φ → A. y A. x φ",
+        "∀ y φ → ∀ y ∀ x φ",
         hyp,
         ref="alimi",
         note="alimi hbal.1",
@@ -5312,14 +5312,14 @@ def prove_hbal(sys: System) -> Proof:
     # ax-11 with x↔y: A. y A. x φ → A. x A. y φ
     s2 = lb.ref(
         "s2",
-        "A. y A. x φ → A. x A. y φ",
+        "∀ y ∀ x φ → ∀ x ∀ y φ",
         ref="ax-11",
         note="ax-11 x↔y",
     )
     # syl: (A. y φ → A. y A. x φ), (A. y A. x φ → A. x A. y φ) ⊢ (A. y φ → A. x A. y φ)
     res = lb.ref(
         "res",
-        "A. y φ → A. x A. y φ",
+        "∀ y φ → ∀ x ∀ y φ",
         s1,
         s2,
         ref="syl",
@@ -5374,12 +5374,12 @@ def prove_hbxfrbi(sys: System) -> Proof:
     set.mm proof: wal albii 3imtr4i.
     """
     lb = ProofBuilder(sys, "hbxfrbi")
-    h1 = lb.hyp("hbxfrbi.1", "( ph <-> ps )")
-    h2 = lb.hyp("hbxfrbi.2", "( ps -> A. x ps )")
+    h1 = lb.hyp("hbxfrbi.1", "( φ ↔ ψ )")
+    h2 = lb.hyp("hbxfrbi.2", "( ψ → ∀ x ψ )")
     # albii: from ( ph <-> ps ) get ( A. x ph <-> A. x ps )
     s1 = lb.ref(
         "s1",
-        "( A. x ph <-> A. x ps )",
+        "( ∀ x φ ↔ ∀ x ψ )",
         h1,
         ref="albii",
         note="albii hbxfrbi.1",
@@ -5388,7 +5388,7 @@ def prove_hbxfrbi(sys: System) -> Proof:
     #     ⊢ ( ph -> A. x ph )
     res = lb.ref(
         "res",
-        "( ph -> A. x ph )",
+        "( φ → ∀ x φ )",
         h2,
         h1,
         s1,
@@ -5407,12 +5407,12 @@ def prove_hbald(sys: System) -> Proof:
     set.mm proof: wal alimdh ax-11 syl6.
     """
     lb = ProofBuilder(sys, "hbald")
-    hyp1 = lb.hyp("hbald.1", "φ → A. y φ")
-    hyp2 = lb.hyp("hbald.2", "φ → ( ψ → A. x ψ )")
+    hyp1 = lb.hyp("hbald.1", "φ → ∀ y φ")
+    hyp2 = lb.hyp("hbald.2", "φ → ( ψ → ∀ x ψ )")
     # alimdh: (φ → A.y φ), (φ → (ψ → A.x ψ)) ⊢ (φ → (A.y ψ → A.y A.x ψ))
     s1 = lb.ref(
         "s1",
-        "φ → ( A. y ψ → A. y A. x ψ )",
+        "φ → ( ∀ y ψ → ∀ y ∀ x ψ )",
         hyp1,
         hyp2,
         ref="alimdh",
@@ -5421,14 +5421,14 @@ def prove_hbald(sys: System) -> Proof:
     # ax-11 with x↔y: A.y A.x ψ → A.x A.y ψ
     s2 = lb.ref(
         "s2",
-        "A. y A. x ψ → A. x A. y ψ",
+        "∀ y ∀ x ψ → ∀ x ∀ y ψ",
         ref="ax-11",
         note="ax-11 x↔y",
     )
     # syl6: (φ → (A.y ψ → A.y A.x ψ)), (A.y A.x ψ → A.x A.y ψ) ⊢ (φ → (A.y ψ → A.x A.y ψ))
     res = lb.ref(
         "res",
-        "φ → ( A. y ψ → A. x A. y ψ )",
+        "φ → ( ∀ y ψ → ∀ x ∀ y ψ )",
         s1,
         s2,
         ref="syl6",
@@ -5449,7 +5449,7 @@ def prove_albi(sys: System) -> Proof:
     # al2imi with biimp: A. x ( φ ↔ ψ ) → ( A. x φ → A. x ψ )
     s2 = lb.ref(
         "s2",
-        "A. x ( φ ↔ ψ ) → ( A. x φ → A. x ψ )",
+        "∀ x ( φ ↔ ψ ) → ( ∀ x φ → ∀ x ψ )",
         s1,
         ref="al2imi",
         note="al2imi biimp",
@@ -5459,7 +5459,7 @@ def prove_albi(sys: System) -> Proof:
     # al2imi with biimpr: A. x ( φ ↔ ψ ) → ( A. x ψ → A. x φ )
     s4 = lb.ref(
         "s4",
-        "A. x ( φ ↔ ψ ) → ( A. x ψ → A. x φ )",
+        "∀ x ( φ ↔ ψ ) → ( ∀ x ψ → ∀ x φ )",
         s3,
         ref="al2imi",
         note="al2imi biimpr",
@@ -5468,7 +5468,7 @@ def prove_albi(sys: System) -> Proof:
     #  ⊢ (A.x(φ↔ψ) → (A.x φ ↔ A.x ψ))
     res = lb.ref(
         "res",
-        "A. x ( φ ↔ ψ ) → ( A. x φ ↔ A. x ψ )",
+        "∀ x ( φ ↔ ψ ) → ( ∀ x φ ↔ ∀ x ψ )",
         s2,
         s4,
         ref="impbid",
@@ -5485,18 +5485,18 @@ def prove_albii(sys: System) -> Proof:
     set.mm proof: wb wal albi mpg.
     """
     lb = ProofBuilder(sys, "albii")
-    h1 = lb.hyp("albii.1", "( ph <-> ps )")
+    h1 = lb.hyp("albii.1", "( φ ↔ ψ )")
     # albi: A. x ( ph <-> ps ) -> ( A. x ph <-> A. x ps )
     s1 = lb.ref(
         "s1",
-        "A. x ( ph <-> ps ) -> ( A. x ph <-> A. x ps )",
+        "∀ x ( φ ↔ ψ ) → ( ∀ x φ ↔ ∀ x ψ )",
         ref="albi",
         note="albi",
     )
     # mpg: from (A. x ... -> ...) and (ph <-> ps), get (A. x ph <-> A. x ps)
     res = lb.ref(
         "res",
-        "( A. x ph <-> A. x ps )",
+        "( ∀ x φ ↔ ∀ x ψ )",
         s1,
         h1,
         ref="mpg",
@@ -5513,11 +5513,11 @@ def prove_2albii(sys: System) -> Proof:
     set.mm proof: wal albii.
     """
     lb = ProofBuilder(sys, "2albii")
-    h1 = lb.hyp("albii.1", "( ph <-> ps )")
+    h1 = lb.hyp("albii.1", "( φ ↔ ψ )")
     # albii with y: (A. y ph <-> A. y ps)
     s1 = lb.ref(
         "s1",
-        "( A. y ph <-> A. y ps )",
+        "( ∀ y φ ↔ ∀ y ψ )",
         h1,
         ref="albii",
         note="albii with y",
@@ -5525,7 +5525,7 @@ def prove_2albii(sys: System) -> Proof:
     # albii with x: (A. x A. y ph <-> A. x A. y ps)
     res = lb.ref(
         "res",
-        "( A. x A. y ph <-> A. x A. y ps )",
+        "( ∀ x ∀ y φ ↔ ∀ x ∀ y ψ )",
         s1,
         ref="albii",
         note="albii with x",
@@ -5541,11 +5541,11 @@ def prove_3albii(sys: System) -> Proof:
     set.mm proof: wal 2albii albii.
     """
     lb = ProofBuilder(sys, "3albii")
-    h1 = lb.hyp("albii.1", "( ph <-> ps )")
+    h1 = lb.hyp("albii.1", "( φ ↔ ψ )")
     # 2albii with y,z: (A. y A. z ph <-> A. y A. z ps)
     s1 = lb.ref(
         "s1",
-        "( A. y A. z ph <-> A. y A. z ps )",
+        "( ∀ y ∀ z φ ↔ ∀ y ∀ z ψ )",
         h1,
         ref="2albii",
         note="2albii with y,z",
@@ -5553,7 +5553,7 @@ def prove_3albii(sys: System) -> Proof:
     # albii with x: (A. x A. y A. z ph <-> A. x A. y A. z ps)
     res = lb.ref(
         "res",
-        "( A. x A. y A. z ph <-> A. x A. y A. z ps )",
+        "( ∀ x ∀ y ∀ z φ ↔ ∀ x ∀ y ∀ z ψ )",
         s1,
         ref="albii",
         note="albii with x",
@@ -5572,7 +5572,7 @@ def prove_albidh(sys: System) -> Proof:
     # alrimih: (ph -> A. x ph), (ph -> (ps <-> ch)) |- (ph -> A. x (ps <-> ch))
     s1 = lb.ref(
         "s1",
-        "φ → A. x ( ψ ↔ χ )",
+        "φ → ∀ x ( ψ ↔ χ )",
         hyp1,
         hyp2,
         ref="alrimih",
@@ -5581,7 +5581,7 @@ def prove_albidh(sys: System) -> Proof:
     # albi: A. x (ps <-> ch) -> (A. x ps <-> A. x ch)
     s2 = lb.ref(
         "s2",
-        "A. x ( ψ ↔ χ ) → ( A. x ψ ↔ A. x χ )",
+        "∀ x ( ψ ↔ χ ) → ( ∀ x ψ ↔ ∀ x χ )",
         ref="albi",
         note="albi",
     )
@@ -5590,7 +5590,7 @@ def prove_albidh(sys: System) -> Proof:
     #  |- (ph -> (A. x ps <-> A. x ch))
     res = lb.ref(
         "res",
-        "φ → ( A. x ψ ↔ A. x χ )",
+        "φ → ( ∀ x ψ ↔ ∀ x χ )",
         s1,
         s2,
         ref="syl",
@@ -5607,13 +5607,13 @@ def prove_albidv(sys: System) -> Proof:
     set.mm proof: ax-5 albidh.
     """
     lb = ProofBuilder(sys, "albidv")
-    hyp = lb.hyp("albidv.1", "ph → ( ps ↔ ch )")
+    hyp = lb.hyp("albidv.1", "φ → ( ψ ↔ χ )")
     # ax-5: ph → A. x ph
-    s1 = lb.ref("s1", "ph → A. x ph", ref="ax-5", note="ax-5 — ax-5")
+    s1 = lb.ref("s1", "φ → ∀ x φ", ref="ax-5", note="ax-5 — ax-5")
     # albidh: (ph → A. x ph), (ph → (ps ↔ ch)) ⊢ (ph → (A. x ps ↔ A. x ch))
     res = lb.ref(
         "res",
-        "ph → ( A. x ps ↔ A. x ch )",
+        "φ → ( ∀ x ψ ↔ ∀ x χ )",
         s1,
         hyp,
         ref="albidh",
@@ -5631,11 +5631,11 @@ def prove_2albidv(sys: System) -> Proof:
     set.mm proof: wal albidv.
     """
     lb = ProofBuilder(sys, "2albidv")
-    hyp = lb.hyp("2albidv.1", "ph → ( ps ↔ ch )")
+    hyp = lb.hyp("2albidv.1", "φ → ( ψ ↔ χ )")
     # albidv: (ph → (ps ↔ ch)) ⊢ ph → (A. y ps ↔ A. y ch)
     s1 = lb.ref(
         "s1",
-        "ph → ( A. y ps ↔ A. y ch )",
+        "φ → ( ∀ y ψ ↔ ∀ y χ )",
         hyp,
         ref="albidv",
         note="albidv 2albidv.1",
@@ -5643,7 +5643,7 @@ def prove_2albidv(sys: System) -> Proof:
     # albidv: (ph → (A. y ps ↔ A. y ch)) ⊢ ph → (A. x A. y ps ↔ A. x A. y ch)
     res = lb.ref(
         "res",
-        "ph → ( A. x A. y ps ↔ A. x A. y ch )",
+        "φ → ( ∀ x ∀ y ψ ↔ ∀ x ∀ y χ )",
         s1,
         ref="albidv",
         note="albidv s1",
@@ -5663,7 +5663,7 @@ def prove_eximal(sys: System) -> Proof:
     # df-ex: E. x ph <-> ¬ A. x ¬ ph
     s1 = lb.ref(
         "s1",
-        "E. x ph <-> ¬ A. x ¬ ph",
+        "∃ x φ ↔ ¬ ∀ x ¬ φ",
         ref="df-ex",
         note="df-ex",
     )
@@ -5671,7 +5671,7 @@ def prove_eximal(sys: System) -> Proof:
     # imbi1i: (E. x ph -> ps) <-> (¬ A. x ¬ ph -> ps)
     s2 = lb.ref(
         "s2",
-        "( E. x ph → ps ) <-> ( ¬ A. x ¬ ph → ps )",
+        "( ∃ x φ → ψ ) ↔ ( ¬ ∀ x ¬ φ → ψ )",
         s1,
         ref="imbi1i",
         note="imbi1i df-ex",
@@ -5680,7 +5680,7 @@ def prove_eximal(sys: System) -> Proof:
     # con1b: (¬ A. x ¬ ph -> ps) <-> (¬ ps -> A. x ¬ ph)
     s3 = lb.ref(
         "s3",
-        "( ¬ A. x ¬ ph → ps ) <-> ( ¬ ps → A. x ¬ ph )",
+        "( ¬ ∀ x ¬ φ → ψ ) ↔ ( ¬ ψ → ∀ x ¬ φ )",
         ref="con1b",
         note="con1b",
     )
@@ -5688,7 +5688,7 @@ def prove_eximal(sys: System) -> Proof:
     # bitri: combine s2 and s3
     res = lb.ref(
         "res",
-        "( E. x ph → ps ) <-> ( ¬ ps → A. x ¬ ph )",
+        "( ∃ x φ → ψ ) ↔ ( ¬ ψ → ∀ x ¬ φ )",
         s2,
         s3,
         ref="bitri",
@@ -5707,21 +5707,21 @@ def prove_ax5e(sys: System) -> Proof:
     # eximal with ps := ph: (E. x ph → ph) ↔ (¬ ph → A. x ¬ ph)
     s1 = lb.ref(
         "s1",
-        "( E. x ph → ph ) ↔ ( ¬ ph → A. x ¬ ph )",
+        "( ∃ x φ → φ ) ↔ ( ¬ φ → ∀ x ¬ φ )",
         ref="eximal",
         note="eximal with ps := ph",
     )
     # ax-5 with ph := ¬ ph: ¬ ph → A. x ¬ ph
     s2 = lb.ref(
         "s2",
-        "¬ ph → A. x ¬ ph",
+        "¬ φ → ∀ x ¬ φ",
         ref="ax-5",
         note="ax-5 — ax-5",
     )
     # mpbir: from biconditional and RHS, conclude LHS
     res = lb.ref(
         "res",
-        "E. x ph → ph",
+        "∃ x φ → φ",
         s2,
         s1,
         ref="mpbir",
@@ -6448,14 +6448,14 @@ def prove_19_38b(sys: System) -> Proof:
     # id: F/ x ps -> F/ x ps
     s3 = lb.ref(
         "s3",
-        "F/ x ψ → F/ x ψ",
+        "Ⅎ x ψ → Ⅎ x ψ",
         ref="id",
         note="id",
     )
     # nfrd with hypothesis id: (F/ x ps -> (E. x ps -> A. x ps))
     s4 = lb.ref(
         "s4",
-        "F/ x ψ → ( ∃ x ψ → ∀ x ψ )",
+        "Ⅎ x ψ → ( ∃ x ψ → ∀ x ψ )",
         s3,
         ref="nfrd",
         note="nfrd id",
@@ -6464,7 +6464,7 @@ def prove_19_38b(sys: System) -> Proof:
     # F/ x ps -> (A. x (ph -> ps) -> (E. x ph -> A. x ps))
     s5 = lb.ref(
         "s5",
-        "F/ x ψ → ( ∀ x ( φ → ψ ) → ( ∃ x φ → ∀ x ψ ) )",
+        "Ⅎ x ψ → ( ∀ x ( φ → ψ ) → ( ∃ x φ → ∀ x ψ ) )",
         s2,
         s4,
         ref="syl9r",
@@ -6474,7 +6474,7 @@ def prove_19_38b(sys: System) -> Proof:
     # (F/ x ps -> ((E. x ph -> A. x ps) <-> A. x (ph -> ps)))
     res = lb.ref(
         "res",
-        "F/ x ψ → ( ( ∃ x φ → ∀ x ψ ) ↔ ∀ x ( φ → ψ ) )",
+        "Ⅎ x ψ → ( ( ∃ x φ → ∀ x ψ ) ↔ ∀ x ( φ → ψ ) )",
         s1,
         s5,
         ref="impbid2",
@@ -6502,14 +6502,14 @@ def prove_19_38a(sys: System) -> Proof:
     # id: Ⅎ x φ → Ⅎ x φ
     s2 = lb.ref(
         "s2",
-        "F/ x φ → F/ x φ",
+        "Ⅎ x φ → Ⅎ x φ",
         ref="id",
         note="id",
     )
     # nfrd with hypothesis id: Ⅎ x φ → ( ∃ x φ → ∀ x φ )
     s3 = lb.ref(
         "s3",
-        "F/ x φ → ( ∃ x φ → ∀ x φ )",
+        "Ⅎ x φ → ( ∃ x φ → ∀ x φ )",
         s2,
         ref="nfrd",
         note="nfrd id",
@@ -6525,7 +6525,7 @@ def prove_19_38a(sys: System) -> Proof:
     # Ⅎ x φ → ( ∀ x ( φ → ψ ) → ( ∃ x φ → ∀ x ψ ) )
     s5 = lb.ref(
         "s5",
-        "F/ x φ → ( ∀ x ( φ → ψ ) → ( ∃ x φ → ∀ x ψ ) )",
+        "Ⅎ x φ → ( ∀ x ( φ → ψ ) → ( ∃ x φ → ∀ x ψ ) )",
         s3,
         s4,
         ref="syl9",
@@ -6535,7 +6535,7 @@ def prove_19_38a(sys: System) -> Proof:
     # ( Ⅎ x φ → ( ( ∃ x φ → ∀ x ψ ) ↔ ∀ x ( φ → ψ ) ) )
     res = lb.ref(
         "res",
-        "F/ x φ → ( ( ∃ x φ → ∀ x ψ ) ↔ ∀ x ( φ → ψ ) )",
+        "Ⅎ x φ → ( ( ∃ x φ → ∀ x ψ ) ↔ ∀ x ( φ → ψ ) )",
         s1,
         s5,
         ref="impbid2",
@@ -7022,8 +7022,8 @@ def prove_altru(sys: System) -> Proof:
     set.mm proof: wtru tru ax-gen.
     """
     lb = ProofBuilder(sys, "altru")
-    s_tru = lb.ref("s_tru", "T.", ref="tru", note="tru")
-    s_gen = lb.ref("s_gen", "T. → ∀ x T.", ref="ax-5", note="ax-5 — ax-gen")
+    s_tru = lb.ref("s_tru", "⊤", ref="tru", note="tru")
+    s_gen = lb.ref("s_gen", "⊤ → ∀ x ⊤", ref="ax-5", note="ax-5 — ax-gen")
     res = lb.mp("res", s_tru, s_gen, note="MP tru, ax-5")
     return lb.build(res)
 
@@ -7149,7 +7149,7 @@ def prove_camestres(sys: System) -> Proof:
     # alimi: A. x ( φ → ψ ) → A. x ( ¬ ψ → ¬ φ )
     s2 = lb.ref(
         "s2",
-        "A. x ( φ → ψ ) → A. x ( ¬ ψ → ¬ φ )",
+        "∀ x ( φ → ψ ) → ∀ x ( ¬ ψ → ¬ φ )",
         s1,
         ref="alimi",
         note="alimi con3",
@@ -7948,13 +7948,13 @@ def prove_euex(sys: System) -> Proof:
     lb = ProofBuilder(sys, "euex")
     s1 = lb.ref(
         "s1",
-        "E! x φ ↔ ( E. x φ ∧ E* x φ )",
+        "∃! x φ ↔ ( ∃ x φ ∧ ∃* x φ )",
         ref="df-eu",
         note="df-eu",
     )
     res = lb.ref(
         "res",
-        "E! x φ → E. x φ",
+        "∃! x φ → ∃ x φ",
         s1,
         ref="simplbi",
         note="simplbi df-eu",
@@ -7971,13 +7971,13 @@ def prove_2eu2ex(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "2eu2ex")
     # euex: E! y φ → ∃ y φ
-    s1 = lb.ref("s1", "E! y φ → ∃ y φ", ref="euex", note="euex")
+    s1 = lb.ref("s1", "∃! y φ → ∃ y φ", ref="euex", note="euex")
     # eximi: ∃ x E! y φ → ∃ x ∃ y φ
-    s2 = lb.ref("s2", "∃ x E! y φ → ∃ x ∃ y φ", s1, ref="eximi", note="eximi euex")
+    s2 = lb.ref("s2", "∃ x ∃! y φ → ∃ x ∃ y φ", s1, ref="eximi", note="eximi euex")
     # euex: E! x E! y φ → ∃ x E! y φ
-    s3 = lb.ref("s3", "E! x E! y φ → ∃ x E! y φ", ref="euex", note="euex")
+    s3 = lb.ref("s3", "∃! x ∃! y φ → ∃ x ∃! y φ", ref="euex", note="euex")
     # syl: E! x E! y φ → ∃ x ∃ y φ
-    res = lb.ref("res", "E! x E! y φ → ∃ x ∃ y φ", s3, s2, ref="syl", note="syl euex, eximi")
+    res = lb.ref("res", "∃! x ∃! y φ → ∃ x ∃ y φ", s3, s2, ref="syl", note="syl euex, eximi")
     return lb.build(res)
 
 
@@ -7990,13 +7990,13 @@ def prove_eumo(sys: System) -> Proof:
     lb = ProofBuilder(sys, "eumo")
     s1 = lb.ref(
         "s1",
-        "E! x φ ↔ ( E. x φ ∧ E* x φ )",
+        "∃! x φ ↔ ( ∃ x φ ∧ ∃* x φ )",
         ref="df-eu",
         note="df-eu",
     )
     res = lb.ref(
         "res",
-        "E! x φ → E* x φ",
+        "∃! x φ → ∃* x φ",
         s1,
         ref="simprbi",
         note="simprbi df-eu",
@@ -8012,8 +8012,8 @@ def prove_eumoi(sys: System) -> Proof:
     (Contributed by NM, 19-Apr-1994.)
     """
     lb = ProofBuilder(sys, "eumoi")
-    hyp = lb.hyp("eumoi.1", "E! x φ")
-    s1 = lb.ref("s1", "E! x φ → E* x φ", ref="eumo", note="eumo")
+    hyp = lb.hyp("eumoi.1", "∃! x φ")
+    s1 = lb.ref("s1", "∃! x φ → ∃* x φ", ref="eumo", note="eumo")
     res = lb.mp("res", hyp, s1, "MP eumoi.1, eumo")
     return lb.build(res)
 
@@ -9115,13 +9115,13 @@ def prove_exbidv(sys: System) -> Proof:
     (Contributed by NM, 19-Apr-1994.)
     """
     lb = ProofBuilder(sys, "exbidv")
-    hyp = lb.hyp("albidv.1", "ph → ( ps ↔ ch )")
+    hyp = lb.hyp("albidv.1", "φ → ( ψ ↔ χ )")
     # ax-5: ph → ∀ x ph
-    s1 = lb.ref("s1", "ph → ∀ x ph", ref="ax-5", note="ax-5 — ax-5")
+    s1 = lb.ref("s1", "φ → ∀ x φ", ref="ax-5", note="ax-5 — ax-5")
     # exbidh: (ph → ∀ x ph), (ph → (ps ↔ ch)) ⊢ (ph → (∃ x ps ↔ ∃ x ch))
     res = lb.ref(
         "res",
-        "ph → ( ∃ x ps ↔ ∃ x ch )",
+        "φ → ( ∃ x ψ ↔ ∃ x χ )",
         s1,
         hyp,
         ref="exbidh",
@@ -11892,14 +11892,14 @@ def prove_nfa1(sys: System) -> Proof:
     # nfe1 with φ := ¬ φ: F/ x ∃ x ¬ φ
     s2 = lb.ref(
         "s2",
-        "F/ x ∃ x ¬ φ",
+        "Ⅎ x ∃ x ¬ φ",
         ref="nfe1",
         note="nfe1 with φ := ¬ φ",
     )
     # nfn: from F/ x ∃ x ¬ φ, get F/ x ¬ ∃ x ¬ φ
     s3 = lb.ref(
         "s3",
-        "F/ x ¬ ∃ x ¬ φ",
+        "Ⅎ x ¬ ∃ x ¬ φ",
         s2,
         ref="nfn",
         note="nfn nfe1",
@@ -11908,7 +11908,7 @@ def prove_nfa1(sys: System) -> Proof:
     #   get F/ x ∀ x φ
     res = lb.ref(
         "res",
-        "F/ x ∀ x φ",
+        "Ⅎ x ∀ x φ",
         s1,
         s3,
         ref="nfxfr",
@@ -11937,7 +11937,7 @@ def prove_nfa2(sys: System) -> Proof:
     # nfa1 with φ := ∀ y φ: F/ x ∀ x ∀ y φ
     s2 = lb.ref(
         "s2",
-        "F/ x ∀ x ∀ y φ",
+        "Ⅎ x ∀ x ∀ y φ",
         ref="nfa1",
         note="nfa1 with ∀ y φ",
     )
@@ -11945,7 +11945,7 @@ def prove_nfa2(sys: System) -> Proof:
     #   derive F/ x ∀ y ∀ x φ
     res = lb.ref(
         "res",
-        "F/ x ∀ y ∀ x φ",
+        "Ⅎ x ∀ y ∀ x φ",
         s1,
         s2,
         ref="nfxfr",
@@ -11991,13 +11991,13 @@ def prove_nfna1(sys: System) -> Proof:
     lb = ProofBuilder(sys, "nfna1")
     s1 = lb.ref(
         "s1",
-        "F/ x ∀ x φ",
+        "Ⅎ x ∀ x φ",
         ref="nfa1",
         note="nfa1",
     )
     res = lb.ref(
         "res",
-        "F/ x ¬ ∀ x φ",
+        "Ⅎ x ¬ ∀ x φ",
         s1,
         ref="nfn",
         note="nfn nfa1",
@@ -14536,7 +14536,7 @@ def prove_cbveuvw(sys: System) -> Proof:
     # cbvexvw: ( E. x φ ↔ E. y ψ )
     s1 = lb.ref(
         "s1",
-        "( E. x φ ↔ E. y ψ )",
+        "( ∃ x φ ↔ ∃ y ψ )",
         hyp,
         ref="cbvexvw",
         note="cbvexvw",
@@ -14545,7 +14545,7 @@ def prove_cbveuvw(sys: System) -> Proof:
     # cbvmovw: ( E* x φ ↔ E* y ψ )
     s2 = lb.ref(
         "s2",
-        "( E* x φ ↔ E* y ψ )",
+        "( ∃* x φ ↔ ∃* y ψ )",
         hyp,
         ref="cbvmovw",
         note="cbvmovw",
@@ -14554,7 +14554,7 @@ def prove_cbveuvw(sys: System) -> Proof:
     # anbi12i: ( ( E. x φ ∧ E* x φ ) ↔ ( E. y ψ ∧ E* y ψ ) )
     s3 = lb.ref(
         "s3",
-        "( ( E. x φ ∧ E* x φ ) ↔ ( E. y ψ ∧ E* y ψ ) )",
+        "( ( ∃ x φ ∧ ∃* x φ ) ↔ ( ∃ y ψ ∧ ∃* y ψ ) )",
         s1,
         s2,
         ref="anbi12i",
@@ -14564,7 +14564,7 @@ def prove_cbveuvw(sys: System) -> Proof:
     # df-eu: ( E! x φ ↔ ( E. x φ ∧ E* x φ ) )
     s4 = lb.ref(
         "s4",
-        "E! x φ ↔ ( E. x φ ∧ E* x φ )",
+        "∃! x φ ↔ ( ∃ x φ ∧ ∃* x φ )",
         ref="df-eu",
         note="df-eu",
     )
@@ -14572,7 +14572,7 @@ def prove_cbveuvw(sys: System) -> Proof:
     # df-eu: ( E! y ψ ↔ ( E. y ψ ∧ E* y ψ ) )
     s5 = lb.ref(
         "s5",
-        "E! y ψ ↔ ( E. y ψ ∧ E* y ψ )",
+        "∃! y ψ ↔ ( ∃ y ψ ∧ ∃* y ψ )",
         ref="df-eu",
         note="df-eu",
     )
@@ -14580,7 +14580,7 @@ def prove_cbveuvw(sys: System) -> Proof:
     # 3bitr4i: ( E! x φ ↔ E! y ψ )
     res = lb.ref(
         "res",
-        "( E! x φ ↔ E! y ψ )",
+        "( ∃! x φ ↔ ∃! y ψ )",
         s3,
         s4,
         s5,

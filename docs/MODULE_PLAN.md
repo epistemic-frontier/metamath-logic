@@ -1,70 +1,49 @@
-# metamath-logic Module Plan and Current Status
+# How the logic package fits together
 
-This document originally tracked migration from the set.mm logic range into
-Python. The migration phases below are retained as historical context; the
-authoritative current status is stated first so the old plan is not mistaken
-for unfinished work.
+[Start here](../README.md) · [Lemma catalogue](../LEMMA_CATALOGUE.md) · [Authoring guide](../AUTHORING_STYLE_GUIDE.md)
 
-## Current status
+## Follow a theorem through the build
 
-The implementation is split into `logic.propositional.hilbert` and
-`logic.predicate.hilbert`. Their registries contain 1,779 and 902 proofs,
-respectively (2,681 total), and the complete registry is emitted.
+1. Look up the `set.mm` label in the [catalogue](../LEMMA_CATALOGUE.md).
+   The **Category** column identifies the registry. The **Source module** link
+   opens the function that constructs the proof.
+2. The [propositional registry](../src/logic/propositional/hilbert/theorems.py)
+   and [predicate registry](../src/logic/predicate/hilbert/theorems.py)
+   map labels to constructors. A constructor runs against `System` or
+   `PredicateSystem` and returns a `Proof` with a statement and ordered steps.
+3. [`build(ctx)`](../src/logic/build.py) uses the prelude's symbols, emits
+   syntax and axioms, and translates the steps into Metamath proof labels.
+   Predicate proofs can refer to propositional results. The two systems share
+   an interner and a name resolver.
+4. ProofScaffold links the prelude and logic units, writes
+   `target/metamath-logic_full.mm` and runs `mmverify`. For a downstream
+   dependency, check `mm.export(...)` in the builder. A label can occur in the
+   database without being available through `ctx.deps`.
 
-All 2,681 registered constructors have corresponding `$p` statements. The
-monolith has 2,684 proofs including `idi`, `a1ii` and `weq`. ProofScaffold
-0.0.10 counts 5,341 emitted labels when it includes hypotheses and axioms.
-The [predicate sort contract](PREDICATE_HILBERT_MODULES.md#predicate-sorts-and-scope)
-covers all 902 predicate entries, with `wel` now derived from `cv` and `wcel`.
+## Reading the counts
 
-Propositional mathematical content is divided by connective among
-`implication.py`, `negation.py`, `equivalence.py`, `conjunction.py`,
-`disjunction.py`, `constants.py`, `truth_tables.py`, `adder.py`, `stoic.py`,
-and `axiomatizations/`; `theorems.py` is the aggregate registry.
+| Count | What it measures |
+| ---: | --- |
+| 1,779 | [Propositional](PROPOSITIONAL_HILBERT_MODULES.md) constructors |
+| 902 | [Predicate](PREDICATE_HILBERT_MODULES.md) constructors, including `wel` |
+| 2,681 | Distinct registry labels, all emitted as `$p` statements |
+| 2,684 | Proofs in the linked database, including `idi`, `a1ii` and `weq` from the builder |
+| 5,341 | Labels in the **logic unit** reported by ProofScaffold 0.0.10, including axioms and hypotheses |
 
-Predicate architecture is intentionally compact:
+Two of the proofs establish syntax. `weq` and `wel` prove well-formedness
+(`wff`) for equality and membership. The other proofs have typecode `|-`.
+Counting only `|-` statements misses both syntax proofs. Counting all linked
+labels also includes the prelude. See the [database audit](ENGINEERING_GUARDRAILS.md#audit-the-proof-labels)
+for a reproducible check.
 
-```text
-logic/predicate/hilbert/
-  __init__.py       # public PredicateSystem facade
-  _builtins.py      # internal tokens
-  _structures.py    # internal Expr structures
-  _internal.py      # internal processing
-  axioms.py         # public axiom schemas
-  lemmas.py         # public proof constructors
-  definitions.py    # additional predicate proofs
-  theorems.py       # public registry
-```
+## Changes since v0.0.7
 
-The package facade exposes `PredicateSystem`. Axiom proof labels use
-canonical set.mm spelling `ax-1` through `ax-13`; names such as `A1` and `AX5`
-are only Python-safe Expr identifiers.
+| Change | Consequence |
+| --- | --- |
+| [Typed predicate binders](https://github.com/epistemic-frontier/metamath-logic/pull/8) | A binder requires a declared `setvar`. Equality and membership use class syntax through `cv`. Rebuild consumers against the new frames. |
+| [Downstream scope checks](https://github.com/epistemic-frontier/metamath-logic/pull/9) | The compatibility run replays the built database with a verifier that rejects inactive or duplicate floating hypotheses. |
+| [Unicode authoring](https://github.com/epistemic-frontier/metamath-logic/pull/10) | CI checks repository formula literals. Parser aliases and canonical ASCII output remain available. |
+| [Predicate axiom registry](https://github.com/epistemic-frontier/metamath-logic/pull/11) | Emission and proof lowering share compiled templates for `ax-4` through `ax-13`. A regression test also checks their hypotheses and disjointness conditions. |
 
-## Historical migration plan
-
-The original plan grouped work into propositional core, implication,
-remaining connectives, then predicate calculus (lines 14721–24944 in the
-then-current local set.mm snapshot; the synchronized snapshot now uses
-14761–24984). It also
-proposed finer predicate files such as `quantifiers.py`, `not_free.py`, and
-`equality.py`. Those were planning boundaries, not the final architecture;
-their implemented mathematical content now resides in predicate `axioms.py`,
-`lemmas.py`, and `theorems.py`.
-
-Similarly, earlier references to skeleton modules, connective-lowering
-blockers, `pm2.07` being registered-only, placeholder predicate axioms, and an
-unemitted predicate registry described intermediate states and are now
-superseded. The current build has full registry emission, including `dfifp4`.
-The duplicate package-local modus-tollens constructor was removed in favor of
-the canonical set.mm theorem `mto`.
-
-## Verification
-
-```bash
-uv run --frozen skfd verify --level 1 metamath-logic
-```
-
-The catalogue is a derived release artifact, not part of each theorem change.
-Regenerate it once during release preparation with
-`uv run --frozen python tools/generate_lemma_catalogue.py`, then validate it
-with the same command plus `--check`.
+For the upstream snapshot, historical ranges and differences in the formulas,
+see the [migration guide](LOGIC_MIGRATION_GUIDE.md).

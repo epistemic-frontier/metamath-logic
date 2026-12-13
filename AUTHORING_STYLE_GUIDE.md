@@ -1,287 +1,137 @@
-# metamath-logic Authoring Style Guide
+# Authoring proofs in metamath-logic
 
-This document defines the authoring conventions for `metamath-logic`.
-It is aligned with the ProofScaffold **BuilderV2 v1 frozen contract** and the migration plan:
+[Package overview](README.md) · [Module map](docs/MODULE_PLAN.md) · [Verification](README.md#verification)
 
-- BuilderV2 invariants: [009_builder-v2.md](file:///Users/mingli/MetaMath/proof-scaffold/references/009_builder-v2.md)
-- Motivation / friction points: [017-builder_v2.md](file:///Users/mingli/MetaMath/proof-scaffold/projects/017-builder_v2.md)
-- Migration slices / acceptance: [018-builder-v2-migration.md](file:///Users/mingli/MetaMath/proof-scaffold/projects/018-builder-v2-migration.md)
+Start with a `set.mm` label. Search the [catalogue](LEMMA_CATALOGUE.md) for
+its constructor, then follow the source link to the proof. Use the same label
+in the registry, the `ProofBuilder` name and any `ref=` that invokes it.
 
-The goal is to keep author code “math-first” while ensuring the toolchain can deterministically build, link, and verify artifacts.
+## Write a proof
 
-## 0. Non-Negotiable Invariants
+The inference `a1i` derives `ψ → φ` from `φ`. This runnable example reconstructs
+[the existing proof](src/logic/propositional/hilbert/implication.py) and
+compares its conclusion with the registered one.
 
-These are the rules we optimize everything else around:
+```python
+from skfd.core.symbols import SymbolInterner
+from skfd.proof import ProofBuilder
+from logic.propositional.hilbert import make
+from logic.propositional.hilbert.theorems import SETMM_TO_HILBERT_LEMMAS
 
-1. **Single build entrypoint**: packages expose `build(ctx)` only.
-2. **SymbolId-only across package boundaries**: cross-package interaction is `SymbolId` only, not raw string tokens.
-3. **ASCII canonical artifacts**: IR and emitted `.mm` are ASCII-only and deterministic.
-4. **Unicode is authoring-only**. The parser's constructor registry resolves connective aliases. The name resolver canonicalizes variable names. See §7 for the mapping artifact.
-5. **Auto-$f by default**: authors do not hand-write repetitive `$v/$f`.
+system = make(interner=SymbolInterner())
+builder = ProofBuilder(system, "a1i")
+given = builder.hyp("a1i.1", "φ")
+axiom = builder.ref("s1", "φ → ( ψ → φ )", ref="ax-1")
+result = builder.mp("s2", given, axiom)
+proof = builder.build(result)
 
-## 1. Layer Model (Where Things Belong)
-
-Authoring stays clean only if responsibilities do not leak.
-
-### 1.1 Authoring Layer (Expr)
-
-Files in this layer must only build **Expr trees**:
-
-- formal variables (φ, ψ, χ, …)
-- constructors/connectives (→, ¬, ∧, …)
-- axiom schemas and definitions as Expr
-- lemma “proof scripts” as structured steps (still author-facing)
-
-Authoring code must not:
-
-- depend on toolchain globals
-- read builder private fields
-- manufacture temporary token names
-- perform verification
-
-### 1.2 Compilation Bridge (Expr → Wff tokens)
-
-There is exactly one place where Expr turns into token-level formulas (`Wff.tokens`):
-
-- it must use the global interner (`ctx.mm.interner`)
-- it must go through the canonicalization policy (`ctx.names`)
-
-The bridge is allowed to fail fast with a typed, local error message.
-
-### 1.3 Emission Layer (IR via MMBuilderV2)
-
-Emission consumes `SymbolId` sequences and produces IR via `MMBuilderV2` only:
-
-- no string token DSL for proof/expr payloads
-- auto-$f handles floating hypotheses
-- `mm.export(...)` is the only export mechanism
-
-## 2. Directory / File Responsibilities (Hilbert Example)
-
-Use strict separation. Each file should have one responsibility:
-
-```
-logic/propositional/hilbert/
-  _structures.py     # Language skeleton: Vars + constructors only
-  axioms.py          # Axiom schemas (Expr only)
-  _syntactic.py      # Token-level rule skeleton (mp/wi/wn/wa) if needed
-  implication.py     # Proof scripts, by category (see placement rule below)
-  negation.py
-  disjunction.py
-  conjunction.py
-  equivalence.py
-  constants.py
-  syllogism.py       # frozen legacy subdivision of implication (see below)
-  lemmas.py          # pure re-export shim (NO proof defs)
-  theorems.py        # explicit set.mm label → constructor registry
-  __init__.py        # System facade (author_env/compile/apply)
+registered = SETMM_TO_HILBERT_LEMMAS["a1i"](system)
+assert proof.statement == registered.statement
 ```
 
-The predicate facade is `logic/predicate/hilbert/__init__.py` and exposes
-`PredicateSystem`. Predicate internals are `_builtins.py`, `_structures.py`,
-and `_internal.py`; public mathematical content is in `axioms.py`, `lemmas.py`,
-and `theorems.py`. There is no predicate `system.py` or `definitions.py`.
+- `hyp` introduces a local hypothesis. Retain the returned value for later steps.
+- `ref` records a dependency and the formula you expect after substitution.
+  For an inference with hypotheses, pass earlier results from this builder in
+  the required order. The `note=` argument is commentary.
+- `mp` takes the antecedent and the implication. It records an `apply` step
+  with `ref="mp"`. The builder emits the corresponding Metamath rule as `ax-mp`.
+- `build` returns the proof object. The [full verification run](README.md#verification)
+  checks that references resolve and the proof works in the linked database.
 
-### Proof placement rule (where a `prove_*` lives)
+For a new theorem, wrap the steps in a `prove_*` function receiving the
+system. Construct the system once per build. Use each proof's own builder
+for its steps. Prefer structured steps that can be translated to Metamath.
+Keep stubs and experimental proofs out of the registries and exports.
 
-- **Every `prove_*` is defined in exactly one category file.** Never define the
-  same proof in two modules.
-- **Choose the category file from the set.mm *section* the label lives in**,
-  which set.mm keys off the *last-introduced connective in the statement* (not
-  the proof). Inference/deduction variants (`*i`, `*d`, `*dd`, `*ii`) live with
-  their closed form.
+## Choose the module and register the label
 
-  | set.mm section | file |
-  |---|---|
-  | Logical implication (pure `→`) | `implication.py` |
-  | Logical negation (`¬`) | `negation.py` |
-  | Logical equivalence (`↔`) | `equivalence.py` |
-  | Logical disjunction (`∨`) | `disjunction.py` |
-  | Logical conjunction (`∧`) | `conjunction.py` |
-  | True/false constants (`⊤`/`⊥`) | `constants.py` |
-  | Stoic / mixed connectives | `stoic.py` |
+| Material | Where to edit |
+| --- | --- |
+| Propositional theorem | Choose the [category](docs/PROPOSITIONAL_HILBERT_MODULES.md) by the statement's `set.mm` section. Keep inference and deduction variants with their closed form. |
+| Predicate theorem | Choose [lemmas.py](src/logic/predicate/hilbert/lemmas.py) or [definitions.py](src/logic/predicate/hilbert/definitions.py). Check the [predicate sorts](docs/PREDICATE_HILBERT_MODULES.md#predicate-sorts-and-scope). |
+| Propositional schema | Use an `Expr` in [axioms.py](src/logic/propositional/hilbert/axioms.py). |
+| Predicate axiom | Keep the formula, label and ordered bindings together in [`PREDICATE_AXIOMS`](src/logic/predicate/hilbert/axioms.py). Check the [side conditions](docs/PREDICATE_HILBERT_MODULES.md#one-registry-for-predicate-axioms). |
 
-- `syllogism.py` has **no** set.mm counterpart (`syl*`/`com*` are all in the
-  "Logical implication" section). Treat it as a frozen legacy bucket: leave its
-  existing contents, but **place new proofs by the rule above** — nothing new
-  goes into `syllogism.py`.
-- Category files must **not** import from one another; proof steps reference
-  lemmas by string (`ref="pm2.18"`), so placement never creates import edges.
-- Known legacy misplacements exist (e.g. `notnot`/`notnotr`/`pm2_18` in
-  `implication.py`, `pm2_01`/`pm2_43` in `syllogism.py`). Do not mass-relocate
-  them (pure churn); apply the rule to new and moved code.
-- `lemmas.py` and `theorems.py` contain no propositional `def prove_*`.
-  `lemmas.py` re-exports the full constructor surface (imports from category
-  files + `__all__`); `theorems.py` explicitly defines the
-  `SETMM_TO_HILBERT_LEMMAS` label-to-constructor registry.
+Give each constructor one definition. For example, `pm2.18` maps to
+`prove_pm2_18`. Reference other proofs by label so the category modules
+can remain independent. Keep legacy constructors in place unless their
+implementation needs to move.
 
-Current code references:
+Add new proof entries to the owning module's `MIGRATION_THEOREMS` and make
+sure its aggregate imports that map. The [propositional](src/logic/propositional/hilbert/theorems.py)
+and [predicate](src/logic/predicate/hilbert/theorems.py) aggregates reject
+duplicates within each map merge. A [test](tests/test_proof_surface.py)
+checks that the two registries are disjoint. The propositional
+[lemmas.py](src/logic/propositional/hilbert/lemmas.py) remains a compatibility
+shim. Keep package-local labels namespaced and document any public export
+in [build.py](src/logic/build.py).
 
-- Language structures: [`hilbert/_structures.py`](src/logic/propositional/hilbert/_structures.py)
-- Axioms: [`hilbert/axioms.py`](src/logic/propositional/hilbert/axioms.py)
-- Proof scripts by category: [`hilbert/implication.py`](src/logic/propositional/hilbert/implication.py), [`negation.py`](src/logic/propositional/hilbert/negation.py), [`disjunction.py`](src/logic/propositional/hilbert/disjunction.py), [`constants.py`](src/logic/propositional/hilbert/constants.py)
-- Re-export surface: [`hilbert/lemmas.py`](src/logic/propositional/hilbert/lemmas.py)
-- Registry: [`hilbert/theorems.py`](src/logic/propositional/hilbert/theorems.py)
+## Formula notation
 
-## 3. Naming Conventions
+Repository-owned formula literals **must use canonical Unicode**. The parser
+accepts ASCII for compatibility. Keep set variables, `=`, substitutions and
+operators without Unicode aliases in their existing form.
 
-### 3.1 Package identity: dist name vs module name
-
-- **Toolchain identity** is the dist/project name from `pyproject.toml` (e.g. `metamath-logic`).
-- **Python import name** is the module name (e.g. `logic`).
-- Author code should access dependencies through `ctx.deps`, never via kwargs injection.
-
-### 3.2 Labels
-
-- Use set.mm labels verbatim when the statement corresponds 1:1 with set.mm (e.g. `pm2.24`).
-- For any lemma that is not a set.mm label, require an explicit namespace prefix (e.g. `HILBERT_L1_id`).
-- Never rely on “pretty Unicode labels” for emitted artifacts; they will be canonicalized.
--
-- Export policy:
-  - set.mm-aligned labels may be exported as API surface.
-  - non-set.mm labels are internal by default; exporting them requires an explicit rationale in `build.py`.
-
-### 3.3 Files and functions
-
-- For a set.mm theorem `pm2.24`, the preferred local constructor is `prove_pm2_24`.
-- Register new constructors in `MIGRATION_THEOREMS` at the end of their owning
-  category module. [`theorems.py`](src/logic/propositional/hilbert/theorems.py)
-  composes those local mappings with the legacy registry.
-- [`lemmas.py`](src/logic/propositional/hilbert/lemmas.py) is a frozen
-  compatibility shim; routine migrations must not extend it. New theorem
-  transactions therefore touch only their owning category module.
-- [`LEMMA_CATALOGUE.md`](LEMMA_CATALOGUE.md) is a release artifact generated from
-  both registries and the build emission surface. Routine proof migrations must
-  not edit it. Release preparation runs
-  `uv run --no-sync python tools/generate_lemma_catalogue.py`; strict validation
-  uses the same command with `--check`.
-
-## 4. Authoring DSL Rules (Expr)
-
-### 4.1 Prefer constructors; allow parser as a convenience
-
-We allow both:
-
-1. **Constructor-based Expr**, for stable, refactorable authoring.
-2. **`wff("...")` parsing**, as a convenience for quick scripts and test fixtures.
-
-Rule:
-
-- If a formula is “core API surface” (axioms, key definitions), prefer constructor-based Expr.
-- If a formula is “proof script glue” and readability improves, parser strings are acceptable.
-- All new and modified repository-owned formula literals **MUST** use the canonical Unicode spellings in §7. This applies to `ProofBuilder.hyp`, `ref`, `raw` and direct `wff(...)` calls.
-- The parser continues to accept ASCII/set.mm input from clients and compatibility fixtures. IR and emitted `.mm` remain canonical ASCII.
-
-### 4.2 Keep the symbol set minimal and explicit
-
-Constructors must be declared once in the language skeleton and exported.
-Do not re-declare the same connective in multiple modules.
-
-## 5. Proof Script Contract (Lemmas)
-
-### 5.1 Default to “lowerable” steps
-
-The default lemma representation should be lowerable into a real Metamath proof (SymbolId tokens),
-using the lowered emitter path.
-
-Target step kinds:
-
-- `hyp`: local hypothesis
-- `ref`: reference to an axiom/theorem label
-- `mp`: modus ponens, explicitly referencing two prior steps
-
-This is aligned with the lowered emission support in:
-[emit_lowered_lemmas](file:///Users/mingli/MetaMath/proof-scaffold/src/skfd/authoring/emit.py#L93-L270)
-
-Hard requirements:
-
-- Every catalogue row with status `lowered/exported` must be lowerable and verifier-backed.
-- Every registered catalogue proof must be emitted by `build.py` and verifier-backed.
-
-### 5.2 Separate semantics from commentary
-
-Do not encode proof semantics in free-form text.
-
-Bad pattern:
-
-- using a single `step(...)` API and “guessing” a referenced label from the first token of a note
-
-Good pattern:
-
-- `lb.ref(..., ref="ax-1", note="...")` makes the dependency explicit
-- `note="ax-1 with (phi, psi) = (φ, ¬ψ)"` is commentary only
-
-### 5.3 Stub policy (allowed, but explicit)
-
-Stub lemmas are allowed only for experimental work that is not part of the public catalogue.
-
-- A lemma listed in [`LEMMA_CATALOGUE.md`](LEMMA_CATALOGUE.md) must not be stubbed.
-- If a lemma is stubbed, it must not be exported.
-
-## 6. build.py Style (Orchestration Only)
-
-`build(ctx)` should:
-
-- construct the system with the global interner
-- import required typecodes from deps (`wff = ctx.deps.prelude["wff"]`)
-- emit axioms, rule skeleton, lemmas in a deterministic order
-- export a fixed list of labels
-
-It should not:
-
-- perform canonicalization itself
-- construct temporary token maps
-- access any private fields of `mm`
-- bake dependency naming policy (dist vs module) into author code
-
-See: [`logic/build.py`](src/logic/build.py)
-
-## 7. Unicode / Canonicalization Rules
-
-### 7.1 What authors may write
-
-| Parser compatibility spellings | Required authoring spellings |
+| Parser input | Repository spelling |
 | --- | --- |
 | `ph ps ch th ta et ze si rh mu la ka` | `φ ψ χ θ τ η ζ σ ρ μ λ κ` |
 | `-> -. /\ \/ <-> T. F.` | `→ ¬ ∧ ∨ ↔ ⊤ ⊥` |
 | `A. E. E! E* F/ e.` | `∀ ∃ ∃! ∃* Ⅎ ∈` |
 | `-/\ -\/ \/_` | `⊼ ⊽ ⊻` |
 
-Keep ordinary set variables, equality, substitutions, and constructors without Unicode aliases unchanged.
-Labels, step names, notes, Python identifiers and emission tokens are outside this rule.
+Use `→`, `¬`, `∧` and `∨` even when the parser would accept `⇒`, `~`,
+`&` and `|`. Separate tokens with whitespace or parentheses. Keep labels,
+`ref=` values, step names, notes, Python identifiers and emission tokens
+unchanged.
 
-Run `python tools/check_notation.py` before committing. CI requires zero violations.
-Use `--fix` to rewrite simple single-line literals. Review adjacent strings and f-strings
-manually. The checker joins adjacent literals and checks static portions of dynamic
-formulas without executing code. Only a dedicated parser compatibility test may
-use `# notation: allow-ascii` on the line ending the formula argument.
+### Check or migrate formulas
 
-### 7.2 What artifacts must contain
+```bash
+uv run --frozen python tools/check_notation.py
+```
 
-- IR and `.mm` are ASCII canonical only.
-- In `*.names.json`, `used` records mappings made by `NameResolver`, including Greek variable aliases. The `@symbol` registry resolves connective aliases before name resolution. A connective can appear in the lexicon's `display` table without a corresponding `used` entry.
-- Register new connective aliases through `@symbol` and variable aliases through the lexicon. Keep the checker and equivalence tests in sync.
+[The checker](tools/check_notation.py) reports a file, line, token and
+replacement. CI requires zero violations. It inspects formula arguments of
+`hyp`, `ref`, `raw`, `_compile_str` and `wff`, including keyword arguments
+and adjacent literals. It checks static parts of f-strings without evaluating
+substitutions. Review formulas assembled at runtime separately.
 
-## 8. Determinism Rules
+Add `--fix` to rewrite unambiguous single-line literals in place. Review the
+diff, edit any remaining adjacent strings or f-strings and rerun the check.
+Only a dedicated parser compatibility test in `tests/test_*.py` may use the
+exact trailing comment `# notation: allow-ascii` on the line ending the
+formula argument. See [the equivalence tests](tests/test_notation.py).
 
-To preserve deterministic builds:
+### What reaches the database
 
-- do not iterate over plain `set`/`dict` unless the order is explicitly sorted
-- keep emission order stable and documented (axioms → skeleton → lemmas → theorems)
-- keep registry iteration stable (explicit ordered list, not `globals()` unless `export_axioms` guarantees ordering semantics you want)
+The constructor registry resolves connective aliases through `@symbol`.
+`NameResolver` canonicalizes variable aliases. The `used` list in
+`target/metamath-logic_full.names.json` can therefore record `φ` as `ph`
+while `→` appears only in the lexicon's `display` table. IR and emitted
+`.mm` tokens remain ASCII. Keep the notation checker and equivalence tests
+in sync with any new aliases.
 
-## 9. Verification Workflow (Expected)
+## Build and export
 
-The expected “green path” for this repository:
+[`build(ctx)`](src/logic/build.py) is the package entry point. Both systems
+share `ctx.mm.interner` and the extended `ctx.names`. Resolve dependencies
+with the distribution name, for example `ctx.deps["metamath-prelude"]["wff"]`.
+Pass `SymbolId` values across unit boundaries and export through `mm.export`.
 
-- `proof-scaffold`: `uv run --no-sync pytest`
-- `metamath-logic`: `uv run --no-sync skfd verify --level 1 metamath-logic`
+Use the system compiler for expressions and keep proof constructors independent
+of builder internals. Reuse ambient floating hypotheses. Reserve explicit
+bindings when a public frame requires a particular order, and keep distinct
+variables scoped to the assertion or proof that requires them. A change to
+the order of `$f` declarations can change a consumer's proof stack.
 
-The latest run reports 2,681 declared, 5,341 emitted, and 0
-declared-but-unemitted proofs; all three configured verifiers pass.
+## Before opening a PR
 
-Note: `verify` targets the dist/project name from `pyproject.toml`, not the module name.
+Run the [verification commands](README.md#verification) and compare the
+[emitted proof labels](docs/ENGINEERING_GUARDRAILS.md#audit-the-proof-labels)
+with the registries. For a notation-only change, compare the generated
+database and name mappings with a build from the same locked base. Refresh
+the derived catalogue during [release preparation](docs/ENGINEERING_GUARDRAILS.md#refresh-the-catalogue).
 
-## 10. Open Decisions (Discuss)
-
-1. **Rule surface**: do we keep `_syntactic.py` as token-level truth for `mp/wi/wn/wa`, or migrate it into a unified authoring symbol table?
+For the underlying builder contract, see ProofScaffold's
+[BuilderV2 reference](https://github.com/epistemic-frontier/proof-scaffold/blob/v0.0.10/references/009_builder-v2.md)
+and [lowering implementation](https://github.com/epistemic-frontier/proof-scaffold/blob/v0.0.10/src/skfd/authoring/emit.py).

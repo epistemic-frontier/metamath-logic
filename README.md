@@ -1,80 +1,86 @@
 # metamath-logic
 
-`metamath-logic` is a small Python package that exports the “logic” layer used by ProofScaffold-based Metamath projects.
-It provides reusable propositional and predicate logic artifacts that downstream packages can depend on and link against.
+`metamath-logic` is a Python library of Hilbert-style proofs for propositional
+logic and first-order logic with equality. You can look up a theorem by its
+`set.mm` label, inspect its Python proof, or use ProofScaffold to build a
+Metamath database for a downstream package.
 
-## Versioning
-
-- Package version: `0.0.7`
-- ProofScaffold dependency: `proof-scaffold==0.0.10`
-- Prelude dependency: `metamath-prelude==0.0.5`
+The [lemma catalogue](LEMMA_CATALOGUE.md) links **1,779 propositional** and
+**902 predicate** proofs to their constructors. The builder adds three more
+proofs, for **2,684 verified `$p` statements** in the combined database.
 
 ## Installation
 
-This package is published on PyPI: https://pypi.org/project/metamath-logic/
+To add the [published package](https://pypi.org/project/metamath-logic/) to a
+project, run `uv add metamath-logic`. The Python import is `logic`.
 
-With `uv`:
+**Working from source.** The changes to binder types, predicate axioms and
+notation described here landed **after** [v0.0.7](https://github.com/epistemic-frontier/metamath-logic/tree/v0.0.7).
+The [package metadata](pyproject.toml) still reports `0.0.7`.
+To use the updated code, run the following commands from the root of a
+[source checkout](https://github.com/epistemic-frontier/metamath-logic).
+The lock uses `proof-scaffold==0.0.10` and `metamath-prelude==0.0.5`.
 
 ```bash
-uv add metamath-logic
+uv sync --locked --dev --python 3.12
+uv run --frozen python
 ```
 
-## What this package contains
+## Inspect a proof
 
-- A ProofScaffold `build.py` entrypoint that emits the logic layer as a linkable unit.
-- Authoring-facing propositional and predicate logic libraries (Hilbert-style systems).
-- Complete propositional and predicate theorem registries: 2,681 declared
-  proofs, all emitted into the verifier-checked build.
-- Propositional syntax/helpers beyond the foundation frame: `wa`, `wo`, `wb`,
-  `wtru`, `wfal`, `mp`, `idi`, `a1ii`.
-- [Predicate sorts and scope](docs/PREDICATE_HILBERT_MODULES.md#predicate-sorts-and-scope).
-  In this checkout quantifiers take a `setvar` and a `wff`. Downstream units
-  import the typecode from logic and declare their own local variables.
-- A migration guide for the logic layer refactor.
+The inference `a1i` derives `ψ → φ` from the hypothesis `φ`. Try this in
+the Python session above.
 
-## Migration guide
+```python
+from skfd.core.symbols import SymbolInterner
+from logic.propositional.hilbert import make
+from logic.propositional.hilbert.theorems import SETMM_TO_HILBERT_LEMMAS
 
-- [`docs/LOGIC_MIGRATION_GUIDE.md`](docs/LOGIC_MIGRATION_GUIDE.md)
+system = make(interner=SymbolInterner())
+proof = SETMM_TO_HILBERT_LEMMAS["a1i"](system)
+symbols = system.interner.symbol_table()
+print(proof.name, [step.op for step in proof.steps])
+print(" ".join(symbols[t].local_name for t in proof.statement.tokens))
+```
+
+```text
+a1i ['hyp', 'ref', 'apply']
+( ps -> ph )
+```
+
+The [proof script](src/logic/propositional/hilbert/implication.py) uses Unicode.
+The compiled tokens use ASCII. The parser also accepts ASCII input from clients.
 
 ## Verification
 
-This repository uses `uv` for reproducible installs and runs `skfd verify --level 1` as the primary correctness gate.
-
-From this repository directory:
+Exit the Python session and run these commands from the checkout.
 
 ```bash
-uv sync --locked --dev
 uv run --frozen ruff check .
+uv run --frozen python tools/check_notation.py
 uv run --frozen mypy .
 uv run --frozen python -m pytest
 uv run --frozen skfd verify --level 1 metamath-logic
-```
-
-`skfd verify` builds the package into a verification monolith (under `target/`) and checks it with the configured verifiers.
-
-For a concise verification of the current checkout, run:
-
-```bash
-uv run --no-sync skfd verify --level 1 metamath-logic
-```
-
-The current monolith contains 2,684 `$p` statements, including all 2,681
-registry entries. The driver's 5,341 emitted labels also count declarations
-and hypotheses. The local verification gate uses `mmverify`.
-
-### Downstream scope checks
-
-The locked ProofScaffold 0.0.10 verifier can accept a duplicate floating
-hypothesis or a reference to a hypothesis in a closed block. After the
-locked build, run the following additional check on Python 3.11 or later.
-
-```bash
 bash tools/check_mmverify.sh
 ```
 
-The script uses a temporary `uv` override pinned to
-[ProofScaffold #102](https://github.com/epistemic-frontier/proof-scaffold/pull/102).
-It reruns the tests and checks the generated database with four downstream
-cases. A fresh local binder can use the ambient `wph`. Adding a second active
-`$f` for `ph`, omitting the binder type or reusing an expired label must fail.
-CI runs this check on Python 3.12. The package dependency and lock stay unchanged.
+The level 1 command builds `target/metamath-logic_full.mm` and checks it with
+`mmverify`. Its companion `target/metamath-logic_full.names.json` records name
+mappings. To verify a proof change after setup, rerun the level 1 command.
+
+The final script needs that freshly built database. It temporarily selects a
+[scope-aware ProofScaffold revision](https://github.com/epistemic-frontier/proof-scaffold/commit/6804843c100f7609259e856f8e41880820cde61b)
+to exercise downstream uses of floating hypotheses. The lock stays unchanged.
+[CI](.github/workflows/ci.yml) runs the main checks on Python 3.11–3.14 and
+this extra check on 3.12.
+
+## Working with the library
+
+| Task | Start here |
+| --- | --- |
+| Find a label and follow its dependencies | [Catalogue](LEMMA_CATALOGUE.md) · [Worked example for `pm2.18`](wiki/pm2_18.md) |
+| Write a proof or fix a notation diagnostic | [Authoring guide](AUTHORING_STYLE_GUIDE.md) |
+| Choose a module or registry | [Module map](docs/MODULE_PLAN.md) · [Propositional logic](docs/PROPOSITIONAL_HILBERT_MODULES.md) |
+| Use a quantifier in a downstream package | [Predicate sorts and scope](docs/PREDICATE_HILBERT_MODULES.md#predicate-sorts-and-scope) |
+| Update an older consumer or compare with `set.mm` | [Migration guide](docs/LOGIC_MIGRATION_GUIDE.md) |
+| Audit the generated database or prepare a release | [Verification and maintenance](docs/ENGINEERING_GUARDRAILS.md) |

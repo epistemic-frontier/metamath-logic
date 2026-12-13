@@ -1,102 +1,112 @@
-# Predicate Hilbert Modules
+# Predicate Hilbert modules
 
-This is the current module map for first-order predicate calculus with equality
-in `logic.predicate.hilbert`. The package owns quantifiers, equality,
-membership, not-free reasoning, substitution, and predicate axiom schemes.
+[Module map](MODULE_PLAN.md) · [Consumer migration](LOGIC_MIGRATION_GUIDE.md) · [Catalogue](../LEMMA_CATALOGUE.md)
 
-## Architecture
-
-```text
-logic/predicate/hilbert/
-  __init__.py       # public PredicateSystem facade and axiom-label map
-  _builtins.py      # interned predicate tokens
-  _structures.py    # Expr variables and constructors
-  _internal.py      # compilation/application implementation
-  axioms.py         # ax-4 through ax-13 Expr schemas
-  lemmas.py         # predicate proofs and migration map
-  definitions.py    # additional predicate proofs and migration map
-  theorems.py       # frozen legacy bucket and aggregate registry
-```
-
-Consumers import `PredicateSystem` from the package facade. Python expressions
-use the identifiers `AX4` through `AX13`. The exported assertions keep the
-set.mm labels `ax-4` through `ax-13`.
-
-## Current status
-
-- `SETMM_TO_PREDICATE_THEOREMS` contains 902 proofs.
-- Predicate syntax and axioms are integrated into `logic.build`.
-- Every predicate registry proof is emitted; none is registered-only.
-- Predicate theorem constructors live in `lemmas.py` and `definitions.py`.
-  `theorems.py` merges their `MIGRATION_THEOREMS` maps with the frozen
-  `_LEGACY_PREDICATE_THEOREMS` bucket and rejects duplicate labels.
-- Together with 1,779 propositional registry proofs, the build declares all
-  2,681 registry proofs.
-
-The complete source audit finds 2,681 unique `prove_*` constructors, all in the
-registries, with 0 support-only and 0 uncovered. All 902 predicate entries
-are emitted as proofs, including the syntax theorem `wel`.
+[`PredicateSystem`](../src/logic/predicate/hilbert/__init__.py) compiles formulas
+for first-order logic with equality. It supports quantifiers, membership,
+substitution and not-free reasoning. Membership supplies a language for later
+set theory. Declaring a set variable introduces no ZF axiom.
 
 ## Predicate sorts and scope
 
-ProofScaffold supplies the Python sort names `WFF`, `SETVAR` and `CLS`.
-The ambient `metamath-prelude` frame supplies `wff`, `|-`, propositional
-variables, `wn` and `wi`. Logic declares and exports the Metamath constants
-`setvar` and `class` and the predicate syntax that consumes them. This keeps
-the current foundation boundary from
-[Project 027](https://github.com/epistemic-frontier/proof-scaffold/blob/d7c095fe00470c39a82cf4195d8dc7fc300fd824/projects/027-prelude-boundary-rfc.zh.md).
-Declaring an object variable carries no ZF axiom.
+The prelude supplies `wff`, `|-`, propositional variables and their floating
+hypotheses, `wn` and `wi`. Logic declares and exports `setvar` and `class`.
+The Python names for the three expression sorts are `WFF`, `SETVAR` and `CLS`.
 
-| Expression | Argument sorts in expression order | Result |
-| --- | --- | --- |
-| `A. x ph`, `E. x ph`, `E! x ph`, `E* x ph`, `F/ x ph` | `setvar`, `wff` | `wff` |
-| `[ y / x ] ph` | `setvar`, `setvar`, `wff` | `wff` |
-| `cv` applied to `x` | `setvar` | `class` with the same token `x` |
-| `A = B`, `A e. B` | `class`, `class` | `wff` |
+| Authoring expression | Inputs in expression order | Result | Syntax label |
+| --- | --- | --- | --- |
+| `∀ x φ`, `∃ x φ`, `∃! x φ`, `∃* x φ`, `Ⅎ x φ` | `setvar`, `wff` | `wff` | `wal`, `wex`, `weu`, `wmo`, `wnf` |
+| `[ t / x ] φ` | `setvar`, `setvar`, `wff` | `wff` | `wsb` |
+| `Cv(x)` | `setvar` | `class` with the same token | `cv` |
+| `x = y`, `x ∈ y` | `class`, `class` after conversion | `wff` | `wceq`, `wcel` |
 
-The predicate authoring environment uses the explicit variable pool in
-[`_structures.py`](../src/logic/predicate/hilbert/_structures.py). The current
-set variables are `x y z t w u v s f g`. Other variable names denote formula
-metavariables. A name does not become a set variable by appearing after a
-quantifier. Use `PredicateSystem.compile` or `ProofBuilder` for complete
-statements. The generic parser builds an expression before sort checking.
-Atomic equality and membership bind inside a quantifier or substitution,
-so `∀ x x = y` has body `x = y`.
+[`SETVAR_NAMES`](../src/logic/predicate/hilbert/_structures.py) declares
+`x y z t w u v s f g`. The predicate environment treats other bare variables
+as formula metavariables. Parsing builds an expression. Compilation checks
+the sorts, so `∀ φ ψ` fails at the binder and `∀ x y` fails at the body.
+These checks are local to the predicate environment.
 
-The authoring fragment supports set variables in atomic predicates, with
-implicit or explicit `cv`. The syntax proofs `weq` and `wel` apply `cv` to
-both operands and then apply `wceq` or `wcel`. General class expressions
-are outside this fragment.
+```python
+from skfd.authoring.parsing import wff
+from skfd.core.symbols import SymbolInterner
+from logic.predicate.hilbert import make
 
-For a linked unit use `ctx.deps["metamath-logic"]["setvar"]` as the typecode
-for a new local floating hypothesis. A logic-local `$f` expires when its
-block closes. Given the ambient `wph` and a declared variable `x`, a consumer
-can prove the following in its own block.
+system = make(interner=SymbolInterner())
+formula = system.compile(wff("∀ x x = y"))
+symbols = system.interner.symbol_table()
+print(" ".join(symbols[t].local_name for t in formula.tokens))
+```
+
+This prints `A. x x = y`. The equality lies inside the quantifier.
+In `∀ x x = y → ψ` the implication is outside it. Write `∀ x ( x = y → ψ )`
+to quantify the implication.
+
+The authoring fragment accepts set variables as operands of equality and
+membership. The compiler inserts `cv` where a class is expected. A proof of
+`weq` or `wel` applies `cv` to both operands, then `wceq` or `wcel`.
+General class expressions are outside this fragment.
+
+## A downstream binder
+
+Use `ctx.deps["metamath-logic"]["setvar"]` as the typecode for a fresh local
+floating hypothesis. The linked database declares `x` and keeps the prelude's
+`wph` active. A consumer can append the following block.
 
 ```metamath
 ${
   local.vx $f setvar x $.
+  local.all $p wff A. x ph $= wph local.vx wal $.
   local.ex $p wff E. x ph $= wph local.vx wex $.
 $}
 ```
 
-The order of mandatory hypotheses follows declaration order, hence the
-body proof comes first here. Distinct-variable conditions remain separate.
-For example, `ax-5` still requires its body and the quantified variable to
-be disjoint. Rebuild dependent artifacts against the new frames. A proof
-using a formula as a binder could pass the former declarations.
+The expression writes the binder first. The proof supplies the body first
+because `wph` was declared before the binder's floating hypothesis in each
+syntax assertion. A floating hypothesis expires with its block, even if the
+label is still known. Reusing `predicate.wx` after the logic block closes
+or declaring another active `$f` for `ph` is invalid. See the
+[consumer tests](../tests/check_mmverify.py).
 
-## Boundaries
+## One registry for predicate axioms
 
-- The predicate package owns `wal`, `cv`, and `wceq`, although set.mm first
-  introduces them before its main predicate section for `df-tru`.
-- `e.` is predicate syntax here; later set-theory axioms supply its set-theoretic
-  content.
-- Alternative predicate axiomatizations remain derivability results in the
-  standard Hilbert environment, not separate proof kernels.
+[`PREDICATE_AXIOMS`](../src/logic/predicate/hilbert/axioms.py) associates
+each `set.mm` label from `ax-4` through `ax-13` with its expression and
+ordered set-variable bindings. Each entry reads its distinct-variable pairs
+from [`ACTIVE_DV_PAIRS`](../src/logic/dv_contracts.py).
 
-Verify the integrated package with:
+[The builder](../src/logic/build.py) reserves the public variables to keep
+their declaration order stable and calls `PredicateSystem.compile_axioms()`
+once. Emission binds the schematic variables to their public names. When
+translating proof references, the lowerer uses the same compiled formulas
+with the original schematic names.
 
-```bash
-uv run --no-sync skfd verify --level 1 metamath-logic
+For example, `ax-5` has template `φ → ∀ x φ` and requires `ph` and `x` to be
+disjoint. The emitter reuses the binder of `wal`, producing this local block.
+
+```metamath
+${
+$d ph vx.wal $.
+ax-5 $a |- ( ph -> A. vx.wal ph ) $.
+$}
 ```
+
+A verifier accepts an axiom as given. The [frame regression test](../tests/test_predicate_sorts.py)
+therefore compares every emitted axiom with the template seen by proof
+lowering, including unused axioms. It checks the formula after renaming,
+floating hypothesis types and order, exports and the exact `$d` pairs.
+
+## Finding predicate proofs
+
+[`SETMM_TO_PREDICATE_THEOREMS`](../src/logic/predicate/hilbert/theorems.py)
+merges the legacy registry with `MIGRATION_THEOREMS` in
+[lemmas.py](../src/logic/predicate/hilbert/lemmas.py) and
+[definitions.py](../src/logic/predicate/hilbert/definitions.py). It rejects
+duplicate labels. For example, `alimi` lives in the former and `equvini` in
+the latter. Some legacy entries such as `ax13b` use constructors in
+propositional modules. Follow the [catalogue](../LEMMA_CATALOGUE.md) for
+their exact locations.
+
+The entry `wel` provides the statement of a syntax proof emitted separately
+by the builder. The other predicate constructors provide proofs of `|-`
+statements. The generalization rule `ax-gen` and the definitions `df-ex`,
+`df-nf`, `df-mo`, `df-eu` and `df-sb` have their own frames in the builder.

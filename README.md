@@ -61,3 +61,20 @@ uv run --no-sync skfd verify --level 1 metamath-logic
 The current monolith contains 2,684 `$p` statements, including all 2,681
 registry entries. The driver's 5,341 emitted labels also count declarations
 and hypotheses. The local verification gate uses `mmverify`.
+
+### Downstream scope checks
+
+The locked ProofScaffold 0.0.10 verifier can accept a duplicate floating
+hypothesis or a reference to a hypothesis in a closed block. After the
+locked build, run the following additional check on Python 3.11 or later.
+
+```bash
+bash tools/check_mmverify.sh
+```
+
+The script uses a temporary `uv` override pinned to
+[ProofScaffold #102](https://github.com/epistemic-frontier/proof-scaffold/pull/102).
+It reruns the tests and checks the generated database with four downstream
+cases. A fresh local binder can use the ambient `wph`. Adding a second active
+`$f` for `ph`, omitting the binder type or reusing an expired label must fail.
+CI runs this check on Python 3.12. The package dependency and lock stay unchanged.

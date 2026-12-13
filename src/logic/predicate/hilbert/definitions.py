@@ -18080,9 +18080,9 @@ def prove_sbbibvv(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "sbbibvv")
     # nfv: F/ y φ
-    s1 = lb.ref("s1", "F/ y φ", ref="nfv", note="nfv")
+    s1 = lb.ref("s1", "Ⅎ y φ", ref="nfv", note="nfv")
     # nfv: F/ x ψ
-    s2 = lb.ref("s2", "F/ x ψ", ref="nfv", note="nfv")
+    s2 = lb.ref("s2", "Ⅎ x ψ", ref="nfv", note="nfv")
     # sbbib s1, s2: ( ∀ y ( [ y / x ] φ ↔ ψ ) ↔ ∀ x ( φ ↔ [ x / y ] ψ ) )
     res = lb.ref(
         "res",
@@ -26288,7 +26288,7 @@ def prove_nfs1(sys: System) -> Proof:
     set.mm proof: wsb nf5ri hbsb3 nf5i.
     """
     lb = ProofBuilder(sys, "nfs1")
-    h1 = lb.hyp("nfs1.1", "F/ y φ")
+    h1 = lb.hyp("nfs1.1", "Ⅎ y φ")
 
     # nf5ri: φ → ∀ y φ
     s1 = lb.ref(
@@ -26311,7 +26311,7 @@ def prove_nfs1(sys: System) -> Proof:
     # nf5i: F/ x [ y / x ] φ
     res = lb.ref(
         "res",
-        "F/ x [ y x φ",
+        "Ⅎ x [ y x φ",
         s2,
         ref="nf5i",
         note="nf5i hbsb3",

@@ -85,9 +85,9 @@ def prove_anidms(sys: System) -> Proof:
     (Contributed by NM, 15-Jul-1993.)
     """
     lb = ProofBuilder(sys, "anidms")
-    h1 = lb.hyp("anidms.1", "( ( ph /\\ ph ) -> ps )")
-    s1 = lb.ref("s1", "( ph -> ( ph -> ps ) )", h1, ref="ex", note="ex")
-    res = lb.ref("res", "( ph -> ps )", s1, ref="pm2.43i", note="pm2.43i")
+    h1 = lb.hyp("anidms.1", "( ( φ ∧ φ ) → ψ )")
+    s1 = lb.ref("s1", "( φ → ( φ → ψ ) )", h1, ref="ex", note="ex")
+    res = lb.ref("res", "( φ → ψ )", s1, ref="pm2.43i", note="pm2.43i")
     return lb.build(res)
 
 
@@ -148,9 +148,9 @@ def prove_mpbi(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "mpbi")
-    h1 = lb.hyp("mpbi.min", "ph")
-    h2 = lb.hyp("mpbi.maj", "( ph <-> ps )")
-    s1 = lb.ref("s1", "ph -> ps", h2, ref="biimpi", note="biimpi mpbi.maj")
+    h1 = lb.hyp("mpbi.min", "φ")
+    h2 = lb.hyp("mpbi.maj", "( φ ↔ ψ )")
+    s1 = lb.ref("s1", "φ → ψ", h2, ref="biimpi", note="biimpi mpbi.maj")
     res = lb.mp("res", h1, s1, "MP mpbi.min, s1")
     return lb.build(res)
 
@@ -166,9 +166,9 @@ def prove_mpbir(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "mpbir")
-    h1 = lb.hyp("mpbir.min", "ps")
-    h2 = lb.hyp("mpbir.maj", "( ph <-> ps )")
-    s1 = lb.ref("s1", "ps -> ph", h2, ref="biimpri", note="biimpri mpbir.maj")
+    h1 = lb.hyp("mpbir.min", "ψ")
+    h2 = lb.hyp("mpbir.maj", "( φ ↔ ψ )")
+    s1 = lb.ref("s1", "ψ → φ", h2, ref="biimpri", note="biimpri mpbir.maj")
     res = lb.mp("res", h1, s1, "MP mpbir.min, s1")
     return lb.build(res)
 
@@ -184,10 +184,10 @@ def prove_mpbid(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "mpbid")
-    h1 = lb.hyp("mpbid.1", "ph → ps")
-    h2 = lb.hyp("mpbid.2", "ph → ( ps <-> ch )")
-    s1 = lb.ref("s1", "ph → ( ps → ch )", h2, ref="biimpd", note="biimpd")
-    res = lb.ref("res", "ph → ch", h1, s1, ref="mpd", note="mpd")
+    h1 = lb.hyp("mpbid.1", "φ → ψ")
+    h2 = lb.hyp("mpbid.2", "φ → ( ψ ↔ χ )")
+    s1 = lb.ref("s1", "φ → ( ψ → χ )", h2, ref="biimpd", note="biimpd")
+    res = lb.ref("res", "φ → χ", h1, s1, ref="mpd", note="mpd")
     return lb.build(res)
 
 
@@ -202,10 +202,10 @@ def prove_mpbird(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "mpbird")
-    h1 = lb.hyp("mpbird.min", "ph → ch")
-    h2 = lb.hyp("mpbird.maj", "ph → ( ps <-> ch )")
-    s1 = lb.ref("s1", "ph → ( ch → ps )", h2, ref="biimprd", note="biimprd")
-    res = lb.ref("res", "ph → ps", h1, s1, ref="mpd", note="mpd")
+    h1 = lb.hyp("mpbird.min", "φ → χ")
+    h2 = lb.hyp("mpbird.maj", "φ → ( ψ ↔ χ )")
+    s1 = lb.ref("s1", "φ → ( χ → ψ )", h2, ref="biimprd", note="biimprd")
+    res = lb.ref("res", "φ → ψ", h1, s1, ref="mpd", note="mpd")
     return lb.build(res)
 
 
@@ -220,10 +220,10 @@ def prove_mpbii(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "mpbii")
-    h1 = lb.hyp("mpbii.min", "ps")
-    h2 = lb.hyp("mpbii.maj", "ph → ( ps <-> ch )")
-    s1 = lb.ref("s1", "ph → ps", h1, ref="a1i", note="a1i mpbii.min")
-    res = lb.ref("res", "ph → ch", s1, h2, ref="mpbid", note="mpbid s1, mpbii.maj")
+    h1 = lb.hyp("mpbii.min", "ψ")
+    h2 = lb.hyp("mpbii.maj", "φ → ( ψ ↔ χ )")
+    s1 = lb.ref("s1", "φ → ψ", h1, ref="a1i", note="a1i mpbii.min")
+    res = lb.ref("res", "φ → χ", s1, h2, ref="mpbid", note="mpbid s1, mpbii.maj")
     return lb.build(res)
 
 
@@ -238,10 +238,10 @@ def prove_mpbiri(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "mpbiri")
-    h1 = lb.hyp("mpbiri.min", "ch")
-    h2 = lb.hyp("mpbiri.maj", "ph → ( ps <-> ch )")
-    s1 = lb.ref("s1", "ph → ch", h1, ref="a1i", note="a1i mpbiri.min")
-    res = lb.ref("res", "ph → ps", s1, h2, ref="mpbird", note="mpbird s1, mpbiri.maj")
+    h1 = lb.hyp("mpbiri.min", "χ")
+    h2 = lb.hyp("mpbiri.maj", "φ → ( ψ ↔ χ )")
+    s1 = lb.ref("s1", "φ → χ", h1, ref="a1i", note="a1i mpbiri.min")
+    res = lb.ref("res", "φ → ψ", s1, h2, ref="mpbird", note="mpbird s1, mpbiri.maj")
     return lb.build(res)
 
 
@@ -251,10 +251,10 @@ def prove_mpbidi(sys: System) -> Proof:
     Inference form of mpbid.  (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "mpbidi")
-    h1 = lb.hyp("mpbidi.min", "th → ( ph → ps )")
-    h2 = lb.hyp("mpbidi.maj", "ph → ( ps <-> ch )")
-    s1 = lb.ref("s1", "ph → ( ps → ch )", h2, ref="biimpd", note="biimpd mpbidi.maj")
-    res = lb.ref("res", "th → ( ph → ch )", h1, s1, ref="sylcom", note="sylcom mpbidi.min, s1")
+    h1 = lb.hyp("mpbidi.min", "θ → ( φ → ψ )")
+    h2 = lb.hyp("mpbidi.maj", "φ → ( ψ ↔ χ )")
+    s1 = lb.ref("s1", "φ → ( ψ → χ )", h2, ref="biimpd", note="biimpd mpbidi.maj")
+    res = lb.ref("res", "θ → ( φ → χ )", h1, s1, ref="sylcom", note="sylcom mpbidi.min, s1")
     return lb.build(res)
 
 
@@ -270,12 +270,12 @@ def prove_mpbi2and(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "mpbi2and")
-    h1 = lb.hyp("mpbi2and.1", "( ph -> ps )")
-    h2 = lb.hyp("mpbi2and.2", "( ph -> ch )")
-    h3 = lb.hyp("mpbi2and.3", r"( ph -> ( ( ps /\ ch ) <-> th ) )")
+    h1 = lb.hyp("mpbi2and.1", "( φ → ψ )")
+    h2 = lb.hyp("mpbi2and.2", "( φ → χ )")
+    h3 = lb.hyp("mpbi2and.3", r"( φ → ( ( ψ ∧ χ ) ↔ θ ) )")
     s1 = lb.ref(
         "s1",
-        r"( ph -> ( ps /\ ch ) )",
+        r"( φ → ( ψ ∧ χ ) )",
         h1,
         h2,
         ref="jca",
@@ -283,7 +283,7 @@ def prove_mpbi2and(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "( ph -> th )",
+        "( φ → θ )",
         s1,
         h3,
         ref="mpbid",
@@ -340,7 +340,7 @@ def prove_sylib(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "sylib")
     h1 = lb.hyp("sylib.1", "φ → ψ")
-    h2 = lb.hyp("sylib.2", "ψ <-> χ")
+    h2 = lb.hyp("sylib.2", "ψ ↔ χ")
     s1 = lb.ref("s1", "ψ → χ", h2, ref="biimpi", note="biimpi")
     res = lb.ref("res", "φ → χ", h1, s1, ref="syl", note="syl")
     return lb.build(res)
@@ -376,10 +376,10 @@ def prove_sylibd(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "sylibd")
-    h1 = lb.hyp("sylibd.1", "( ph -> ( ps -> ch ) )")
-    h2 = lb.hyp("sylibd.2", "( ph -> ( ch <-> th ) )")
-    s1 = lb.ref("s1", "( ph -> ( ch -> th ) )", h2, ref="biimpd", note="biimpd")
-    res = lb.ref("res", "( ph -> ( ps -> th ) )", h1, s1, ref="syld", note="syld")
+    h1 = lb.hyp("sylibd.1", "( φ → ( ψ → χ ) )")
+    h2 = lb.hyp("sylibd.2", "( φ → ( χ ↔ θ ) )")
+    s1 = lb.ref("s1", "( φ → ( χ → θ ) )", h2, ref="biimpd", note="biimpd")
+    res = lb.ref("res", "( φ → ( ψ → θ ) )", h1, s1, ref="syld", note="syld")
     return lb.build(res)
 
 
@@ -395,10 +395,10 @@ def prove_sylibrd(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "sylibrd")
-    h1 = lb.hyp("sylibrd.1", "( ph -> ( ps -> ch ) )")
-    h2 = lb.hyp("sylibrd.2", "( ph -> ( th <-> ch ) )")
-    s1 = lb.ref("s1", "( ph -> ( ch -> th ) )", h2, ref="biimprd", note="biimprd")
-    res = lb.ref("res", "( ph -> ( ps -> th ) )", h1, s1, ref="syld", note="syld")
+    h1 = lb.hyp("sylibrd.1", "( φ → ( ψ → χ ) )")
+    h2 = lb.hyp("sylibrd.2", "( φ → ( θ ↔ χ ) )")
+    s1 = lb.ref("s1", "( φ → ( χ → θ ) )", h2, ref="biimprd", note="biimprd")
+    res = lb.ref("res", "( φ → ( ψ → θ ) )", h1, s1, ref="syld", note="syld")
     return lb.build(res)
 
 
@@ -579,10 +579,10 @@ def prove_imbitrid(sys: System) -> Proof:
     (Contributed by NM, 25-May-2013.)
     """
     lb = ProofBuilder(sys, "imbitrid")
-    h1 = lb.hyp("imbitrid.1", "( ph -> ps )")
-    h2 = lb.hyp("imbitrid.2", "( ch -> ( ps <-> th ) )")
-    s1 = lb.ref("s1", "( ch -> ( ps -> th ) )", h2, ref="biimpd", note="biimpd")
-    res = lb.ref("res", "( ch -> ( ph -> th ) )", h1, s1, ref="syl5", note="syl5")
+    h1 = lb.hyp("imbitrid.1", "( φ → ψ )")
+    h2 = lb.hyp("imbitrid.2", "( χ → ( ψ ↔ θ ) )")
+    s1 = lb.ref("s1", "( χ → ( ψ → θ ) )", h2, ref="biimpd", note="biimpd")
+    res = lb.ref("res", "( χ → ( φ → θ ) )", h1, s1, ref="syl5", note="syl5")
     return lb.build(res)
 
 
@@ -593,10 +593,10 @@ def prove_imbitrrid(sys: System) -> Proof:
     (Contributed by NM, 25-May-2013.)
     """
     lb = ProofBuilder(sys, "imbitrrid")
-    h1 = lb.hyp("imbitrrid.1", "( ph -> th )")
-    h2 = lb.hyp("imbitrrid.2", "( ch -> ( ps <-> th ) )")
-    s1 = lb.ref("s1", "( ch -> ( th <-> ps ) )", h2, ref="bicomd", note="bicomd")
-    res = lb.ref("res", "( ch -> ( ph -> ps ) )", h1, s1, ref="imbitrid", note="imbitrid")
+    h1 = lb.hyp("imbitrrid.1", "( φ → θ )")
+    h2 = lb.hyp("imbitrrid.2", "( χ → ( ψ ↔ θ ) )")
+    s1 = lb.ref("s1", "( χ → ( θ ↔ ψ ) )", h2, ref="bicomd", note="bicomd")
+    res = lb.ref("res", "( χ → ( φ → ψ ) )", h1, s1, ref="imbitrid", note="imbitrid")
     return lb.build(res)
 
 
@@ -607,10 +607,10 @@ def prove_imbitrdi(sys: System) -> Proof:
     (Contributed by NM, 25-Jun-2013.)
     """
     lb = ProofBuilder(sys, "imbitrdi")
-    h1 = lb.hyp("imbitrdi.1", "( ph -> ( ps -> ch ) )")
-    h2 = lb.hyp("imbitrdi.2", "( ch <-> th )")
-    s1 = lb.ref("s1", "( ch -> th )", h2, ref="biimpi", note="biimpi imbitrdi.2")
-    res = lb.ref("res", "( ph -> ( ps -> th ) )", h1, s1, ref="syl6", note="syl6")
+    h1 = lb.hyp("imbitrdi.1", "( φ → ( ψ → χ ) )")
+    h2 = lb.hyp("imbitrdi.2", "( χ ↔ θ )")
+    s1 = lb.ref("s1", "( χ → θ )", h2, ref="biimpi", note="biimpi imbitrdi.2")
+    res = lb.ref("res", "( φ → ( ψ → θ ) )", h1, s1, ref="syl6", note="syl6")
     return lb.build(res)
 
 
@@ -621,10 +621,10 @@ def prove_imbitrrdi(sys: System) -> Proof:
     (Contributed by NM, 25-Jun-2013.)
     """
     lb = ProofBuilder(sys, "imbitrrdi")
-    h1 = lb.hyp("imbitrrdi.1", "( ph -> ( ps -> ch ) )")
-    h2 = lb.hyp("imbitrrdi.2", "( th <-> ch )")
-    s1 = lb.ref("s1", "( ch -> th )", h2, ref="biimpri", note="biimpri imbitrrdi.2")
-    res = lb.ref("res", "( ph -> ( ps -> th ) )", h1, s1, ref="syl6", note="syl6")
+    h1 = lb.hyp("imbitrrdi.1", "( φ → ( ψ → χ ) )")
+    h2 = lb.hyp("imbitrrdi.2", "( θ ↔ χ )")
+    s1 = lb.ref("s1", "( χ → θ )", h2, ref="biimpri", note="biimpri imbitrrdi.2")
+    res = lb.ref("res", "( φ → ( ψ → θ ) )", h1, s1, ref="syl6", note="syl6")
     return lb.build(res)
 
 
@@ -640,10 +640,10 @@ def prove_syl5ibcom(sys: System) -> Proof:
     (Contributed by NM, 25-May-2013.)
     """
     lb = ProofBuilder(sys, "syl5ibcom")
-    h1 = lb.hyp("syl5ibcom.1", "( ph -> ps )")
-    h2 = lb.hyp("syl5ibcom.2", "( ch -> ( ps <-> th ) )")
-    s1 = lb.ref("s1", "( ch -> ( ph -> th ) )", h1, h2, ref="imbitrid", note="imbitrid")
-    res = lb.ref("res", "( ph -> ( ch -> th ) )", s1, ref="com12", note="com12")
+    h1 = lb.hyp("syl5ibcom.1", "( φ → ψ )")
+    h2 = lb.hyp("syl5ibcom.2", "( χ → ( ψ ↔ θ ) )")
+    s1 = lb.ref("s1", "( χ → ( φ → θ ) )", h1, h2, ref="imbitrid", note="imbitrid")
+    res = lb.ref("res", "( φ → ( χ → θ ) )", s1, ref="com12", note="com12")
     return lb.build(res)
 
 
@@ -659,10 +659,10 @@ def prove_syl5ibrcom(sys: System) -> Proof:
     (Contributed by NM, 25-May-2013.)
     """
     lb = ProofBuilder(sys, "syl5ibrcom")
-    h1 = lb.hyp("syl5ibrcom.1", "( ph -> th )")
-    h2 = lb.hyp("syl5ibrcom.2", "( ch -> ( ps <-> th ) )")
-    s1 = lb.ref("s1", "( ch -> ( ph -> ps ) )", h1, h2, ref="imbitrrid", note="imbitrrid")
-    res = lb.ref("res", "( ph -> ( ch -> ps ) )", s1, ref="com12", note="com12")
+    h1 = lb.hyp("syl5ibrcom.1", "( φ → θ )")
+    h2 = lb.hyp("syl5ibrcom.2", "( χ → ( ψ ↔ θ ) )")
+    s1 = lb.ref("s1", "( χ → ( φ → ψ ) )", h1, h2, ref="imbitrrid", note="imbitrrid")
+    res = lb.ref("res", "( φ → ( χ → ψ ) )", s1, ref="com12", note="com12")
     return lb.build(res)
 
 
@@ -673,21 +673,21 @@ def prove_pm2_86d(sys: System) -> Proof:
     (Contributed by NM, 29-Jun-1995.)  (Proof shortened by Wolf Lammen, 3-Apr-2013.)
     """
     lb = ProofBuilder(sys, "pm2.86d")
-    h1 = lb.hyp("pm2.86d.1", "( ph -> ( ( ps -> ch ) -> ( ps -> th ) ) )")
+    h1 = lb.hyp("pm2.86d.1", "( φ → ( ( ψ → χ ) → ( ψ → θ ) ) )")
 
     # ax-1: ch -> (ps -> ch)
-    s1 = lb.ref("s1", "( ch -> ( ps -> ch ) )", ref="ax-1", note="ax-1")
+    s1 = lb.ref("s1", "( χ → ( ψ → χ ) )", ref="ax-1", note="ax-1")
 
     # syl5: from s1 (ch -> (ps -> ch)) and h1 (ph -> ((ps -> ch) -> (ps -> th)))
     # syl5.1: φ → ψ   with φ=ch, ψ=(ps -> ch)
     # syl5.2: χ → (ψ → θ) with χ=ph, ψ=(ps -> ch), θ=(ps -> th)
     # conclusion: χ → (φ → θ) = ph -> (ch -> (ps -> th))
-    s2 = lb.ref("s2", "( ph -> ( ch -> ( ps -> th ) ) )", s1, h1, ref="syl5", note="syl5")
+    s2 = lb.ref("s2", "( φ → ( χ → ( ψ → θ ) ) )", s1, h1, ref="syl5", note="syl5")
 
     # com23: swap second and third antecedents
     # com23.1: ph -> (ch -> (ps -> th)) = φ → (ψ → (χ → θ)) with φ=ph, ψ=ch, χ=ps, θ=th
     # com23: ph -> (ps -> (ch -> th))
-    res = lb.ref("res", "( ph -> ( ps -> ( ch -> th ) ) )", s2, ref="com23", note="com23")
+    res = lb.ref("res", "( φ → ( ψ → ( χ → θ ) ) )", s2, ref="com23", note="com23")
 
     return lb.build(res)
 
@@ -704,7 +704,7 @@ def prove_pm2_86(sys: System) -> Proof:
     # id: X -> X
     s1 = lb.ref(
         "s1",
-        "( ( ( ph -> ps ) -> ( ph -> ch ) ) -> ( ( ph -> ps ) -> ( ph -> ch ) ) )",
+        "( ( ( φ → ψ ) → ( φ → χ ) ) → ( ( φ → ψ ) → ( φ → χ ) ) )",
         ref="id",
         note="id",
     )
@@ -712,7 +712,7 @@ def prove_pm2_86(sys: System) -> Proof:
     # pm2.86d with ph = ((ph -> ps) -> (ph -> ch)), ps=ph, ch=ps, th=ch
     res = lb.ref(
         "res",
-        "( ( ( ph -> ps ) -> ( ph -> ch ) ) -> ( ph -> ( ps -> ch ) ) )",
+        "( ( ( φ → ψ ) → ( φ → χ ) ) → ( φ → ( ψ → χ ) ) )",
         s1,
         ref="pm2.86d",
         note="pm2.86d",
@@ -728,12 +728,12 @@ def prove_pm2_86i(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "pm2.86i")
-    h1 = lb.hyp("pm2.86i.1", "( ( ph -> ps ) -> ( ph -> ch ) )")
+    h1 = lb.hyp("pm2.86i.1", "( ( φ → ψ ) → ( φ → χ ) )")
 
     # pm2.86: ((ph -> ps) -> (ph -> ch)) -> (ph -> (ps -> ch))
     s1 = lb.ref(
         "s1",
-        "( ( ( ph -> ps ) -> ( ph -> ch ) ) -> ( ph -> ( ps -> ch ) ) )",
+        "( ( ( φ → ψ ) → ( φ → χ ) ) → ( φ → ( ψ → χ ) ) )",
         ref="pm2.86",
         note="pm2.86",
     )
@@ -754,9 +754,9 @@ def prove_biimpcd(sys: System) -> Proof:
     (Contributed by NM, 30-Sep-1992.)
     """
     lb = ProofBuilder(sys, "biimpcd")
-    h = lb.hyp("biimpcd.1", "( ph -> ( ps <-> ch ) )")
-    s_id = lb.ref("s_id", "( ps -> ps )", ref="id", note="id")
-    res = lb.ref("res", "( ps -> ( ph -> ch ) )", s_id, h, ref="syl5ibcom", note="syl5ibcom")
+    h = lb.hyp("biimpcd.1", "( φ → ( ψ ↔ χ ) )")
+    s_id = lb.ref("s_id", "( ψ → ψ )", ref="id", note="id")
+    res = lb.ref("res", "( ψ → ( φ → χ ) )", s_id, h, ref="syl5ibcom", note="syl5ibcom")
     return lb.build(res)
 
 
@@ -770,9 +770,9 @@ def prove_biimprcd(sys: System) -> Proof:
     (Contributed by NM, 30-Sep-1992.)
     """
     lb = ProofBuilder(sys, "biimprcd")
-    h = lb.hyp("biimpcd.1", "( ph -> ( ps <-> ch ) )")
-    s_id = lb.ref("s_id", "( ch -> ch )", ref="id", note="id")
-    res = lb.ref("res", "( ch -> ( ph -> ps ) )", s_id, h, ref="syl5ibrcom", note="syl5ibrcom")
+    h = lb.hyp("biimpcd.1", "( φ → ( ψ ↔ χ ) )")
+    s_id = lb.ref("s_id", "( χ → χ )", ref="id", note="id")
+    res = lb.ref("res", "( χ → ( φ → ψ ) )", s_id, h, ref="syl5ibrcom", note="syl5ibrcom")
     return lb.build(res)
 
 
@@ -854,13 +854,13 @@ def prove_syl6an(sys: System) -> Proof:
     (Contributed by NM, 12-Dec-1993.)
     """
     lb = ProofBuilder(sys, "syl6an")
-    h1 = lb.hyp("syl6an.1", "ph -> ps")
-    h2 = lb.hyp("syl6an.2", "ph -> ( ch -> th )")
-    h3 = lb.hyp("syl6an.3", r"( ps /\ th ) -> ta")
-    s1 = lb.ref("s1", "ps -> ( th -> ta )", h3, ref="ex", note="ex syl6an.3")
+    h1 = lb.hyp("syl6an.1", "φ → ψ")
+    h2 = lb.hyp("syl6an.2", "φ → ( χ → θ )")
+    h3 = lb.hyp("syl6an.3", r"( ψ ∧ θ ) → τ")
+    s1 = lb.ref("s1", "ψ → ( θ → τ )", h3, ref="ex", note="ex syl6an.3")
     res = lb.ref(
         "res",
-        "ph -> ( ch -> ta )",
+        "φ → ( χ → τ )",
         h1,
         h2,
         s1,
@@ -1045,9 +1045,9 @@ def prove_pm2_18da(sys: System) -> Proof:
     Deduction form of pm2.18d.  (Contributed by NM, 29-Dec-1992.)
     """
     lb = ProofBuilder(sys, "pm2.18da")
-    h1 = lb.hyp("pm2.18da.1", "( ( ph /\\ ¬ ps ) -> ps )")
-    s1 = lb.ref("s1", "( ph -> ( ¬ ps -> ps ) )", h1, ref="ex", note="ex")
-    res = lb.ref("res", "( ph -> ps )", s1, ref="pm2.18d", note="pm2.18d")
+    h1 = lb.hyp("pm2.18da.1", "( ( φ ∧ ¬ ψ ) → ψ )")
+    s1 = lb.ref("s1", "( φ → ( ¬ ψ → ψ ) )", h1, ref="ex", note="ex")
+    res = lb.ref("res", "( φ → ψ )", s1, ref="pm2.18d", note="pm2.18d")
     return lb.build(res)
 
 
@@ -1068,11 +1068,11 @@ def prove_imim12(sys: System) -> Proof:
     set.mm proof: imim2, imim1, syl9r.
     """
     lb = ProofBuilder(sys, "imim12")
-    s1 = lb.ref("s1", "( ch -> th ) -> ( ( ps -> ch ) -> ( ps -> th ) )", ref="imim2", note="imim2")
-    s2 = lb.ref("s2", "( ph -> ps ) -> ( ( ps -> th ) -> ( ph -> th ) )", ref="imim1", note="imim1")
+    s1 = lb.ref("s1", "( χ → θ ) → ( ( ψ → χ ) → ( ψ → θ ) )", ref="imim2", note="imim2")
+    s2 = lb.ref("s2", "( φ → ψ ) → ( ( ψ → θ ) → ( φ → θ ) )", ref="imim1", note="imim1")
     res = lb.ref(
         "res",
-        "( ph -> ps ) -> ( ( ch -> th ) -> ( ( ps -> ch ) -> ( ph -> th ) ) )",
+        "( φ → ψ ) → ( ( χ → θ ) → ( ( ψ → χ ) → ( φ → θ ) ) )",
         s1,
         s2,
         ref="syl9r",
@@ -1552,10 +1552,10 @@ def prove_pm2_42(sys: System) -> Proof:
     Under df-or: ( -. -. φ → ( φ → ψ ) ) → ( φ → ψ ).
     Proof: imim1(notnot) + pm2.43 via mp + syl."""
     lb = ProofBuilder(sys, "pm2.42")
-    s_notnot = lb.ref("s_notnot", "φ → -. -. φ", ref="notnot", note="notnot")
+    s_notnot = lb.ref("s_notnot", "φ → ¬ ¬ φ", ref="notnot", note="notnot")
     s_imim1 = lb.ref(
         "s_imim1",
-        "( φ → -. -. φ ) → ( ( -. -. φ → ( φ → ψ ) ) → ( φ → ( φ → ψ ) ) )",
+        "( φ → ¬ ¬ φ ) → ( ( ¬ ¬ φ → ( φ → ψ ) ) → ( φ → ( φ → ψ ) ) )",
         ref="imim1",
         note="imim1",
     )
@@ -1563,7 +1563,7 @@ def prove_pm2_42(sys: System) -> Proof:
     s_pm43 = lb.ref("s_pm43", "( φ → ( φ → ψ ) ) → ( φ → ψ )", ref="pm2.43", note="pm2.43")
     res = lb.ref(
         "res",
-        "( -. -. φ → ( φ → ψ ) ) → ( φ → ψ )",
+        "( ¬ ¬ φ → ( φ → ψ ) ) → ( φ → ψ )",
         s_inner,
         s_pm43,
         ref="syl",
@@ -1665,9 +1665,9 @@ def prove_ibi(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "ibi")
-    h = lb.hyp("ibi.1", "ph → ( ph <-> ps )")
-    s1 = lb.ref("s1", "ph → ph", ref="id", note="id")
-    res = lb.ref("res", "ph → ps", s1, h, ref="mpbid", note="mpbid")
+    h = lb.hyp("ibi.1", "φ → ( φ ↔ ψ )")
+    s1 = lb.ref("s1", "φ → φ", ref="id", note="id")
+    res = lb.ref("res", "φ → ψ", s1, h, ref="mpbid", note="mpbid")
     return lb.build(res)
 
 
@@ -1678,9 +1678,9 @@ def prove_ibir(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "ibir")
-    h = lb.hyp("ibir.1", "ph → ( ps <-> ph )")
-    s1 = lb.ref("s1", "ph → ( ph <-> ps )", h, ref="bicomd", note="bicomd")
-    res = lb.ref("res", "ph → ps", s1, ref="ibi", note="ibi")
+    h = lb.hyp("ibir.1", "φ → ( ψ ↔ φ )")
+    s1 = lb.ref("s1", "φ → ( φ ↔ ψ )", h, ref="bicomd", note="bicomd")
+    res = lb.ref("res", "φ → ψ", s1, ref="ibi", note="ibi")
     return lb.build(res)
 
 
@@ -1691,9 +1691,9 @@ def prove_ibd(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "ibd")
-    h = lb.hyp("ibd.1", "ph → ( ps → ( ps <-> ch ) )")
-    s1 = lb.ref("s1", "( ps <-> ch ) → ( ps → ch )", ref="biimp", note="biimp")
-    res = lb.ref("res", "ph → ( ps → ch )", h, s1, ref="syli", note="syli")
+    h = lb.hyp("ibd.1", "φ → ( ψ → ( ψ ↔ χ ) )")
+    s1 = lb.ref("s1", "( ψ ↔ χ ) → ( ψ → χ )", ref="biimp", note="biimp")
+    res = lb.ref("res", "φ → ( ψ → χ )", h, s1, ref="syli", note="syli")
     return lb.build(res)
 
 
@@ -2226,11 +2226,11 @@ def prove_syl2anc(sys: System) -> Proof:
     set.mm proof: ex sylc.
     """
     lb = ProofBuilder(sys, "syl2anc")
-    h1 = lb.hyp("syl2anc.1", "ph -> ps")
-    h2 = lb.hyp("syl2anc.2", "ph -> ch")
-    h3 = lb.hyp("syl2anc.3", r"( ps /\ ch ) -> th")
-    s1 = lb.ref("s1", "ps -> ( ch -> th )", h3, ref="ex", note="ex")
-    res = lb.ref("res", "ph -> th", h1, h2, s1, ref="sylc", note="sylc")
+    h1 = lb.hyp("syl2anc.1", "φ → ψ")
+    h2 = lb.hyp("syl2anc.2", "φ → χ")
+    h3 = lb.hyp("syl2anc.3", r"( ψ ∧ χ ) → θ")
+    s1 = lb.ref("s1", "ψ → ( χ → θ )", h3, ref="ex", note="ex")
+    res = lb.ref("res", "φ → θ", h1, h2, s1, ref="sylc", note="sylc")
     return lb.build(res)
 
 
@@ -2247,12 +2247,12 @@ def prove_syl2anc2(sys: System) -> Proof:
     set.mm proof: syl syl2anc.
     """
     lb = ProofBuilder(sys, "syl2anc2")
-    h1 = lb.hyp("syl2anc2.1", "ph -> ps")
-    h2 = lb.hyp("syl2anc2.2", "ps -> ch")
-    h3 = lb.hyp("syl2anc2.3", r"( ps /\ ch ) -> th")
-    s1 = lb.ref("s1", "ph -> ch", h1, h2, ref="syl", note="syl syl2anc2.1, syl2anc2.2")
+    h1 = lb.hyp("syl2anc2.1", "φ → ψ")
+    h2 = lb.hyp("syl2anc2.2", "ψ → χ")
+    h3 = lb.hyp("syl2anc2.3", r"( ψ ∧ χ ) → θ")
+    s1 = lb.ref("s1", "φ → χ", h1, h2, ref="syl", note="syl syl2anc2.1, syl2anc2.2")
     res = lb.ref(
-        "res", "ph -> th", h1, s1, h3, ref="syl2anc", note="syl2anc syl2anc2.1, s1, syl2anc2.3"
+        "res", "φ → θ", h1, s1, h3, ref="syl2anc", note="syl2anc syl2anc2.1, s1, syl2anc2.3"
     )
     return lb.build(res)
 
@@ -2271,13 +2271,13 @@ def prove_syl12anc(sys: System) -> Proof:
     set.mm proof: wa jca syl2anc.
     """
     lb = ProofBuilder(sys, "syl12anc")
-    h1 = lb.hyp("syl12anc.1", "ph -> ps")
-    h2 = lb.hyp("syl12anc.2", "ph -> ch")
-    h3 = lb.hyp("syl12anc.3", "ph -> th")
-    h4 = lb.hyp("syl12anc.4", r"( ps /\ ( ch /\ th ) ) -> ta")
+    h1 = lb.hyp("syl12anc.1", "φ → ψ")
+    h2 = lb.hyp("syl12anc.2", "φ → χ")
+    h3 = lb.hyp("syl12anc.3", "φ → θ")
+    h4 = lb.hyp("syl12anc.4", r"( ψ ∧ ( χ ∧ θ ) ) → τ")
     s1 = lb.ref(
         "s1",
-        r"( ph -> ( ch /\ th ) )",
+        r"( φ → ( χ ∧ θ ) )",
         h2,
         h3,
         ref="jca",
@@ -2285,7 +2285,7 @@ def prove_syl12anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> ta",
+        "φ → τ",
         h1,
         s1,
         h4,
@@ -2309,13 +2309,13 @@ def prove_syl21anc(sys: System) -> Proof:
     set.mm proof: wa jca syl2anc.
     """
     lb = ProofBuilder(sys, "syl21anc")
-    h1 = lb.hyp("syl21anc.1", "ph -> ps")
-    h2 = lb.hyp("syl21anc.2", "ph -> ch")
-    h3 = lb.hyp("syl21anc.3", "ph -> th")
-    h4 = lb.hyp("syl21anc.4", r"( ( ps /\ ch ) /\ th ) -> ta")
+    h1 = lb.hyp("syl21anc.1", "φ → ψ")
+    h2 = lb.hyp("syl21anc.2", "φ → χ")
+    h3 = lb.hyp("syl21anc.3", "φ → θ")
+    h4 = lb.hyp("syl21anc.4", r"( ( ψ ∧ χ ) ∧ θ ) → τ")
     s1 = lb.ref(
         "s1",
-        r"( ph -> ( ps /\ ch ) )",
+        r"( φ → ( ψ ∧ χ ) )",
         h1,
         h2,
         ref="jca",
@@ -2323,7 +2323,7 @@ def prove_syl21anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> ta",
+        "φ → τ",
         s1,
         h3,
         h4,
@@ -2348,14 +2348,14 @@ def prove_syl211anc(sys: System) -> Proof:
     set.mm proof: wa jca syl3anc.
     """
     lb = ProofBuilder(sys, "syl211anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl211anc.5", r"( ( ps /\ ch ) /\ th /\ ta ) -> et")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl211anc.5", r"( ( ψ ∧ χ ) ∧ θ ∧ τ ) → η")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ps /\ ch )",
+        r"φ → ( ψ ∧ χ )",
         h1,
         h2,
         ref="jca",
@@ -2363,7 +2363,7 @@ def prove_syl211anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> et",
+        "φ → η",
         s1,
         h3,
         h4,
@@ -2390,15 +2390,15 @@ def prove_syl212anc(sys: System) -> Proof:
     set.mm proof: wa jca syl211anc.
     """
     lb = ProofBuilder(sys, "syl212anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl23anc.5", "ph -> et")
-    h6 = lb.hyp("syl212anc.6", r"( ( ps /\ ch ) /\ th /\ ( ta /\ et ) ) -> ze")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl23anc.5", "φ → η")
+    h6 = lb.hyp("syl212anc.6", r"( ( ψ ∧ χ ) ∧ θ ∧ ( τ ∧ η ) ) → ζ")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ta /\ et )",
+        r"φ → ( τ ∧ η )",
         h4,
         h5,
         ref="jca",
@@ -2406,7 +2406,7 @@ def prove_syl212anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> ze",
+        "φ → ζ",
         h1,
         h2,
         h3,
@@ -2435,16 +2435,16 @@ def prove_syl213anc(sys: System) -> Proof:
     set.mm proof: wa jca syl113anc.
     """
     lb = ProofBuilder(sys, "syl213anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl23anc.5", "ph -> et")
-    h6 = lb.hyp("syl33anc.6", "ph -> ze")
-    h7 = lb.hyp("syl213anc.7", r"( ( ps /\ ch ) /\ th /\ ( ta /\ et /\ ze ) ) -> si")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl23anc.5", "φ → η")
+    h6 = lb.hyp("syl33anc.6", "φ → ζ")
+    h7 = lb.hyp("syl213anc.7", r"( ( ψ ∧ χ ) ∧ θ ∧ ( τ ∧ η ∧ ζ ) ) → σ")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ps /\ ch )",
+        r"φ → ( ψ ∧ χ )",
         h1,
         h2,
         ref="jca",
@@ -2452,7 +2452,7 @@ def prove_syl213anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> si",
+        "φ → σ",
         s1,
         h3,
         h4,
@@ -2480,14 +2480,14 @@ def prove_syl22anc(sys: System) -> Proof:
     set.mm proof: wa jca syl12anc.
     """
     lb = ProofBuilder(sys, "syl22anc")
-    h1 = lb.hyp("syl12anc.1", "ph -> ps")
-    h2 = lb.hyp("syl12anc.2", "ph -> ch")
-    h3 = lb.hyp("syl12anc.3", "ph -> th")
-    h4 = lb.hyp("syl22anc.4", "ph -> ta")
-    h5 = lb.hyp("syl22anc.5", r"( ( ps /\ ch ) /\ ( th /\ ta ) ) -> et")
+    h1 = lb.hyp("syl12anc.1", "φ → ψ")
+    h2 = lb.hyp("syl12anc.2", "φ → χ")
+    h3 = lb.hyp("syl12anc.3", "φ → θ")
+    h4 = lb.hyp("syl22anc.4", "φ → τ")
+    h5 = lb.hyp("syl22anc.5", r"( ( ψ ∧ χ ) ∧ ( θ ∧ τ ) ) → η")
     s1 = lb.ref(
         "s1",
-        r"( ph -> ( ps /\ ch ) )",
+        r"( φ → ( ψ ∧ χ ) )",
         h1,
         h2,
         ref="jca",
@@ -2495,7 +2495,7 @@ def prove_syl22anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> et",
+        "φ → η",
         s1,
         h3,
         h4,
@@ -2521,14 +2521,14 @@ def prove_syl13anc(sys: System) -> Proof:
     set.mm proof: w3a 3jca syl2anc.
     """
     lb = ProofBuilder(sys, "syl13anc")
-    h1 = lb.hyp("syl13anc.1", "ph -> ps")
-    h2 = lb.hyp("syl13anc.2", "ph -> ch")
-    h3 = lb.hyp("syl13anc.3", "ph -> th")
-    h4 = lb.hyp("syl13anc.4", "ph -> ta")
-    h5 = lb.hyp("syl13anc.5", r"( ps /\ ( ch /\ th /\ ta ) ) -> et")
+    h1 = lb.hyp("syl13anc.1", "φ → ψ")
+    h2 = lb.hyp("syl13anc.2", "φ → χ")
+    h3 = lb.hyp("syl13anc.3", "φ → θ")
+    h4 = lb.hyp("syl13anc.4", "φ → τ")
+    h5 = lb.hyp("syl13anc.5", r"( ψ ∧ ( χ ∧ θ ∧ τ ) ) → η")
     s1 = lb.ref(
         "s1",
-        r"( ph -> ( ch /\ th /\ ta ) )",
+        r"( φ → ( χ ∧ θ ∧ τ ) )",
         h2,
         h3,
         h4,
@@ -2537,7 +2537,7 @@ def prove_syl13anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> et",
+        "φ → η",
         h1,
         s1,
         h5,
@@ -2563,15 +2563,15 @@ def prove_syl131anc(sys: System) -> Proof:
     set.mm proof: w3a 3jca syl3anc.
     """
     lb = ProofBuilder(sys, "syl131anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl23anc.5", "ph -> et")
-    h6 = lb.hyp("syl131anc.6", r"( ps /\ ( ch /\ th /\ ta ) /\ et ) -> ze")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl23anc.5", "φ → η")
+    h6 = lb.hyp("syl131anc.6", r"( ψ ∧ ( χ ∧ θ ∧ τ ) ∧ η ) → ζ")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ch /\ th /\ ta )",
+        r"φ → ( χ ∧ θ ∧ τ )",
         h2,
         h3,
         h4,
@@ -2580,7 +2580,7 @@ def prove_syl131anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> ze",
+        "φ → ζ",
         h1,
         s1,
         h5,
@@ -2608,16 +2608,16 @@ def prove_syl132anc(sys: System) -> Proof:
     set.mm proof: wa jca syl131anc.
     """
     lb = ProofBuilder(sys, "syl132anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl23anc.5", "ph -> et")
-    h6 = lb.hyp("syl33anc.6", "ph -> ze")
-    h7 = lb.hyp("syl132anc.7", r"( ps /\ ( ch /\ th /\ ta ) /\ ( et /\ ze ) ) -> si")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl23anc.5", "φ → η")
+    h6 = lb.hyp("syl33anc.6", "φ → ζ")
+    h7 = lb.hyp("syl132anc.7", r"( ψ ∧ ( χ ∧ θ ∧ τ ) ∧ ( η ∧ ζ ) ) → σ")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( et /\ ze )",
+        r"φ → ( η ∧ ζ )",
         h5,
         h6,
         ref="jca",
@@ -2625,7 +2625,7 @@ def prove_syl132anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> si",
+        "φ → σ",
         h1,
         h2,
         h3,
@@ -2656,17 +2656,17 @@ def prove_syl133anc(sys: System) -> Proof:
     set.mm proof: w3a 3jca syl131anc.
     """
     lb = ProofBuilder(sys, "syl133anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl23anc.5", "ph -> et")
-    h6 = lb.hyp("syl33anc.6", "ph -> ze")
-    h7 = lb.hyp("syl133anc.7", "ph -> si")
-    h8 = lb.hyp("syl133anc.8", r"( ps /\ ( ch /\ th /\ ta ) /\ ( et /\ ze /\ si ) ) -> rh")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl23anc.5", "φ → η")
+    h6 = lb.hyp("syl33anc.6", "φ → ζ")
+    h7 = lb.hyp("syl133anc.7", "φ → σ")
+    h8 = lb.hyp("syl133anc.8", r"( ψ ∧ ( χ ∧ θ ∧ τ ) ∧ ( η ∧ ζ ∧ σ ) ) → ρ")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( et /\ ze /\ si )",
+        r"φ → ( η ∧ ζ ∧ σ )",
         h5,
         h6,
         h7,
@@ -2675,7 +2675,7 @@ def prove_syl133anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> rh",
+        "φ → ρ",
         h1,
         h2,
         h3,
@@ -2701,12 +2701,12 @@ def prove_sylancr(sys: System) -> Proof:
     set.mm proof: a1i syl2anc.
     """
     lb = ProofBuilder(sys, "sylancr")
-    h1 = lb.hyp("sylancr.1", "ps")
-    h2 = lb.hyp("sylancr.2", "ph -> ch")
-    h3 = lb.hyp("sylancr.3", r"( ps /\ ch ) -> th")
-    s1 = lb.ref("s1", "ph -> ps", h1, ref="a1i", note="a1i sylancr.1")
+    h1 = lb.hyp("sylancr.1", "ψ")
+    h2 = lb.hyp("sylancr.2", "φ → χ")
+    h3 = lb.hyp("sylancr.3", r"( ψ ∧ χ ) → θ")
+    s1 = lb.ref("s1", "φ → ψ", h1, ref="a1i", note="a1i sylancr.1")
     res = lb.ref(
-        "res", "ph -> th", s1, h2, h3, ref="syl2anc", note="syl2anc s1, sylancr.2, sylancr.3"
+        "res", "φ → θ", s1, h2, h3, ref="syl2anc", note="syl2anc s1, sylancr.2, sylancr.3"
     )
     return lb.build(res)
 
@@ -2724,12 +2724,12 @@ def prove_sylancl(sys: System) -> Proof:
     set.mm proof: a1i syl2anc.
     """
     lb = ProofBuilder(sys, "sylancl")
-    h1 = lb.hyp("sylancl.1", "ph -> ps")
-    h2 = lb.hyp("sylancl.2", "ch")
-    h3 = lb.hyp("sylancl.3", r"( ps /\ ch ) -> th")
-    s1 = lb.ref("s1", "ph -> ch", h2, ref="a1i", note="a1i sylancl.2")
+    h1 = lb.hyp("sylancl.1", "φ → ψ")
+    h2 = lb.hyp("sylancl.2", "χ")
+    h3 = lb.hyp("sylancl.3", r"( ψ ∧ χ ) → θ")
+    s1 = lb.ref("s1", "φ → χ", h2, ref="a1i", note="a1i sylancl.2")
     res = lb.ref(
-        "res", "ph -> th", h1, s1, h3, ref="syl2anc", note="syl2anc sylancl.1, s1, sylancl.3"
+        "res", "φ → θ", h1, s1, h3, ref="syl2anc", note="syl2anc sylancl.1, s1, sylancl.3"
     )
     return lb.build(res)
 
@@ -2748,19 +2748,19 @@ def prove_sylanblc(sys: System) -> Proof:
     set.mm proof: wa biimpi sylancl.
     """
     lb = ProofBuilder(sys, "sylanblc")
-    h1 = lb.hyp("sylanblc.1", "ph -> ps")
-    h2 = lb.hyp("sylanblc.2", "ch")
-    h3 = lb.hyp("sylanblc.3", r"( ( ps /\ ch ) <-> th )")
+    h1 = lb.hyp("sylanblc.1", "φ → ψ")
+    h2 = lb.hyp("sylanblc.2", "χ")
+    h3 = lb.hyp("sylanblc.3", r"( ( ψ ∧ χ ) ↔ θ )")
     s1 = lb.ref(
         "s1",
-        r"( ps /\ ch ) -> th",
+        r"( ψ ∧ χ ) → θ",
         h3,
         ref="biimpi",
         note="biimpi sylanblc.3",
     )
     res = lb.ref(
         "res",
-        "ph -> th",
+        "φ → θ",
         h1,
         h2,
         s1,
@@ -2782,10 +2782,10 @@ def prove_mpdan(sys: System) -> Proof:
     set.mm proof: id syl2anc.
     """
     lb = ProofBuilder(sys, "mpdan")
-    h1 = lb.hyp("mpdan.1", "ph -> ps")
-    h2 = lb.hyp("mpdan.2", r"( ph /\ ps ) -> ch")
-    s1 = lb.ref("s1", "ph -> ph", ref="id", note="id")
-    res = lb.ref("res", "ph -> ch", s1, h1, h2, ref="syl2anc", note="syl2anc")
+    h1 = lb.hyp("mpdan.1", "φ → ψ")
+    h2 = lb.hyp("mpdan.2", r"( φ ∧ ψ ) → χ")
+    s1 = lb.ref("s1", "φ → φ", ref="id", note="id")
+    res = lb.ref("res", "φ → χ", s1, h1, h2, ref="syl2anc", note="syl2anc")
     return lb.build(res)
 
 
@@ -2919,10 +2919,10 @@ def prove_mpancom(sys: System) -> Proof:
     set.mm proof: id syl2anc.
     """
     lb = ProofBuilder(sys, "mpancom")
-    h1 = lb.hyp("mpancom.1", "ps -> ph")
-    h2 = lb.hyp("mpancom.2", r"( ph /\ ps ) -> ch")
-    s1 = lb.ref("s1", "ps -> ps", ref="id", note="id")
-    res = lb.ref("res", "ps -> ch", h1, s1, h2, ref="syl2anc", note="syl2anc")
+    h1 = lb.hyp("mpancom.1", "ψ → φ")
+    h2 = lb.hyp("mpancom.2", r"( φ ∧ ψ ) → χ")
+    s1 = lb.ref("s1", "ψ → ψ", ref="id", note="id")
+    res = lb.ref("res", "ψ → χ", h1, s1, h2, ref="syl2anc", note="syl2anc")
 
     return lb.build(res)
 
@@ -2938,10 +2938,10 @@ def prove_mpan(sys: System) -> Proof:
     set.mm proof: a1i mpancom.
     """
     lb = ProofBuilder(sys, "mpan")
-    h1 = lb.hyp("mpan.1", "ph")
-    h2 = lb.hyp("mpan.2", r"( ph /\ ps ) -> ch")
-    s1 = lb.ref("s1", "ps -> ph", h1, ref="a1i", note="a1i mpan.1")
-    res = lb.ref("res", "ps -> ch", s1, h2, ref="mpancom", note="mpancom s1, mpan.2")
+    h1 = lb.hyp("mpan.1", "φ")
+    h2 = lb.hyp("mpan.2", r"( φ ∧ ψ ) → χ")
+    s1 = lb.ref("s1", "ψ → φ", h1, ref="a1i", note="a1i mpan.1")
+    res = lb.ref("res", "ψ → χ", s1, h2, ref="mpancom", note="mpancom s1, mpan.2")
     return lb.build(res)
 
 
@@ -2956,18 +2956,18 @@ def prove_mpand(sys: System) -> Proof:
     set.mm proof: ancomsd mpan2d.
     """
     lb = ProofBuilder(sys, "mpand")
-    h1 = lb.hyp("mpand.1", "ph -> ps")
-    h2 = lb.hyp("mpand.2", r"ph -> ( ( ps /\ ch ) -> th )")
+    h1 = lb.hyp("mpand.1", "φ → ψ")
+    h2 = lb.hyp("mpand.2", r"φ → ( ( ψ ∧ χ ) → θ )")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ( ch /\ ps ) -> th )",
+        r"φ → ( ( χ ∧ ψ ) → θ )",
         h2,
         ref="ancomsd",
         note="ancomsd mpand.2",
     )
     res = lb.ref(
         "res",
-        "ph -> ( ch -> th )",
+        "φ → ( χ → θ )",
         h1,
         s1,
         ref="mpan2d",
@@ -3007,10 +3007,10 @@ def prove_mpan2(sys: System) -> Proof:
     set.mm proof: a1i mpdan.
     """
     lb = ProofBuilder(sys, "mpan2")
-    h1 = lb.hyp("mpan2.1", "ps")
-    h2 = lb.hyp("mpan2.2", r"( ph /\ ps ) -> ch")
-    s1 = lb.ref("s1", "ph -> ps", h1, ref="a1i", note="a1i mpan2.1")
-    res = lb.ref("res", "ph -> ch", s1, h2, ref="mpdan", note="mpdan s1, mpan2.2")
+    h1 = lb.hyp("mpan2.1", "ψ")
+    h2 = lb.hyp("mpan2.2", r"( φ ∧ ψ ) → χ")
+    s1 = lb.ref("s1", "φ → ψ", h1, ref="a1i", note="a1i mpan2.1")
+    res = lb.ref("res", "φ → χ", s1, h2, ref="mpdan", note="mpdan s1, mpan2.2")
     return lb.build(res)
 
 
@@ -3025,18 +3025,18 @@ def prove_mpan2d(sys: System) -> Proof:
     set.mm proof: expd mpid.
     """
     lb = ProofBuilder(sys, "mpan2d")
-    h1 = lb.hyp("mpan2d.1", "ph -> ch")
-    h2 = lb.hyp("mpan2d.2", r"ph -> ( ( ps /\ ch ) -> th )")
+    h1 = lb.hyp("mpan2d.1", "φ → χ")
+    h2 = lb.hyp("mpan2d.2", r"φ → ( ( ψ ∧ χ ) → θ )")
     s1 = lb.ref(
         "s1",
-        "ph -> ( ps -> ( ch -> th ) )",
+        "φ → ( ψ → ( χ → θ ) )",
         h2,
         ref="expd",
         note="expd mpan2d.2",
     )
     res = lb.ref(
         "res",
-        "ph -> ( ps -> th )",
+        "φ → ( ψ → θ )",
         h1,
         s1,
         ref="mpid",
@@ -3056,12 +3056,12 @@ def prove_mpan2i(sys: System) -> Proof:
     set.mm proof: a1i mpan2d.
     """
     lb = ProofBuilder(sys, "mpan2i")
-    h1 = lb.hyp("mpan2i.1", "ch")
-    h2 = lb.hyp("mpan2i.2", r"ph -> ( ( ps /\ ch ) -> th )")
-    s1 = lb.ref("s1", "ph -> ch", h1, ref="a1i", note="a1i mpan2i.1")
+    h1 = lb.hyp("mpan2i.1", "χ")
+    h2 = lb.hyp("mpan2i.2", r"φ → ( ( ψ ∧ χ ) → θ )")
+    s1 = lb.ref("s1", "φ → χ", h1, ref="a1i", note="a1i mpan2i.1")
     res = lb.ref(
         "res",
-        "ph -> ( ps -> th )",
+        "φ → ( ψ → θ )",
         s1,
         h2,
         ref="mpan2d",
@@ -3082,10 +3082,10 @@ def prove_mp2an(sys: System) -> Proof:
     set.mm proof: mpan ax-mp.
     """
     lb = ProofBuilder(sys, "mp2an")
-    h1 = lb.hyp("mp2an.1", "ph")
-    h2 = lb.hyp("mp2an.2", "ps")
-    h3 = lb.hyp("mp2an.3", r"( ph /\ ps ) -> ch")
-    s1 = lb.ref("s1", "ps -> ch", h1, h3, ref="mpan", note="mpan mp2an.1, mp2an.3")
+    h1 = lb.hyp("mp2an.1", "φ")
+    h2 = lb.hyp("mp2an.2", "ψ")
+    h3 = lb.hyp("mp2an.3", r"( φ ∧ ψ ) → χ")
+    s1 = lb.ref("s1", "ψ → χ", h1, h3, ref="mpan", note="mpan mp2an.1, mp2an.3")
     res = lb.mp("res", h2, s1, note="ax-mp mp2an.2, s1")
     return lb.build(res)
 
@@ -3124,14 +3124,14 @@ def prove_mp4an(sys: System) -> Proof:
     set.mm proof: wa pm3.2i mp2an.
     """
     lb = ProofBuilder(sys, "mp4an")
-    h1 = lb.hyp("mp4an.1", "ph")
-    h2 = lb.hyp("mp4an.2", "ps")
-    h3 = lb.hyp("mp4an.3", "ch")
-    h4 = lb.hyp("mp4an.4", "th")
-    h5 = lb.hyp("mp4an.5", r"( ( ph /\ ps ) /\ ( ch /\ th ) ) -> ta")
-    s1 = lb.ref("s1", r"( ph /\ ps )", h1, h2, ref="pm3.2i", note="pm3.2i mp4an.1, mp4an.2")
-    s2 = lb.ref("s2", r"( ch /\ th )", h3, h4, ref="pm3.2i", note="pm3.2i mp4an.3, mp4an.4")
-    res = lb.ref("res", "ta", s1, s2, h5, ref="mp2an", note="mp2an s1, s2, mp4an.5")
+    h1 = lb.hyp("mp4an.1", "φ")
+    h2 = lb.hyp("mp4an.2", "ψ")
+    h3 = lb.hyp("mp4an.3", "χ")
+    h4 = lb.hyp("mp4an.4", "θ")
+    h5 = lb.hyp("mp4an.5", r"( ( φ ∧ ψ ) ∧ ( χ ∧ θ ) ) → τ")
+    s1 = lb.ref("s1", r"( φ ∧ ψ )", h1, h2, ref="pm3.2i", note="pm3.2i mp4an.1, mp4an.2")
+    s2 = lb.ref("s2", r"( χ ∧ θ )", h3, h4, ref="pm3.2i", note="pm3.2i mp4an.3, mp4an.4")
+    res = lb.ref("res", "τ", s1, s2, h5, ref="mp2an", note="mp2an s1, s2, mp4an.5")
     return lb.build(res)
 
 
@@ -3149,13 +3149,13 @@ def prove_mp3an(sys: System) -> Proof:
     set.mm proof: mp3an1 mp2an.
     """
     lb = ProofBuilder(sys, "mp3an")
-    h1 = lb.hyp("mp3an.1", "ph")
-    h2 = lb.hyp("mp3an.2", "ps")
-    h3 = lb.hyp("mp3an.3", "ch")
-    h4 = lb.hyp("mp3an.4", r"( ph /\ ps /\ ch ) -> th")
+    h1 = lb.hyp("mp3an.1", "φ")
+    h2 = lb.hyp("mp3an.2", "ψ")
+    h3 = lb.hyp("mp3an.3", "χ")
+    h4 = lb.hyp("mp3an.4", r"( φ ∧ ψ ∧ χ ) → θ")
     s1 = lb.ref(
         "s1",
-        r"( ps /\ ch ) -> th",
+        r"( ψ ∧ χ ) → θ",
         h1,
         h4,
         ref="mp3an1",
@@ -3163,7 +3163,7 @@ def prove_mp3an(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "th",
+        "θ",
         h2,
         h3,
         s1,
@@ -3419,8 +3419,8 @@ def prove_3imtr4i(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "3imtr4i")
     h1 = lb.hyp("3imtr4i.1", "φ → ψ")
-    h2 = lb.hyp("3imtr4i.2", "χ <-> φ")
-    h3 = lb.hyp("3imtr4i.3", "θ <-> ψ")
+    h2 = lb.hyp("3imtr4i.2", "χ ↔ φ")
+    h3 = lb.hyp("3imtr4i.3", "θ ↔ ψ")
     s1 = lb.ref("s1", "φ → θ", h1, h3, ref="sylibr", note="sylibr 3imtr4i.1, 3imtr4i.3")
     res = lb.ref("res", "χ → θ", h2, s1, ref="sylbi", note="sylbi 3imtr4i.2, s1")
     return lb.build(res)
@@ -3439,8 +3439,8 @@ def prove_3imtr3i(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "3imtr3i")
     h1 = lb.hyp("3imtr3i.1", "φ → ψ")
-    h2 = lb.hyp("3imtr3i.2", "φ <-> χ")
-    h3 = lb.hyp("3imtr3i.3", "ψ <-> θ")
+    h2 = lb.hyp("3imtr3i.2", "φ ↔ χ")
+    h3 = lb.hyp("3imtr3i.3", "ψ ↔ θ")
     s1 = lb.ref("s1", "φ → θ", h1, h3, ref="sylib", note="sylib 3imtr3i.1, 3imtr3i.3")
     res = lb.ref("res", "χ → θ", h2, s1, ref="sylbir", note="sylbir 3imtr3i.2, s1")
     return lb.build(res)
@@ -3618,8 +3618,8 @@ def prove_ecase(sys: System) -> Proof:
     (Contributed by NM, 13-Jul-2005.)
     """
     lb = ProofBuilder(sys, "ecase")
-    h1 = lb.hyp("ecase.1", "-. φ → χ")
-    h2 = lb.hyp("ecase.2", "-. ψ → χ")
+    h1 = lb.hyp("ecase.1", "¬ φ → χ")
+    h2 = lb.hyp("ecase.2", "¬ ψ → χ")
     h3 = lb.hyp("ecase.3", "( φ ∧ ψ ) → χ")
     s1 = lb.ref("s1", "φ → ( ψ → χ )", h3, ref="ex", note="ex")
     res = lb.ref("res", "χ", s1, h1, h2, ref="pm2.61nii", note="pm2.61nii")
@@ -3788,9 +3788,9 @@ def prove_efald(sys: System) -> Proof:
     (Contributed by NM, 2-Jan-2002.)
     """
     lb = ProofBuilder(sys, "efald")
-    h1 = lb.hyp("efald.1", "( ( ph /\\ -. ps ) -> ⊥ )")
-    s1 = lb.ref("s1", "( ph -> -. -. ps )", h1, ref="inegd", note="inegd")
-    res = lb.ref("res", "( ph -> ps )", s1, ref="notnotrd", note="notnotrd")
+    h1 = lb.hyp("efald.1", "( ( φ ∧ ¬ ψ ) → ⊥ )")
+    s1 = lb.ref("s1", "( φ → ¬ ¬ ψ )", h1, ref="inegd", note="inegd")
+    res = lb.ref("res", "( φ → ψ )", s1, ref="notnotrd", note="notnotrd")
     return lb.build(res)
 
 
@@ -3937,7 +3937,7 @@ def prove_syl7bi(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "syl7bi")
-    h1 = lb.hyp("syl7bi.1", "φ <-> ψ")
+    h1 = lb.hyp("syl7bi.1", "φ ↔ ψ")
     h2 = lb.hyp("syl7bi.2", "χ → (θ → (ψ → τ))")
     s1 = lb.ref("s1", "φ → ψ", h1, ref="biimpi", note="biimpi syl7bi.1")
     res = lb.ref("res", "χ → (θ → (φ → τ))", s1, h2, ref="syl7", note="syl7 s1, syl7bi.2")
@@ -3964,7 +3964,7 @@ def prove_syl8ib(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "syl8ib")
     h1 = lb.hyp("syl8ib.1", "φ → ( ψ → ( χ → θ ) )")
-    h2 = lb.hyp("syl8ib.2", "θ <-> τ")
+    h2 = lb.hyp("syl8ib.2", "θ ↔ τ")
     s1 = lb.ref("s1", "θ → τ", h2, ref="biimpi", note="biimpi syl8ib.2")
     res = lb.ref("res", "φ → ( ψ → ( χ → τ ) )", h1, s1, ref="syl8", note="syl8 syl8ib.1, s1")
     return lb.build(res)
@@ -4064,17 +4064,17 @@ def prove_com34(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "com34")
 
-    h = lb.hyp("com4.1", "ph → ( ps → ( ch → ( th → ta ) ) )")
+    h = lb.hyp("com4.1", "φ → ( ψ → ( χ → ( θ → τ ) ) )")
 
     s1 = lb.ref(
         "s1",
-        "( ch → ( th → ta ) ) → ( th → ( ch → ta ) )",
+        "( χ → ( θ → τ ) ) → ( θ → ( χ → τ ) )",
         ref="pm2.04",
         note="pm2.04",
     )
     res = lb.ref(
         "res",
-        "ph → ( ps → ( th → ( ch → ta ) ) )",
+        "φ → ( ψ → ( θ → ( χ → τ ) ) )",
         h,
         s1,
         ref="syl6",
@@ -4091,17 +4091,17 @@ def prove_com45(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "com45")
 
-    h = lb.hyp("com5.1", "ph → ( ps → ( ch → ( th → ( ta → et ) ) ) )")
+    h = lb.hyp("com5.1", "φ → ( ψ → ( χ → ( θ → ( τ → η ) ) ) )")
 
     s1 = lb.ref(
         "s1",
-        "( th → ( ta → et ) ) → ( ta → ( th → et ) )",
+        "( θ → ( τ → η ) ) → ( τ → ( θ → η ) )",
         ref="pm2.04",
         note="pm2.04",
     )
     res = lb.ref(
         "res",
-        "ph → ( ps → ( ch → ( ta → ( th → et ) ) ) )",
+        "φ → ( ψ → ( χ → ( τ → ( θ → η ) ) ) )",
         h,
         s1,
         ref="syl8",
@@ -4118,25 +4118,25 @@ def prove_com35(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "com35")
 
-    h = lb.hyp("com35.1", "ph → ( ps → ( ch → ( th → ( ta → et ) ) ) )")
+    h = lb.hyp("com35.1", "φ → ( ψ → ( χ → ( θ → ( τ → η ) ) ) )")
 
     s1 = lb.ref(
         "s1",
-        "ph → ( ps → ( th → ( ch → ( ta → et ) ) ) )",
+        "φ → ( ψ → ( θ → ( χ → ( τ → η ) ) ) )",
         h,
         ref="com34",
         note="com34 com35.1",
     )
     s2 = lb.ref(
         "s2",
-        "ph → ( ps → ( th → ( ta → ( ch → et ) ) ) )",
+        "φ → ( ψ → ( θ → ( τ → ( χ → η ) ) ) )",
         s1,
         ref="com45",
         note="com45 s1",
     )
     res = lb.ref(
         "res",
-        "ph → ( ps → ( ta → ( th → ( ch → et ) ) ) )",
+        "φ → ( ψ → ( τ → ( θ → ( χ → η ) ) ) )",
         s2,
         ref="com34",
         note="com34 s2",
@@ -4151,9 +4151,9 @@ def prove_com4l(sys: System) -> Proof:
     (Contributed by NM, 27-Dec-1992.)
     """
     lb = ProofBuilder(sys, "com4l")
-    h = lb.hyp("com4l.1", "ph → ( ps → ( ch → ( th → ta ) ) )")
-    s1 = lb.ref("s1", "ps → ( ch → ( ph → ( th → ta ) ) )", h, ref="com3l", note="com3l")
-    res = lb.ref("res", "ps → ( ch → ( th → ( ph → ta ) ) )", s1, ref="com34", note="com34")
+    h = lb.hyp("com4l.1", "φ → ( ψ → ( χ → ( θ → τ ) ) )")
+    s1 = lb.ref("s1", "ψ → ( χ → ( φ → ( θ → τ ) ) )", h, ref="com3l", note="com3l")
+    res = lb.ref("res", "ψ → ( χ → ( θ → ( φ → τ ) ) )", s1, ref="com34", note="com34")
     return lb.build(res)
 
 
@@ -4164,9 +4164,9 @@ def prove_com4t(sys: System) -> Proof:
     (Contributed by NM, 27-Dec-1992.)
     """
     lb = ProofBuilder(sys, "com4t")
-    h = lb.hyp("com4t.1", "ph → ( ps → ( ch → ( th → ta ) ) )")
-    s1 = lb.ref("s1", "ps → ( ch → ( th → ( ph → ta ) ) )", h, ref="com4l", note="com4l")
-    res = lb.ref("res", "ch → ( th → ( ph → ( ps → ta ) ) )", s1, ref="com4l", note="com4l")
+    h = lb.hyp("com4t.1", "φ → ( ψ → ( χ → ( θ → τ ) ) )")
+    s1 = lb.ref("s1", "ψ → ( χ → ( θ → ( φ → τ ) ) )", h, ref="com4l", note="com4l")
+    res = lb.ref("res", "χ → ( θ → ( φ → ( ψ → τ ) ) )", s1, ref="com4l", note="com4l")
     return lb.build(res)
 
 
@@ -4177,9 +4177,9 @@ def prove_com4r(sys: System) -> Proof:
     (Contributed by NM, 25-Apr-1994.)
     """
     lb = ProofBuilder(sys, "com4r")
-    h = lb.hyp("com4r.1", "ph → ( ps → ( ch → ( th → ta ) ) )")
-    s1 = lb.ref("s1", "ch → ( th → ( ph → ( ps → ta ) ) )", h, ref="com4t", note="com4t")
-    res = lb.ref("res", "th → ( ph → ( ps → ( ch → ta ) ) )", s1, ref="com4l", note="com4l")
+    h = lb.hyp("com4r.1", "φ → ( ψ → ( χ → ( θ → τ ) ) )")
+    s1 = lb.ref("s1", "χ → ( θ → ( φ → ( ψ → τ ) ) )", h, ref="com4t", note="com4t")
+    res = lb.ref("res", "θ → ( φ → ( ψ → ( χ → τ ) ) )", s1, ref="com4l", note="com4l")
     return lb.build(res)
 
 
@@ -4190,9 +4190,9 @@ def prove_com14(sys: System) -> Proof:
     (Contributed by NM, 27-Dec-1992.)
     """
     lb = ProofBuilder(sys, "com14")
-    h = lb.hyp("com14.1", "ph → ( ps → ( ch → ( th → ta ) ) )")
-    s1 = lb.ref("s1", "ps → ( ch → ( th → ( ph → ta ) ) )", h, ref="com4l", note="com4l")
-    res = lb.ref("res", "th → ( ps → ( ch → ( ph → ta ) ) )", s1, ref="com3r", note="com3r")
+    h = lb.hyp("com14.1", "φ → ( ψ → ( χ → ( θ → τ ) ) )")
+    s1 = lb.ref("s1", "ψ → ( χ → ( θ → ( φ → τ ) ) )", h, ref="com4l", note="com4l")
+    res = lb.ref("res", "θ → ( ψ → ( χ → ( φ → τ ) ) )", s1, ref="com3r", note="com3r")
     return lb.build(res)
 
 
@@ -4203,9 +4203,9 @@ def prove_com24(sys: System) -> Proof:
     (Contributed by NM, 27-Dec-1992.)
     """
     lb = ProofBuilder(sys, "com24")
-    h = lb.hyp("com24.1", "ph → ( ps → ( ch → ( th → ta ) ) )")
-    s1 = lb.ref("s1", "ch → ( th → ( ph → ( ps → ta ) ) )", h, ref="com4t", note="com4t")
-    res = lb.ref("res", "ph → ( th → ( ch → ( ps → ta ) ) )", s1, ref="com13", note="com13")
+    h = lb.hyp("com24.1", "φ → ( ψ → ( χ → ( θ → τ ) ) )")
+    s1 = lb.ref("s1", "χ → ( θ → ( φ → ( ψ → τ ) ) )", h, ref="com4t", note="com4t")
+    res = lb.ref("res", "φ → ( θ → ( χ → ( ψ → τ ) ) )", s1, ref="com13", note="com13")
     return lb.build(res)
 
 
@@ -4217,25 +4217,25 @@ def prove_com25(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "com25")
 
-    h = lb.hyp("com25.1", "ph → ( ps → ( ch → ( th → ( ta → et ) ) ) )")
+    h = lb.hyp("com25.1", "φ → ( ψ → ( χ → ( θ → ( τ → η ) ) ) )")
 
     s1 = lb.ref(
         "s1",
-        "ph → ( th → ( ch → ( ps → ( ta → et ) ) ) )",
+        "φ → ( θ → ( χ → ( ψ → ( τ → η ) ) ) )",
         h,
         ref="com24",
         note="com24 com25.1",
     )
     s2 = lb.ref(
         "s2",
-        "ph → ( th → ( ch → ( ta → ( ps → et ) ) ) )",
+        "φ → ( θ → ( χ → ( τ → ( ψ → η ) ) ) )",
         s1,
         ref="com45",
         note="com45 s1",
     )
     res = lb.ref(
         "res",
-        "ph → ( ta → ( ch → ( th → ( ps → et ) ) ) )",
+        "φ → ( τ → ( χ → ( θ → ( ψ → η ) ) ) )",
         s2,
         ref="com24",
         note="com24 s2",
@@ -4285,7 +4285,7 @@ def prove_biimtrdi(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "biimtrdi")
-    h1 = lb.hyp("biimtrdi.1", "φ → ( ψ <-> χ )")
+    h1 = lb.hyp("biimtrdi.1", "φ → ( ψ ↔ χ )")
     h2 = lb.hyp("biimtrdi.2", "χ → θ")
     s1 = lb.ref("s1", "φ → ( ψ → χ )", h1, ref="biimpd", note="biimpd biimtrdi.1")
     res = lb.ref("res", "φ → ( ψ → θ )", s1, h2, ref="syl6", note="syl6 s1, biimtrdi.2")
@@ -4305,7 +4305,7 @@ def prove_biimtrrdi(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "biimtrrdi")
-    h1 = lb.hyp("biimtrrdi.1", "φ → ( χ <-> ψ )")
+    h1 = lb.hyp("biimtrrdi.1", "φ → ( χ ↔ ψ )")
     h2 = lb.hyp("biimtrrdi.2", "χ → θ")
     s1 = lb.ref("s1", "φ → ( ψ → χ )", h1, ref="biimprd", note="biimprd biimtrrdi.1")
     res = lb.ref("res", "φ → ( ψ → θ )", s1, h2, ref="syl6", note="syl6 s1, biimtrrdi.2")
@@ -4325,9 +4325,9 @@ def prove_biimtrid(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "biimtrid")
-    h1 = lb.hyp("biimtrid.1", "( φ <-> ψ )")
+    h1 = lb.hyp("biimtrid.1", "( φ ↔ ψ )")
     h2 = lb.hyp("biimtrid.2", "χ → ( ψ → θ )")
-    s1 = lb.ref("s1", "( φ <-> ψ ) → ( φ → ψ )", ref="biimp", note="biimp")
+    s1 = lb.ref("s1", "( φ ↔ ψ ) → ( φ → ψ )", ref="biimp", note="biimp")
     s2 = lb.mp("s2", h1, s1, "MP biimtrid.1, biimp")
     res = lb.ref("res", "χ → ( φ → θ )", s2, h2, ref="syl5", note="syl5")
     return lb.build(res)
@@ -4345,10 +4345,10 @@ def prove_biimtrrid(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "biimtrrid")
-    h1 = lb.hyp("biimtrrid.1", "( ps <-> ph )")
-    h2 = lb.hyp("biimtrrid.2", "( ch -> ( ps -> th ) )")
-    s1 = lb.ref("s1", "( ph -> ps )", h1, ref="biimpri", note="biimpri")
-    res = lb.ref("res", "( ch -> ( ph -> th ) )", s1, h2, ref="syl5", note="syl5")
+    h1 = lb.hyp("biimtrrid.1", "( ψ ↔ φ )")
+    h2 = lb.hyp("biimtrrid.2", "( χ → ( ψ → θ ) )")
+    s1 = lb.ref("s1", "( φ → ψ )", h1, ref="biimpri", note="biimpri")
+    res = lb.ref("res", "( χ → ( φ → θ ) )", s1, h2, ref="syl5", note="syl5")
     return lb.build(res)
 
 
@@ -4362,9 +4362,9 @@ def prove_sylbi(sys: System) -> Proof:
     (Contributed by NM, 3-Jan-1993.)
     """
     lb = ProofBuilder(sys, "sylbi")
-    h1 = lb.hyp("sylbi.1", "( φ <-> ψ )")
+    h1 = lb.hyp("sylbi.1", "( φ ↔ ψ )")
     h2 = lb.hyp("sylbi.2", "ψ → χ")
-    s1 = lb.ref("s1", "( φ <-> ψ ) → ( φ → ψ )", ref="biimp", note="biimp")
+    s1 = lb.ref("s1", "( φ ↔ ψ ) → ( φ → ψ )", ref="biimp", note="biimp")
     s2 = lb.mp("s2", h1, s1, "MP sylbi.1, biimp")
     # syl: ( φ → ψ ) → ( ( ψ → χ ) → ( φ → χ ) )
     res = lb.ref("res", "φ → χ", s2, h2, ref="syl", note="syl")
@@ -4382,9 +4382,9 @@ def prove_sylbir(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "sylbir")
-    h1 = lb.hyp("sylbir.1", "( ps <-> ph )")
-    h2 = lb.hyp("sylbir.2", "ps → χ")
-    s1 = lb.ref("s1", "( ps <-> ph ) → ( ph → ps )", ref="biimpr", note="biimpr")
+    h1 = lb.hyp("sylbir.1", "( ψ ↔ φ )")
+    h2 = lb.hyp("sylbir.2", "ψ → χ")
+    s1 = lb.ref("s1", "( ψ ↔ φ ) → ( φ → ψ )", ref="biimpr", note="biimpr")
     s2 = lb.mp("s2", h1, s1, "MP sylbir.1, biimpr")
     res = lb.ref("res", "φ → χ", s2, h2, ref="syl", note="syl")
     return lb.build(res)
@@ -4400,9 +4400,9 @@ def prove_sylbb(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "sylbb")
-    h1 = lb.hyp("sylbb.1", "( φ <-> ψ )")
-    h2 = lb.hyp("sylbb.2", "( ψ <-> χ )")
-    s1 = lb.ref("s1", "( ψ <-> χ ) → ( ψ → χ )", ref="biimp", note="biimp")
+    h1 = lb.hyp("sylbb.1", "( φ ↔ ψ )")
+    h2 = lb.hyp("sylbb.2", "( ψ ↔ χ )")
+    s1 = lb.ref("s1", "( ψ ↔ χ ) → ( ψ → χ )", ref="biimp", note="biimp")
     s2 = lb.mp("s2", h2, s1, "MP sylbb.2, biimp")
     res = lb.ref("res", "φ → χ", h1, s2, ref="sylbi", note="sylbi")
     return lb.build(res)
@@ -4418,9 +4418,9 @@ def prove_sylbb2(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "sylbb2")
-    h1 = lb.hyp("sylbb2.1", "( φ <-> ψ )")
-    h2 = lb.hyp("sylbb2.2", "( χ <-> ψ )")
-    s1 = lb.ref("s1", "( χ <-> ψ ) → ( ψ → χ )", ref="biimpr", note="biimpr")
+    h1 = lb.hyp("sylbb2.1", "( φ ↔ ψ )")
+    h2 = lb.hyp("sylbb2.2", "( χ ↔ ψ )")
+    s1 = lb.ref("s1", "( χ ↔ ψ ) → ( ψ → χ )", ref="biimpr", note="biimpr")
     s2 = lb.mp("s2", h2, s1, "MP sylbb2.2, biimpr")
     res = lb.ref("res", "φ → χ", h1, s2, ref="sylbi", note="sylbi")
     return lb.build(res)
@@ -4436,11 +4436,11 @@ def prove_sylbb1(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "sylbb1")
-    h1 = lb.hyp("sylbb1.1", "( ph <-> ps )")
-    h2 = lb.hyp("sylbb1.2", "( ph <-> ch )")
-    s1 = lb.ref("s1", "( ph <-> ps ) → ( ps → ph )", ref="biimpr", note="biimpr")
+    h1 = lb.hyp("sylbb1.1", "( φ ↔ ψ )")
+    h2 = lb.hyp("sylbb1.2", "( φ ↔ χ )")
+    s1 = lb.ref("s1", "( φ ↔ ψ ) → ( ψ → φ )", ref="biimpr", note="biimpr")
     s2 = lb.mp("s2", h1, s1, "MP sylbb1.1, biimpr")
-    res = lb.ref("res", "( ps → ch )", s2, h2, ref="sylib", note="sylib")
+    res = lb.ref("res", "( ψ → χ )", s2, h2, ref="sylib", note="sylib")
     return lb.build(res)
 
 
@@ -4455,10 +4455,10 @@ def prove_sylbbr(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "sylbbr")
-    h1 = lb.hyp("sylbbr.1", "( ph <-> ps )")
-    h2 = lb.hyp("sylbbr.2", "( ps <-> ch )")
-    s1 = lb.ref("s1", "( ch -> ps )", h2, ref="biimpri", note="biimpri")
-    res = lb.ref("res", "( ch -> ph )", s1, h1, ref="sylibr", note="sylibr")
+    h1 = lb.hyp("sylbbr.1", "( φ ↔ ψ )")
+    h2 = lb.hyp("sylbbr.2", "( ψ ↔ χ )")
+    s1 = lb.ref("s1", "( χ → ψ )", h2, ref="biimpri", note="biimpri")
+    res = lb.ref("res", "( χ → φ )", s1, h1, ref="sylibr", note="sylibr")
     return lb.build(res)
 
 
@@ -4472,7 +4472,7 @@ def prove_sylbid(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "sylbid")
-    h1 = lb.hyp("sylbid.1", "φ → ( ψ <-> χ )")
+    h1 = lb.hyp("sylbid.1", "φ → ( ψ ↔ χ )")
     h2 = lb.hyp("sylbid.2", "φ → ( χ → θ )")
     s1 = lb.ref("s1", "φ → ( ψ → χ )", h1, ref="biimpd", note="biimpd sylbid.1")
     res = lb.ref("res", "φ → ( ψ → θ )", s1, h2, ref="syld", note="syld")
@@ -4490,7 +4490,7 @@ def prove_sylbird(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "sylbird")
-    h1 = lb.hyp("sylbird.1", "φ → ( χ <-> ψ )")
+    h1 = lb.hyp("sylbird.1", "φ → ( χ ↔ ψ )")
     h2 = lb.hyp("sylbird.2", "φ → ( χ → θ )")
     s1 = lb.ref("s1", "φ → ( ψ → χ )", h1, ref="biimprd", note="biimprd sylbird.1")
     res = lb.ref("res", "φ → ( ψ → θ )", s1, h2, ref="syld", note="syld")
@@ -4523,19 +4523,19 @@ def prove_peirceroll(sys: System) -> Proof:
     lb = ProofBuilder(sys, "peirceroll")
     s1 = lb.ref(
         "s1",
-        "( ( ph -> ps ) -> ch ) -> ( ( ch -> ph ) -> ( ( ph -> ps ) -> ph ) )",
+        "( ( φ → ψ ) → χ ) → ( ( χ → φ ) → ( ( φ → ψ ) → φ ) )",
         ref="imim1",
         note="imim1",
     )
     s2 = lb.ref(
         "s2",
-        "( ( ( ph -> ps ) -> ph ) -> ph ) -> ( ( ( ph -> ps ) -> ph ) -> ph )",
+        "( ( ( φ → ψ ) → φ ) → φ ) → ( ( ( φ → ψ ) → φ ) → φ )",
         ref="id",
         note="id",
     )
     res = lb.ref(
         "res",
-        "( ( ( ph -> ps ) -> ph ) -> ph ) -> ( ( ( ph -> ps ) -> ch ) -> ( ( ch -> ph ) -> ph ) )",
+        "( ( ( φ → ψ ) → φ ) → φ ) → ( ( ( φ → ψ ) → χ ) → ( ( χ → φ ) → φ ) )",
         s1,
         s2,
         ref="syl9r",
@@ -4554,17 +4554,17 @@ def prove_com5l(sys: System) -> Proof:
     (Contributed by NM, 27-Dec-1992.)
     """
     lb = ProofBuilder(sys, "com5l")
-    h = lb.hyp("com5l.1", "ph → ( ps → ( ch → ( th → ( ta → et ) ) ) )")
+    h = lb.hyp("com5l.1", "φ → ( ψ → ( χ → ( θ → ( τ → η ) ) ) )")
     s1 = lb.ref(
         "s1",
-        "ps → ( ch → ( th → ( ph → ( ta → et ) ) ) )",
+        "ψ → ( χ → ( θ → ( φ → ( τ → η ) ) ) )",
         h,
         ref="com4l",
         note="com4l",
     )
     res = lb.ref(
         "res",
-        "ps → ( ch → ( th → ( ta → ( ph → et ) ) ) )",
+        "ψ → ( χ → ( θ → ( τ → ( φ → η ) ) ) )",
         s1,
         ref="com45",
         note="com45",
@@ -4583,17 +4583,17 @@ def prove_com15(sys: System) -> Proof:
     (Proof shortened by Wolf Lammen, 29-Jul-2012.)
     """
     lb = ProofBuilder(sys, "com15")
-    h = lb.hyp("com15.1", "ph → ( ps → ( ch → ( th → ( ta → et ) ) ) )")
+    h = lb.hyp("com15.1", "φ → ( ψ → ( χ → ( θ → ( τ → η ) ) ) )")
     s1 = lb.ref(
         "s1",
-        "ps → ( ch → ( th → ( ta → ( ph → et ) ) ) )",
+        "ψ → ( χ → ( θ → ( τ → ( φ → η ) ) ) )",
         h,
         ref="com5l",
         note="com5l",
     )
     res = lb.ref(
         "res",
-        "ta → ( ps → ( ch → ( th → ( ph → et ) ) ) )",
+        "τ → ( ψ → ( χ → ( θ → ( φ → η ) ) ) )",
         s1,
         ref="com4r",
         note="com4r",
@@ -4611,17 +4611,17 @@ def prove_com52l(sys: System) -> Proof:
     (Contributed by NM, 25-Apr-1994.)
     """
     lb = ProofBuilder(sys, "com52l")
-    h = lb.hyp("com52l.1", "ph → ( ps → ( ch → ( th → ( ta → et ) ) ) )")
+    h = lb.hyp("com52l.1", "φ → ( ψ → ( χ → ( θ → ( τ → η ) ) ) )")
     s1 = lb.ref(
         "s1",
-        "ps → ( ch → ( th → ( ta → ( ph → et ) ) ) )",
+        "ψ → ( χ → ( θ → ( τ → ( φ → η ) ) ) )",
         h,
         ref="com5l",
         note="com5l com52l.1",
     )
     res = lb.ref(
         "res",
-        "ch → ( th → ( ta → ( ph → ( ps → et ) ) ) )",
+        "χ → ( θ → ( τ → ( φ → ( ψ → η ) ) ) )",
         s1,
         ref="com5l",
         note="com5l s1",
@@ -4639,17 +4639,17 @@ def prove_com52r(sys: System) -> Proof:
     (Contributed by NM, 25-Apr-1994.)
     """
     lb = ProofBuilder(sys, "com52r")
-    h = lb.hyp("com52r.1", "ph → ( ps → ( ch → ( th → ( ta → et ) ) ) )")
+    h = lb.hyp("com52r.1", "φ → ( ψ → ( χ → ( θ → ( τ → η ) ) ) )")
     s1 = lb.ref(
         "s1",
-        "ch → ( th → ( ta → ( ph → ( ps → et ) ) ) )",
+        "χ → ( θ → ( τ → ( φ → ( ψ → η ) ) ) )",
         h,
         ref="com52l",
         note="com52l",
     )
     res = lb.ref(
         "res",
-        "th → ( ta → ( ph → ( ps → ( ch → et ) ) ) )",
+        "θ → ( τ → ( φ → ( ψ → ( χ → η ) ) ) )",
         s1,
         ref="com5l",
         note="com5l",
@@ -4667,17 +4667,17 @@ def prove_com5r(sys: System) -> Proof:
     (Contributed by NM, 25-Apr-1994.)
     """
     lb = ProofBuilder(sys, "com5r")
-    h = lb.hyp("com5r.1", "ph → ( ps → ( ch → ( th → ( ta → et ) ) ) )")
+    h = lb.hyp("com5r.1", "φ → ( ψ → ( χ → ( θ → ( τ → η ) ) ) )")
     s1 = lb.ref(
         "s1",
-        "ch → ( th → ( ta → ( ph → ( ps → et ) ) ) )",
+        "χ → ( θ → ( τ → ( φ → ( ψ → η ) ) ) )",
         h,
         ref="com52l",
         note="com52l",
     )
     res = lb.ref(
         "res",
-        "ta → ( ph → ( ps → ( ch → ( th → et ) ) ) )",
+        "τ → ( φ → ( ψ → ( χ → ( θ → η ) ) ) )",
         s1,
         ref="com52l",
         note="com52l",
@@ -5504,11 +5504,11 @@ def prove_3imtr3g(sys: System) -> Proof:
     (Contributed by NM, 28-Mar-1995.)
     """
     lb = ProofBuilder(sys, "3imtr3g")
-    h1 = lb.hyp("3imtr3g.1", "( ph -> ( ps -> ch ) )")
-    h2 = lb.hyp("3imtr3g.2", "( ps <-> th )")
-    h3 = lb.hyp("3imtr3g.3", "( ch <-> ta )")
-    s1 = lb.ref("s1", "( ph -> ( ps -> ta ) )", h1, h3, ref="imbitrdi", note="imbitrdi")
-    res = lb.ref("res", "( ph -> ( th -> ta ) )", h2, s1, ref="biimtrrid", note="biimtrrid")
+    h1 = lb.hyp("3imtr3g.1", "( φ → ( ψ → χ ) )")
+    h2 = lb.hyp("3imtr3g.2", "( ψ ↔ θ )")
+    h3 = lb.hyp("3imtr3g.3", "( χ ↔ τ )")
+    s1 = lb.ref("s1", "( φ → ( ψ → τ ) )", h1, h3, ref="imbitrdi", note="imbitrdi")
+    res = lb.ref("res", "( φ → ( θ → τ ) )", h2, s1, ref="biimtrrid", note="biimtrrid")
     return lb.build(res)
 
 
@@ -5526,14 +5526,14 @@ def prove_3imtr3d(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "3imtr3d")
-    h1 = lb.hyp("3imtr3d.1", "( ph -> ( ps -> ch ) )")
-    h2 = lb.hyp("3imtr3d.2", "( ph -> ( ps <-> th ) )")
-    h3 = lb.hyp("3imtr3d.3", "( ph -> ( ch <-> ta ) )")
+    h1 = lb.hyp("3imtr3d.1", "( φ → ( ψ → χ ) )")
+    h2 = lb.hyp("3imtr3d.2", "( φ → ( ψ ↔ θ ) )")
+    h3 = lb.hyp("3imtr3d.3", "( φ → ( χ ↔ τ ) )")
     s1 = lb.ref(
-        "s1", "( ph -> ( ps -> ta ) )", h1, h3, ref="sylibd", note="sylibd 3imtr3d.1, 3imtr3d.3"
+        "s1", "( φ → ( ψ → τ ) )", h1, h3, ref="sylibd", note="sylibd 3imtr3d.1, 3imtr3d.3"
     )
     res = lb.ref(
-        "res", "( ph -> ( th -> ta ) )", h2, s1, ref="sylbird", note="sylbird 3imtr3d.2, s1"
+        "res", "( φ → ( θ → τ ) )", h2, s1, ref="sylbird", note="sylbird 3imtr3d.2, s1"
     )
     return lb.build(res)
 
@@ -5551,11 +5551,11 @@ def prove_3imtr4g(sys: System) -> Proof:
     (Contributed by NM, 28-Mar-1995.)
     """
     lb = ProofBuilder(sys, "3imtr4g")
-    h1 = lb.hyp("3imtr4g.1", "( ph -> ( ps -> ch ) )")
-    h2 = lb.hyp("3imtr4g.2", "( th <-> ps )")
-    h3 = lb.hyp("3imtr4g.3", "( ta <-> ch )")
-    s1 = lb.ref("s1", "( ph -> ( th -> ch ) )", h2, h1, ref="biimtrid", note="biimtrid")
-    res = lb.ref("res", "( ph -> ( th -> ta ) )", s1, h3, ref="imbitrrdi", note="imbitrrdi")
+    h1 = lb.hyp("3imtr4g.1", "( φ → ( ψ → χ ) )")
+    h2 = lb.hyp("3imtr4g.2", "( θ ↔ ψ )")
+    h3 = lb.hyp("3imtr4g.3", "( τ ↔ χ )")
+    s1 = lb.ref("s1", "( φ → ( θ → χ ) )", h2, h1, ref="biimtrid", note="biimtrid")
+    res = lb.ref("res", "( φ → ( θ → τ ) )", s1, h3, ref="imbitrrdi", note="imbitrrdi")
     return lb.build(res)
 
 
@@ -5571,13 +5571,13 @@ def prove_3imtr4d(sys: System) -> Proof:
     (Contributed by NM, 28-Mar-1995.)
     """
     lb = ProofBuilder(sys, "3imtr4d")
-    h1 = lb.hyp("3imtr4d.1", "( ph -> ( ps -> ch ) )")
-    h2 = lb.hyp("3imtr4d.2", "( ph -> ( th <-> ps ) )")
-    h3 = lb.hyp("3imtr4d.3", "( ph -> ( ta <-> ch ) )")
+    h1 = lb.hyp("3imtr4d.1", "( φ → ( ψ → χ ) )")
+    h2 = lb.hyp("3imtr4d.2", "( φ → ( θ ↔ ψ ) )")
+    h3 = lb.hyp("3imtr4d.3", "( φ → ( τ ↔ χ ) )")
     s1 = lb.ref(
-        "s1", "( ph -> ( ps -> ta ) )", h1, h3, ref="sylibrd", note="sylibrd 3imtr4d.1, 3imtr4d.3"
+        "s1", "( φ → ( ψ → τ ) )", h1, h3, ref="sylibrd", note="sylibrd 3imtr4d.1, 3imtr4d.3"
     )
-    res = lb.ref("res", "( ph -> ( th -> ta ) )", h2, s1, ref="sylbid", note="sylbid 3imtr4d.2, s1")
+    res = lb.ref("res", "( φ → ( θ → τ ) )", h2, s1, ref="sylbid", note="sylbid 3imtr4d.2, s1")
     return lb.build(res)
 
 
@@ -5590,16 +5590,16 @@ def prove_ex(sys: System) -> Proof:
     Exportation.  (Contributed by NM, 23-Jun-2002.)
     """
     lb = ProofBuilder(sys, "ex")
-    h1 = lb.hyp("ex.1", "( ( ph /\\ ps ) -> ch )")
+    h1 = lb.hyp("ex.1", "( ( φ ∧ ψ ) → χ )")
     dfan = lb.ref(
         "df-an",
-        "( ( ph /\\ ps ) <-> -. ( ph -> -. ps ) )",
+        "( ( φ ∧ ψ ) ↔ ¬ ( φ → ¬ ψ ) )",
         ref="df-an",
         note="df-an",
     )
     s1 = lb.ref(
         "s1",
-        "( -. ( ph -> -. ps ) -> ch )",
+        "( ¬ ( φ → ¬ ψ ) → χ )",
         dfan,
         h1,
         ref="sylbir",
@@ -5607,7 +5607,7 @@ def prove_ex(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> ( ps -> ch )",
+        "φ → ( ψ → χ )",
         s1,
         ref="expi",
         note="expi",
@@ -5624,17 +5624,17 @@ def prove_exp31(sys: System) -> Proof:
     An exportation inference.  (Contributed by NM, 26-Apr-1994.)
     """
     lb = ProofBuilder(sys, "exp31")
-    h1 = lb.hyp("exp31.1", "( ( ( ph /\\ ps ) /\\ ch ) -> th )")
+    h1 = lb.hyp("exp31.1", "( ( ( φ ∧ ψ ) ∧ χ ) → θ )")
     s1 = lb.ref(
         "s1",
-        "( ( ph /\\ ps ) -> ( ch -> th ) )",
+        "( ( φ ∧ ψ ) → ( χ → θ ) )",
         h1,
         ref="ex",
         note="ex exp31.1",
     )
     res = lb.ref(
         "res",
-        "( ph -> ( ps -> ( ch -> th ) ) )",
+        "( φ → ( ψ → ( χ → θ ) ) )",
         s1,
         ref="ex",
         note="ex s1",
@@ -5651,17 +5651,17 @@ def prove_exbiri(sys: System) -> Proof:
     Inference form of exbir.  (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "exbiri")
-    h1 = lb.hyp("exbiri.1", r"( ( ph /\ ps ) -> ( ch <-> th ) )")
+    h1 = lb.hyp("exbiri.1", r"( ( φ ∧ ψ ) → ( χ ↔ θ ) )")
     s1 = lb.ref(
         "s1",
-        r"( ( ( ph /\ ps ) /\ th ) -> ch )",
+        r"( ( ( φ ∧ ψ ) ∧ θ ) → χ )",
         h1,
         ref="biimpar",
         note="biimpar exbiri.1",
     )
     res = lb.ref(
         "res",
-        "( ph -> ( ps -> ( th -> ch ) ) )",
+        "( φ → ( ψ → ( θ → χ ) ) )",
         s1,
         ref="exp31",
         note="exp31 s1",
@@ -5678,17 +5678,17 @@ def prove_exp41(sys: System) -> Proof:
     An exportation inference.  (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "exp41")
-    h1 = lb.hyp("exp41.1", "( ( ( ( ph /\\ ps ) /\\ ch ) /\\ th ) -> ta )")
+    h1 = lb.hyp("exp41.1", "( ( ( ( φ ∧ ψ ) ∧ χ ) ∧ θ ) → τ )")
     s1 = lb.ref(
         "s1",
-        "( ( ( ph /\\ ps ) /\\ ch ) -> ( th -> ta ) )",
+        "( ( ( φ ∧ ψ ) ∧ χ ) → ( θ → τ ) )",
         h1,
         ref="ex",
         note="ex exp41.1",
     )
     res = lb.ref(
         "res",
-        "( ph -> ( ps -> ( ch -> ( th -> ta ) ) ) )",
+        "( φ → ( ψ → ( χ → ( θ → τ ) ) ) )",
         s1,
         ref="exp31",
         note="exp31 s1",
@@ -5705,17 +5705,17 @@ def prove_exp42(sys: System) -> Proof:
     An exportation inference.  (Contributed by NM, 26-Apr-1994.)
     """
     lb = ProofBuilder(sys, "exp42")
-    h1 = lb.hyp("exp42.1", "( ( ( ph /\\ ( ps /\\ ch ) ) /\\ th ) -> ta )")
+    h1 = lb.hyp("exp42.1", "( ( ( φ ∧ ( ψ ∧ χ ) ) ∧ θ ) → τ )")
     s1 = lb.ref(
         "s1",
-        "( ph -> ( ( ps /\\ ch ) -> ( th -> ta ) ) )",
+        "( φ → ( ( ψ ∧ χ ) → ( θ → τ ) ) )",
         h1,
         ref="exp31",
         note="exp31 exp42.1",
     )
     res = lb.ref(
         "res",
-        "( ph -> ( ps -> ( ch -> ( th -> ta ) ) ) )",
+        "( φ → ( ψ → ( χ → ( θ → τ ) ) ) )",
         s1,
         ref="expd",
         note="expd s1",
@@ -5732,17 +5732,17 @@ def prove_exp43(sys: System) -> Proof:
     An exportation inference.  (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "exp43")
-    h1 = lb.hyp("exp43.1", "( ( ( ph /\\ ps ) /\\ ( ch /\\ th ) ) -> ta )")
+    h1 = lb.hyp("exp43.1", "( ( ( φ ∧ ψ ) ∧ ( χ ∧ θ ) ) → τ )")
     s1 = lb.ref(
         "s1",
-        "( ( ph /\\ ps ) -> ( ( ch /\\ th ) -> ta ) )",
+        "( ( φ ∧ ψ ) → ( ( χ ∧ θ ) → τ ) )",
         h1,
         ref="ex",
         note="ex exp43.1",
     )
     res = lb.ref(
         "res",
-        "ph -> ( ps -> ( ch -> ( th -> ta ) ) )",
+        "φ → ( ψ → ( χ → ( θ → τ ) ) )",
         s1,
         ref="exp4b",
         note="exp4b s1",
@@ -5759,17 +5759,17 @@ def prove_exp44(sys: System) -> Proof:
     An exportation inference.  (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "exp44")
-    h1 = lb.hyp("exp44.1", r"( ( ph /\ ( ( ps /\ ch ) /\ th ) ) -> ta )")
+    h1 = lb.hyp("exp44.1", r"( ( φ ∧ ( ( ψ ∧ χ ) ∧ θ ) ) → τ )")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ( ps /\ ch ) -> ( th -> ta ) )",
+        r"φ → ( ( ψ ∧ χ ) → ( θ → τ ) )",
         h1,
         ref="exp32",
         note="exp32 exp44.1",
     )
     res = lb.ref(
         "res",
-        "ph -> ( ps -> ( ch -> ( th -> ta ) ) )",
+        "φ → ( ψ → ( χ → ( θ → τ ) ) )",
         s1,
         ref="expd",
         note="expd s1",
@@ -5786,17 +5786,17 @@ def prove_exp45(sys: System) -> Proof:
     An exportation inference.  (Contributed by NM, 26-Apr-1994.)
     """
     lb = ProofBuilder(sys, "exp45")
-    h1 = lb.hyp("exp45.1", "( ( ph /\\ ( ps /\\ ( ch /\\ th ) ) ) -> ta )")
+    h1 = lb.hyp("exp45.1", "( ( φ ∧ ( ψ ∧ ( χ ∧ θ ) ) ) → τ )")
     s1 = lb.ref(
         "s1",
-        "( ph -> ( ps -> ( ( ch /\\ th ) -> ta ) ) )",
+        "( φ → ( ψ → ( ( χ ∧ θ ) → τ ) ) )",
         h1,
         ref="exp32",
         note="exp32 exp45.1",
     )
     res = lb.ref(
         "res",
-        "ph -> ( ps -> ( ch -> ( th -> ta ) ) )",
+        "φ → ( ψ → ( χ → ( θ → τ ) ) )",
         s1,
         ref="exp4a",
         note="exp4a s1",
@@ -5813,17 +5813,17 @@ def prove_exp53(sys: System) -> Proof:
     An exportation inference.  (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "exp53")
-    h1 = lb.hyp("exp53.1", "( ( ( ( ph /\\ ps ) /\\ ( ch /\\ th ) ) /\\ ta ) -> et )")
+    h1 = lb.hyp("exp53.1", "( ( ( ( φ ∧ ψ ) ∧ ( χ ∧ θ ) ) ∧ τ ) → η )")
     s1 = lb.ref(
         "s1",
-        "( ( ( ph /\\ ps ) /\\ ( ch /\\ th ) ) -> ( ta -> et ) )",
+        "( ( ( φ ∧ ψ ) ∧ ( χ ∧ θ ) ) → ( τ → η ) )",
         h1,
         ref="ex",
         note="ex exp53.1",
     )
     res = lb.ref(
         "res",
-        "ph -> ( ps -> ( ch -> ( th -> ( ta -> et ) ) ) )",
+        "φ → ( ψ → ( χ → ( θ → ( τ → η ) ) ) )",
         s1,
         ref="exp43",
         note="exp43 s1",
@@ -5840,17 +5840,17 @@ def prove_3exp(sys: System) -> Proof:
     An exportation inference.  (Contributed by NM, 3-Jan-1993.)
     """
     lb = ProofBuilder(sys, "3exp")
-    h1 = lb.hyp("3exp.1", "( ph /\\ ps /\\ ch ) -> th")
+    h1 = lb.hyp("3exp.1", "( φ ∧ ψ ∧ χ ) → θ")
     s1 = lb.ref(
         "s1",
-        "( ( ph /\\ ps ) /\\ ch ) -> th",
+        "( ( φ ∧ ψ ) ∧ χ ) → θ",
         h1,
         ref="3expa",
         note="3expa 3exp.1",
     )
     res = lb.ref(
         "res",
-        "( ph -> ( ps -> ( ch -> th ) ) )",
+        "( φ → ( ψ → ( χ → θ ) ) )",
         s1,
         ref="exp31",
         note="exp31 s1",
@@ -5867,17 +5867,17 @@ def prove_3expib(sys: System) -> Proof:
     An exportation inference.  (Contributed by NM, 3-Jan-1993.)
     """
     lb = ProofBuilder(sys, "3expib")
-    h1 = lb.hyp("3exp.1", "( ph /\\ ps /\\ ch ) -> th")
+    h1 = lb.hyp("3exp.1", "( φ ∧ ψ ∧ χ ) → θ")
     s1 = lb.ref(
         "s1",
-        "( ph -> ( ps -> ( ch -> th ) ) )",
+        "( φ → ( ψ → ( χ → θ ) ) )",
         h1,
         ref="3exp",
         note="3exp 3exp.1",
     )
     res = lb.ref(
         "res",
-        "( ph -> ( ( ps /\\ ch ) -> th ) )",
+        "( φ → ( ( ψ ∧ χ ) → θ ) )",
         s1,
         ref="impd",
         note="impd s1",
@@ -5894,24 +5894,24 @@ def prove_3expd(sys: System) -> Proof:
     Deduction form of ~ 3exp .  (Contributed by NM, 3-Jan-1993.)
     """
     lb = ProofBuilder(sys, "3expd")
-    h1 = lb.hyp("3expd.1", "ph -> ( ( ps /\\ ch /\\ th ) -> ta )")
+    h1 = lb.hyp("3expd.1", "φ → ( ( ψ ∧ χ ∧ θ ) → τ )")
     s1 = lb.ref(
         "s1",
-        "( ps /\\ ch /\\ th ) -> ( ph -> ta )",
+        "( ψ ∧ χ ∧ θ ) → ( φ → τ )",
         h1,
         ref="com12",
         note="com12 3expd.1",
     )
     s2 = lb.ref(
         "s2",
-        "ps -> ( ch -> ( th -> ( ph -> ta ) ) )",
+        "ψ → ( χ → ( θ → ( φ → τ ) ) )",
         s1,
         ref="3exp",
         note="3exp s1",
     )
     res = lb.ref(
         "res",
-        "ph -> ( ps -> ( ch -> ( th -> ta ) ) )",
+        "φ → ( ψ → ( χ → ( θ → τ ) ) )",
         s2,
         ref="com4r",
         note="com4r s2",
@@ -5928,17 +5928,17 @@ def prove_3exp1(sys: System) -> Proof:
     An exportation inference.  (Contributed by NM, 3-Jan-1993.)
     """
     lb = ProofBuilder(sys, "3exp1")
-    h1 = lb.hyp("3exp1.1", "( ( ( ph /\\ ps /\\ ch ) /\\ th ) -> ta )")
+    h1 = lb.hyp("3exp1.1", "( ( ( φ ∧ ψ ∧ χ ) ∧ θ ) → τ )")
     s1 = lb.ref(
         "s1",
-        "( ( ph /\\ ps /\\ ch ) -> ( th -> ta ) )",
+        "( ( φ ∧ ψ ∧ χ ) → ( θ → τ ) )",
         h1,
         ref="ex",
         note="ex 3exp1.1",
     )
     res = lb.ref(
         "res",
-        "( ph -> ( ps -> ( ch -> ( th -> ta ) ) ) )",
+        "( φ → ( ψ → ( χ → ( θ → τ ) ) ) )",
         s1,
         ref="3exp",
         note="3exp s1",
@@ -5955,17 +5955,17 @@ def prove_3exp2(sys: System) -> Proof:
     An exportation inference.  (Contributed by NM, 3-Jan-1993.)
     """
     lb = ProofBuilder(sys, "3exp2")
-    h1 = lb.hyp("3exp2.1", r"( ( ph /\ ( ps /\ ch /\ th ) ) -> ta )")
+    h1 = lb.hyp("3exp2.1", r"( ( φ ∧ ( ψ ∧ χ ∧ θ ) ) → τ )")
     s1 = lb.ref(
         "s1",
-        r"( ph -> ( ( ps /\ ch /\ th ) -> ta ) )",
+        r"( φ → ( ( ψ ∧ χ ∧ θ ) → τ ) )",
         h1,
         ref="ex",
         note="ex 3exp2.1",
     )
     res = lb.ref(
         "res",
-        "( ph -> ( ps -> ( ch -> ( th -> ta ) ) ) )",
+        "( φ → ( ψ → ( χ → ( θ → τ ) ) ) )",
         s1,
         ref="3expd",
         note="3expd s1",
@@ -6042,17 +6042,17 @@ def prove_exp4a(sys: System) -> Proof:
     An exportation inference.  (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "exp4a")
-    h1 = lb.hyp("exp4a.1", "ph -> ( ps -> ( ( ch /\\ th ) -> ta ) )")
+    h1 = lb.hyp("exp4a.1", "φ → ( ψ → ( ( χ ∧ θ ) → τ ) )")
     s1 = lb.ref(
         "s1",
-        "( ( ph /\\ ps ) -> ( ( ch /\\ th ) -> ta ) )",
+        "( ( φ ∧ ψ ) → ( ( χ ∧ θ ) → τ ) )",
         h1,
         ref="imp",
         note="imp exp4a.1",
     )
     res = lb.ref(
         "res",
-        "ph -> ( ps -> ( ch -> ( th -> ta ) ) )",
+        "φ → ( ψ → ( χ → ( θ → τ ) ) )",
         s1,
         ref="exp4b",
         note="exp4b s1",
@@ -6069,17 +6069,17 @@ def prove_exp4b(sys: System) -> Proof:
     An exportation inference.  (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "exp4b")
-    h1 = lb.hyp("exp4b.1", "( ( ph /\\ ps ) -> ( ( ch /\\ th ) -> ta ) )")
+    h1 = lb.hyp("exp4b.1", "( ( φ ∧ ψ ) → ( ( χ ∧ θ ) → τ ) )")
     s1 = lb.ref(
         "s1",
-        "( ph /\\ ps ) -> ( ch -> ( th -> ta ) )",
+        "( φ ∧ ψ ) → ( χ → ( θ → τ ) )",
         h1,
         ref="expd",
         note="expd exp4b.1",
     )
     res = lb.ref(
         "res",
-        "ph -> ( ps -> ( ch -> ( th -> ta ) ) )",
+        "φ → ( ψ → ( χ → ( θ → τ ) ) )",
         s1,
         ref="ex",
         note="ex s1",
@@ -6096,17 +6096,17 @@ def prove_exp4c(sys: System) -> Proof:
     An exportation inference.  (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "exp4c")
-    h1 = lb.hyp("exp4c.1", "ph -> ( ( ( ps /\\ ch ) /\\ th ) -> ta )")
+    h1 = lb.hyp("exp4c.1", "φ → ( ( ( ψ ∧ χ ) ∧ θ ) → τ )")
     s1 = lb.ref(
         "s1",
-        "ph -> ( ( ps /\\ ch ) -> ( th -> ta ) )",
+        "φ → ( ( ψ ∧ χ ) → ( θ → τ ) )",
         h1,
         ref="expd",
         note="expd exp4c.1",
     )
     res = lb.ref(
         "res",
-        "ph -> ( ps -> ( ch -> ( th -> ta ) ) )",
+        "φ → ( ψ → ( χ → ( θ → τ ) ) )",
         s1,
         ref="expd",
         note="expd s1",
@@ -6123,17 +6123,17 @@ def prove_exp4d(sys: System) -> Proof:
     An exportation inference.  (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "exp4d")
-    h1 = lb.hyp("exp4d.1", r"ph -> ( ( ps /\ ( ch /\ th ) ) -> ta )")
+    h1 = lb.hyp("exp4d.1", r"φ → ( ( ψ ∧ ( χ ∧ θ ) ) → τ )")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ps -> ( ( ch /\ th ) -> ta ) )",
+        r"φ → ( ψ → ( ( χ ∧ θ ) → τ ) )",
         h1,
         ref="expd",
         note="expd exp4d.1",
     )
     res = lb.ref(
         "res",
-        "ph -> ( ps -> ( ch -> ( th -> ta ) ) )",
+        "φ → ( ψ → ( χ → ( θ → τ ) ) )",
         s1,
         ref="exp4a",
         note="exp4a s1",
@@ -6150,17 +6150,17 @@ def prove_exp5c(sys: System) -> Proof:
     An exportation inference.  (Contributed by NM, 26-Apr-1994.)
     """
     lb = ProofBuilder(sys, "exp5c")
-    h1 = lb.hyp("exp5c.1", "ph -> ( ( ps /\\ ch ) -> ( ( th /\\ ta ) -> et ) )")
+    h1 = lb.hyp("exp5c.1", "φ → ( ( ψ ∧ χ ) → ( ( θ ∧ τ ) → η ) )")
     s1 = lb.ref(
         "s1",
-        "ph -> ( ( ps /\\ ch ) -> ( th -> ( ta -> et ) ) )",
+        "φ → ( ( ψ ∧ χ ) → ( θ → ( τ → η ) ) )",
         h1,
         ref="exp4a",
         note="exp4a exp5c.1",
     )
     res = lb.ref(
         "res",
-        "ph -> ( ps -> ( ch -> ( th -> ( ta -> et ) ) ) )",
+        "φ → ( ψ → ( χ → ( θ → ( τ → η ) ) ) )",
         s1,
         ref="expd",
         note="expd s1",
@@ -6177,17 +6177,17 @@ def prove_exp5j(sys: System) -> Proof:
     An exportation inference.  (Contributed by NM, 21-Apr-2006.)
     """
     lb = ProofBuilder(sys, "exp5j")
-    h1 = lb.hyp("exp5j.1", "ph -> ( ( ( ( ps /\\ ch ) /\\ th ) /\\ ta ) -> et )")
+    h1 = lb.hyp("exp5j.1", "φ → ( ( ( ( ψ ∧ χ ) ∧ θ ) ∧ τ ) → η )")
     s1 = lb.ref(
         "s1",
-        "ph -> ( ( ( ps /\\ ch ) /\\ th ) -> ( ta -> et ) )",
+        "φ → ( ( ( ψ ∧ χ ) ∧ θ ) → ( τ → η ) )",
         h1,
         ref="expd",
         note="expd exp5j.1",
     )
     res = lb.ref(
         "res",
-        "ph -> ( ps -> ( ch -> ( th -> ( ta -> et ) ) ) )",
+        "φ → ( ψ → ( χ → ( θ → ( τ → η ) ) ) )",
         s1,
         ref="exp4c",
         note="exp4c s1",
@@ -6204,17 +6204,17 @@ def prove_exp5l(sys: System) -> Proof:
     An exportation inference.  (Contributed by NM, 26-Apr-1994.)
     """
     lb = ProofBuilder(sys, "exp5l")
-    h1 = lb.hyp("exp5l.1", "ph -> ( ( ( ps /\\ ch ) /\\ ( th /\\ ta ) ) -> et )")
+    h1 = lb.hyp("exp5l.1", "φ → ( ( ( ψ ∧ χ ) ∧ ( θ ∧ τ ) ) → η )")
     s1 = lb.ref(
         "s1",
-        "ph -> ( ( ps /\\ ch ) -> ( ( th /\\ ta ) -> et ) )",
+        "φ → ( ( ψ ∧ χ ) → ( ( θ ∧ τ ) → η ) )",
         h1,
         ref="expd",
         note="expd exp5l.1",
     )
     res = lb.ref(
         "res",
-        "ph -> ( ps -> ( ch -> ( th -> ( ta -> et ) ) ) )",
+        "φ → ( ψ → ( χ → ( θ → ( τ → η ) ) ) )",
         s1,
         ref="exp5c",
         note="exp5c s1",
@@ -6231,17 +6231,17 @@ def prove_exp5o(sys: System) -> Proof:
     An exportation inference.  (Contributed by NM, 26-Apr-1994.)
     """
     lb = ProofBuilder(sys, "exp5o")
-    h1 = lb.hyp("exp5o.1", "( ph /\\ ps /\\ ch ) -> ( ( th /\\ ta ) -> et )")
+    h1 = lb.hyp("exp5o.1", "( φ ∧ ψ ∧ χ ) → ( ( θ ∧ τ ) → η )")
     s1 = lb.ref(
         "s1",
-        "( ph /\\ ps /\\ ch ) -> ( th -> ( ta -> et ) )",
+        "( φ ∧ ψ ∧ χ ) → ( θ → ( τ → η ) )",
         h1,
         ref="expd",
         note="expd exp5o.1",
     )
     res = lb.ref(
         "res",
-        "ph -> ( ps -> ( ch -> ( th -> ( ta -> et ) ) ) )",
+        "φ → ( ψ → ( χ → ( θ → ( τ → η ) ) ) )",
         s1,
         ref="3exp",
         note="3exp s1",
@@ -6258,17 +6258,17 @@ def prove_exp516(sys: System) -> Proof:
     An exportation inference.  (Contributed by NM, 26-Apr-1994.)
     """
     lb = ProofBuilder(sys, "exp516")
-    h1 = lb.hyp("exp516.1", "( ( ( ph /\\ ( ps /\\ ch /\\ th ) ) /\\ ta ) -> et )")
+    h1 = lb.hyp("exp516.1", "( ( ( φ ∧ ( ψ ∧ χ ∧ θ ) ) ∧ τ ) → η )")
     s1 = lb.ref(
         "s1",
-        "( ph -> ( ( ps /\\ ch /\\ th ) -> ( ta -> et ) ) )",
+        "( φ → ( ( ψ ∧ χ ∧ θ ) → ( τ → η ) ) )",
         h1,
         ref="exp31",
         note="exp31 exp516.1",
     )
     res = lb.ref(
         "res",
-        "ph -> ( ps -> ( ch -> ( th -> ( ta -> et ) ) ) )",
+        "φ → ( ψ → ( χ → ( θ → ( τ → η ) ) ) )",
         s1,
         ref="3expd",
         note="3expd s1",
@@ -6285,17 +6285,17 @@ def prove_exp520(sys: System) -> Proof:
     An exportation inference.  (Contributed by NM, 26-Apr-1994.)
     """
     lb = ProofBuilder(sys, "exp520")
-    h1 = lb.hyp("exp520.1", "( ( ( ph /\\ ps /\\ ch ) /\\ ( th /\\ ta ) ) -> et )")
+    h1 = lb.hyp("exp520.1", "( ( ( φ ∧ ψ ∧ χ ) ∧ ( θ ∧ τ ) ) → η )")
     s1 = lb.ref(
         "s1",
-        "( ph /\\ ps /\\ ch ) -> ( ( th /\\ ta ) -> et )",
+        "( φ ∧ ψ ∧ χ ) → ( ( θ ∧ τ ) → η )",
         h1,
         ref="ex",
         note="ex exp520.1",
     )
     res = lb.ref(
         "res",
-        "ph -> ( ps -> ( ch -> ( th -> ( ta -> et ) ) ) )",
+        "φ → ( ψ → ( χ → ( θ → ( τ → η ) ) ) )",
         s1,
         ref="exp5o",
         note="exp5o s1",
@@ -6312,17 +6312,17 @@ def prove_exp32(sys: System) -> Proof:
     An exportation inference.  (Contributed by NM, 26-Apr-1994.)
     """
     lb = ProofBuilder(sys, "exp32")
-    h1 = lb.hyp("exp32.1", "( ( ph /\\ ( ps /\\ ch ) ) -> th )")
+    h1 = lb.hyp("exp32.1", "( ( φ ∧ ( ψ ∧ χ ) ) → θ )")
     s1 = lb.ref(
         "s1",
-        "( ph -> ( ( ps /\\ ch ) -> th ) )",
+        "( φ → ( ( ψ ∧ χ ) → θ ) )",
         h1,
         ref="ex",
         note="ex exp32.1",
     )
     res = lb.ref(
         "res",
-        "( ph -> ( ps -> ( ch -> th ) ) )",
+        "( φ → ( ψ → ( χ → θ ) ) )",
         s1,
         ref="expd",
         note="expd s1",
@@ -6343,11 +6343,11 @@ def prove_condan(sys: System) -> Proof:
     (Contributed by NM, 13-Jun-1994.)
     """
     lb = ProofBuilder(sys, "condan")
-    h1 = lb.hyp("condan.1", "( -. ( ph -> -. -. ps ) -> ch )")
-    h2 = lb.hyp("condan.2", "( -. ( ph -> -. -. ps ) -> -. ch )")
+    h1 = lb.hyp("condan.1", "( ¬ ( φ → ¬ ¬ ψ ) → χ )")
+    h2 = lb.hyp("condan.2", "( ¬ ( φ → ¬ ¬ ψ ) → ¬ χ )")
     s1 = lb.ref(
         "s1",
-        "( ph -> -. -. ps )",
+        "( φ → ¬ ¬ ψ )",
         h1,
         h2,
         ref="pm2.65da",
@@ -6355,7 +6355,7 @@ def prove_condan(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "( ph -> ps )",
+        "( φ → ψ )",
         s1,
         ref="notnotrd",
         note="notnotrd s1",
@@ -6505,12 +6505,12 @@ def prove_mp3an23(sys: System) -> Proof:
     set.mm proof: mp3an3 mpan2.
     """
     lb = ProofBuilder(sys, "mp3an23")
-    h1 = lb.hyp("mp3an23.1", r"ps")
-    h2 = lb.hyp("mp3an23.2", r"ch")
-    h3 = lb.hyp("mp3an23.3", r"( ph /\ ps /\ ch ) -> th")
+    h1 = lb.hyp("mp3an23.1", r"ψ")
+    h2 = lb.hyp("mp3an23.2", r"χ")
+    h3 = lb.hyp("mp3an23.3", r"( φ ∧ ψ ∧ χ ) → θ")
     s1 = lb.ref(
         "s1",
-        r"( ( ph /\ ps ) -> th )",
+        r"( ( φ ∧ ψ ) → θ )",
         h2,
         h3,
         ref="mp3an3",
@@ -6518,7 +6518,7 @@ def prove_mp3an23(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        r"ph -> th",
+        r"φ → θ",
         h1,
         s1,
         ref="mpan2",
@@ -6541,11 +6541,11 @@ def prove_mpd3an23(sys: System) -> Proof:
     set.mm proof: id syl3anc.
     """
     lb = ProofBuilder(sys, "mpd3an23")
-    h1 = lb.hyp("mpd3an23.1", "ph -> ps")
-    h2 = lb.hyp("mpd3an23.2", "ph -> ch")
-    h3 = lb.hyp("mpd3an23.3", r"( ph /\ ps /\ ch ) -> th")
-    s1 = lb.ref("s1", "ph -> ph", ref="id", note="id")
-    res = lb.ref("res", "ph -> th", s1, h1, h2, h3, ref="syl3anc", note="syl3anc")
+    h1 = lb.hyp("mpd3an23.1", "φ → ψ")
+    h2 = lb.hyp("mpd3an23.2", "φ → χ")
+    h3 = lb.hyp("mpd3an23.3", r"( φ ∧ ψ ∧ χ ) → θ")
+    s1 = lb.ref("s1", "φ → φ", ref="id", note="id")
+    res = lb.ref("res", "φ → θ", s1, h1, h2, h3, ref="syl3anc", note="syl3anc")
     return lb.build(res)
 
 
@@ -6563,12 +6563,12 @@ def prove_mp3an13(sys: System) -> Proof:
     set.mm proof: mp3an3 mpan.
     """
     lb = ProofBuilder(sys, "mp3an13")
-    h1 = lb.hyp("mp3an13.1", r"ph")
-    h2 = lb.hyp("mp3an13.2", r"ch")
-    h3 = lb.hyp("mp3an13.3", r"( ph /\ ps /\ ch ) -> th")
+    h1 = lb.hyp("mp3an13.1", r"φ")
+    h2 = lb.hyp("mp3an13.2", r"χ")
+    h3 = lb.hyp("mp3an13.3", r"( φ ∧ ψ ∧ χ ) → θ")
     s1 = lb.ref(
         "s1",
-        r"( ( ph /\ ps ) -> th )",
+        r"( ( φ ∧ ψ ) → θ )",
         h2,
         h3,
         ref="mp3an3",
@@ -6576,7 +6576,7 @@ def prove_mp3an13(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        r"ps -> th",
+        r"ψ → θ",
         h1,
         s1,
         ref="mpan",
@@ -6600,13 +6600,13 @@ def prove_mp3an2i(sys: System) -> Proof:
     set.mm proof: mp3an1 syl2anc.
     """
     lb = ProofBuilder(sys, "mp3an2i")
-    h1 = lb.hyp("mp3an2i.1", r"ph")
-    h2 = lb.hyp("mp3an2i.2", r"ps -> ch")
-    h3 = lb.hyp("mp3an2i.3", r"ps -> th")
-    h4 = lb.hyp("mp3an2i.4", r"( ph /\ ch /\ th ) -> ta")
+    h1 = lb.hyp("mp3an2i.1", r"φ")
+    h2 = lb.hyp("mp3an2i.2", r"ψ → χ")
+    h3 = lb.hyp("mp3an2i.3", r"ψ → θ")
+    h4 = lb.hyp("mp3an2i.4", r"( φ ∧ χ ∧ θ ) → τ")
     s1 = lb.ref(
         "s1",
-        r"( ch /\ th ) -> ta",
+        r"( χ ∧ θ ) → τ",
         h1,
         h4,
         ref="mp3an1",
@@ -6614,7 +6614,7 @@ def prove_mp3an2i(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        r"ps -> ta",
+        r"ψ → τ",
         h2,
         h3,
         s1,
@@ -6683,17 +6683,17 @@ def prove_simplbi2(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "simplbi2")
-    h1 = lb.hyp("simplbi2.1", r"( ph <-> ( ps /\ ch ) )")
+    h1 = lb.hyp("simplbi2.1", r"( φ ↔ ( ψ ∧ χ ) )")
     s1 = lb.ref(
         "s1",
-        r"( ( ps /\ ch ) -> ph )",
+        r"( ( ψ ∧ χ ) → φ )",
         h1,
         ref="biimpri",
         note="biimpri simplbi2.1",
     )
     res = lb.ref(
         "res",
-        r"( ps -> ( ch -> ph ) )",
+        r"( ψ → ( χ → φ ) )",
         s1,
         ref="ex",
         note="ex s1",
@@ -6711,17 +6711,17 @@ def prove_simplbi2com(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "simplbi2com")
-    h1 = lb.hyp("simplbi2com.1", r"( ph <-> ( ps /\ ch ) )")
+    h1 = lb.hyp("simplbi2com.1", r"( φ ↔ ( ψ ∧ χ ) )")
     s1 = lb.ref(
         "s1",
-        r"( ps -> ( ch -> ph ) )",
+        r"( ψ → ( χ → φ ) )",
         h1,
         ref="simplbi2",
         note="simplbi2 simplbi2com.1",
     )
     res = lb.ref(
         "res",
-        r"( ch -> ( ps -> ph ) )",
+        r"( χ → ( ψ → φ ) )",
         s1,
         ref="com12",
         note="com12 s1",
@@ -6839,13 +6839,13 @@ def prove_syl21anbrc(sys: System) -> Proof:
     with a biconditional in the consequent.  (Contributed by NM, 1-Jan-2013.)
     """
     lb = ProofBuilder(sys, "syl21anbrc")
-    h1 = lb.hyp("syl21anbrc.1", "ph -> ps")
-    h2 = lb.hyp("syl21anbrc.2", "ph -> ch")
-    h3 = lb.hyp("syl21anbrc.3", "ph -> th")
-    h4 = lb.hyp("syl21anbrc.4", r"ta <-> ( ( ps /\ ch ) /\ th )")
+    h1 = lb.hyp("syl21anbrc.1", "φ → ψ")
+    h2 = lb.hyp("syl21anbrc.2", "φ → χ")
+    h3 = lb.hyp("syl21anbrc.3", "φ → θ")
+    h4 = lb.hyp("syl21anbrc.4", r"τ ↔ ( ( ψ ∧ χ ) ∧ θ )")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ( ps /\ ch ) /\ th )",
+        r"φ → ( ( ψ ∧ χ ) ∧ θ )",
         h1,
         h2,
         h3,
@@ -6854,7 +6854,7 @@ def prove_syl21anbrc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> ta",
+        "φ → τ",
         s1,
         h4,
         ref="sylibr",
@@ -6918,12 +6918,12 @@ def prove_mpbir2and(sys: System) -> Proof:
     (Contributed by NM, 28-Dec-1992.)
     """
     lb = ProofBuilder(sys, "mpbir2and")
-    h1 = lb.hyp("mpbir2and.1", "ph -> ch")
-    h2 = lb.hyp("mpbir2and.2", "ph -> th")
-    h3 = lb.hyp("mpbir2and.3", "ph -> ( ps <-> ( ch /\\ th ) )")
+    h1 = lb.hyp("mpbir2and.1", "φ → χ")
+    h2 = lb.hyp("mpbir2and.2", "φ → θ")
+    h3 = lb.hyp("mpbir2and.3", "φ → ( ψ ↔ ( χ ∧ θ ) )")
     s1 = lb.ref(
         "s1",
-        "ph -> ( ch /\\ th )",
+        "φ → ( χ ∧ θ )",
         h1,
         h2,
         ref="jca",
@@ -6931,7 +6931,7 @@ def prove_mpbir2and(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> ps",
+        "φ → ψ",
         s1,
         h3,
         ref="mpbird",
@@ -6954,13 +6954,13 @@ def prove_mpbir3and(sys: System) -> Proof:
     (Contributed by NM, 29-Dec-1992.)
     """
     lb = ProofBuilder(sys, "mpbir3and")
-    h1 = lb.hyp("mpbir3and.1", "ph -> ch")
-    h2 = lb.hyp("mpbir3and.2", "ph -> th")
-    h3 = lb.hyp("mpbir3and.3", "ph -> ta")
-    h4 = lb.hyp("mpbir3and.4", "ph -> ( ps <-> ( ch /\\ th /\\ ta ) )")
+    h1 = lb.hyp("mpbir3and.1", "φ → χ")
+    h2 = lb.hyp("mpbir3and.2", "φ → θ")
+    h3 = lb.hyp("mpbir3and.3", "φ → τ")
+    h4 = lb.hyp("mpbir3and.4", "φ → ( ψ ↔ ( χ ∧ θ ∧ τ ) )")
     s1 = lb.ref(
         "s1",
-        "ph -> ( ch /\\ th /\\ ta )",
+        "φ → ( χ ∧ θ ∧ τ )",
         h1,
         h2,
         h3,
@@ -6969,7 +6969,7 @@ def prove_mpbir3and(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> ps",
+        "φ → ψ",
         s1,
         h4,
         ref="mpbird",
@@ -6991,13 +6991,13 @@ def prove_mp3and(sys: System) -> Proof:
     (Contributed by NM, 10-May-1993.)
     """
     lb = ProofBuilder(sys, "mp3and")
-    h1 = lb.hyp("mp3and.1", "ph -> ps")
-    h2 = lb.hyp("mp3and.2", "ph -> ch")
-    h3 = lb.hyp("mp3and.3", "ph -> th")
-    h4 = lb.hyp("mp3and.4", r"ph -> ( ( ps /\ ch /\ th ) -> ta )")
+    h1 = lb.hyp("mp3and.1", "φ → ψ")
+    h2 = lb.hyp("mp3and.2", "φ → χ")
+    h3 = lb.hyp("mp3and.3", "φ → θ")
+    h4 = lb.hyp("mp3and.4", r"φ → ( ( ψ ∧ χ ∧ θ ) → τ )")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ps /\ ch /\ th )",
+        r"φ → ( ψ ∧ χ ∧ θ )",
         h1,
         h2,
         h3,
@@ -7006,7 +7006,7 @@ def prove_mp3and(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> ta",
+        "φ → τ",
         s1,
         h4,
         ref="mpd",
@@ -7067,13 +7067,13 @@ def prove_syl3anc(sys: System) -> Proof:
     set.mm proof: ( w3a 3jca syl ).
     """
     lb = ProofBuilder(sys, "syl3anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3anc.4", r"( ps /\ ch /\ th ) -> ta")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3anc.4", r"( ψ ∧ χ ∧ θ ) → τ")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ps /\ ch /\ th )",
+        r"φ → ( ψ ∧ χ ∧ θ )",
         h1,
         h2,
         h3,
@@ -7082,7 +7082,7 @@ def prove_syl3anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> ta",
+        "φ → τ",
         s1,
         h4,
         ref="syl",
@@ -7107,15 +7107,15 @@ def prove_syl311anc(sys: System) -> Proof:
     set.mm proof: w3a 3jca syl3anc.
     """
     lb = ProofBuilder(sys, "syl311anc")
-    h1 = lb.hyp("syl311anc.1", "ph -> ps")
-    h2 = lb.hyp("syl311anc.2", "ph -> ch")
-    h3 = lb.hyp("syl311anc.3", "ph -> th")
-    h4 = lb.hyp("syl311anc.4", "ph -> ta")
-    h5 = lb.hyp("syl311anc.5", "ph -> et")
-    h6 = lb.hyp("syl311anc.6", r"( ( ps /\ ch /\ th ) /\ ta /\ et ) -> ze")
+    h1 = lb.hyp("syl311anc.1", "φ → ψ")
+    h2 = lb.hyp("syl311anc.2", "φ → χ")
+    h3 = lb.hyp("syl311anc.3", "φ → θ")
+    h4 = lb.hyp("syl311anc.4", "φ → τ")
+    h5 = lb.hyp("syl311anc.5", "φ → η")
+    h6 = lb.hyp("syl311anc.6", r"( ( ψ ∧ χ ∧ θ ) ∧ τ ∧ η ) → ζ")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ps /\ ch /\ th )",
+        r"φ → ( ψ ∧ χ ∧ θ )",
         h1,
         h2,
         h3,
@@ -7124,7 +7124,7 @@ def prove_syl311anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> ze",
+        "φ → ζ",
         s1,
         h4,
         h5,
@@ -7152,19 +7152,19 @@ def prove_syl312anc(sys: System) -> Proof:
     set.mm proof: wa jca syl311anc.
     """
     lb = ProofBuilder(sys, "syl312anc")
-    h1 = lb.hyp("syl312anc.1", "ph -> ps")
-    h2 = lb.hyp("syl312anc.2", "ph -> ch")
-    h3 = lb.hyp("syl312anc.3", "ph -> th")
-    h4 = lb.hyp("syl312anc.4", "ph -> ta")
-    h5 = lb.hyp("syl312anc.5", "ph -> et")
-    h6 = lb.hyp("syl312anc.6", "ph -> ze")
+    h1 = lb.hyp("syl312anc.1", "φ → ψ")
+    h2 = lb.hyp("syl312anc.2", "φ → χ")
+    h3 = lb.hyp("syl312anc.3", "φ → θ")
+    h4 = lb.hyp("syl312anc.4", "φ → τ")
+    h5 = lb.hyp("syl312anc.5", "φ → η")
+    h6 = lb.hyp("syl312anc.6", "φ → ζ")
     h7 = lb.hyp(
         "syl312anc.7",
-        r"( ( ( ps /\ ch /\ th ) /\ ta /\ ( et /\ ze ) ) -> si )",
+        r"( ( ( ψ ∧ χ ∧ θ ) ∧ τ ∧ ( η ∧ ζ ) ) → σ )",
     )
     s1 = lb.ref(
         "s1",
-        r"ph -> ( et /\ ze )",
+        r"φ → ( η ∧ ζ )",
         h5,
         h6,
         ref="jca",
@@ -7172,7 +7172,7 @@ def prove_syl312anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> si",
+        "φ → σ",
         h1,
         h2,
         h3,
@@ -7203,20 +7203,20 @@ def prove_syl313anc(sys: System) -> Proof:
     set.mm proof: w3a 3jca syl311anc.
     """
     lb = ProofBuilder(sys, "syl313anc")
-    h1 = lb.hyp("syl313anc.1", "ph -> ps")
-    h2 = lb.hyp("syl313anc.2", "ph -> ch")
-    h3 = lb.hyp("syl313anc.3", "ph -> th")
-    h4 = lb.hyp("syl313anc.4", "ph -> ta")
-    h5 = lb.hyp("syl313anc.5", "ph -> et")
-    h6 = lb.hyp("syl313anc.6", "ph -> ze")
-    h7 = lb.hyp("syl313anc.7", "ph -> si")
+    h1 = lb.hyp("syl313anc.1", "φ → ψ")
+    h2 = lb.hyp("syl313anc.2", "φ → χ")
+    h3 = lb.hyp("syl313anc.3", "φ → θ")
+    h4 = lb.hyp("syl313anc.4", "φ → τ")
+    h5 = lb.hyp("syl313anc.5", "φ → η")
+    h6 = lb.hyp("syl313anc.6", "φ → ζ")
+    h7 = lb.hyp("syl313anc.7", "φ → σ")
     h8 = lb.hyp(
         "syl313anc.8",
-        r"( ( ( ps /\ ch /\ th ) /\ ta /\ ( et /\ ze /\ si ) ) -> rh )",
+        r"( ( ( ψ ∧ χ ∧ θ ) ∧ τ ∧ ( η ∧ ζ ∧ σ ) ) → ρ )",
     )
     s1 = lb.ref(
         "s1",
-        r"ph -> ( et /\ ze /\ si )",
+        r"φ → ( η ∧ ζ ∧ σ )",
         h5,
         h6,
         h7,
@@ -7225,7 +7225,7 @@ def prove_syl313anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> rh",
+        "φ → ρ",
         h1,
         h2,
         h3,
@@ -7258,21 +7258,21 @@ def prove_syl323anc(sys: System) -> Proof:
     set.mm proof: wa jca syl313anc.
     """
     lb = ProofBuilder(sys, "syl323anc")
-    h1 = lb.hyp("syl323anc.1", "ph -> ps")
-    h2 = lb.hyp("syl323anc.2", "ph -> ch")
-    h3 = lb.hyp("syl323anc.3", "ph -> th")
-    h4 = lb.hyp("syl323anc.4", "ph -> ta")
-    h5 = lb.hyp("syl323anc.5", "ph -> et")
-    h6 = lb.hyp("syl323anc.6", "ph -> ze")
-    h7 = lb.hyp("syl323anc.7", "ph -> si")
-    h8 = lb.hyp("syl323anc.8", "ph -> rh")
+    h1 = lb.hyp("syl323anc.1", "φ → ψ")
+    h2 = lb.hyp("syl323anc.2", "φ → χ")
+    h3 = lb.hyp("syl323anc.3", "φ → θ")
+    h4 = lb.hyp("syl323anc.4", "φ → τ")
+    h5 = lb.hyp("syl323anc.5", "φ → η")
+    h6 = lb.hyp("syl323anc.6", "φ → ζ")
+    h7 = lb.hyp("syl323anc.7", "φ → σ")
+    h8 = lb.hyp("syl323anc.8", "φ → ρ")
     h9 = lb.hyp(
         "syl323anc.9",
-        r"( ( ( ps /\ ch /\ th ) /\ ( ta /\ et ) /\ ( ze /\ si /\ rh ) ) -> mu )",
+        r"( ( ( ψ ∧ χ ∧ θ ) ∧ ( τ ∧ η ) ∧ ( ζ ∧ σ ∧ ρ ) ) → μ )",
     )
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ta /\ et )",
+        r"φ → ( τ ∧ η )",
         h4,
         h5,
         ref="jca",
@@ -7280,7 +7280,7 @@ def prove_syl323anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> mu",
+        "φ → μ",
         h1,
         h2,
         h3,
@@ -7311,14 +7311,14 @@ def prove_syl31anc(sys: System) -> Proof:
     set.mm proof: w3a 3jca syl2anc.
     """
     lb = ProofBuilder(sys, "syl31anc")
-    h1 = lb.hyp("syl31anc.1", "ph -> ps")
-    h2 = lb.hyp("syl31anc.2", "ph -> ch")
-    h3 = lb.hyp("syl31anc.3", "ph -> th")
-    h4 = lb.hyp("syl31anc.4", "ph -> ta")
-    h5 = lb.hyp("syl31anc.5", r"( ( ps /\ ch /\ th ) /\ ta ) -> et")
+    h1 = lb.hyp("syl31anc.1", "φ → ψ")
+    h2 = lb.hyp("syl31anc.2", "φ → χ")
+    h3 = lb.hyp("syl31anc.3", "φ → θ")
+    h4 = lb.hyp("syl31anc.4", "φ → τ")
+    h5 = lb.hyp("syl31anc.5", r"( ( ψ ∧ χ ∧ θ ) ∧ τ ) → η")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ps /\ ch /\ th )",
+        r"φ → ( ψ ∧ χ ∧ θ )",
         h1,
         h2,
         h3,
@@ -7327,7 +7327,7 @@ def prove_syl31anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> et",
+        "φ → η",
         s1,
         h4,
         h5,
@@ -7353,15 +7353,15 @@ def prove_syl32anc(sys: System) -> Proof:
     set.mm proof: wa jca syl31anc.
     """
     lb = ProofBuilder(sys, "syl32anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl23anc.5", "ph -> et")
-    h6 = lb.hyp("syl32anc.6", r"( ( ps /\ ch /\ th ) /\ ( ta /\ et ) ) -> ze")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl23anc.5", "φ → η")
+    h6 = lb.hyp("syl32anc.6", r"( ( ψ ∧ χ ∧ θ ) ∧ ( τ ∧ η ) ) → ζ")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ta /\ et )",
+        r"φ → ( τ ∧ η )",
         h4,
         h5,
         ref="jca",
@@ -7369,7 +7369,7 @@ def prove_syl32anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> ze",
+        "φ → ζ",
         h1,
         h2,
         h3,
@@ -7398,19 +7398,19 @@ def prove_syl321anc(sys: System) -> Proof:
     set.mm proof: wa jca syl311anc.
     """
     lb = ProofBuilder(sys, "syl321anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl23anc.5", "ph -> et")
-    h6 = lb.hyp("syl33anc.6", "ph -> ze")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl23anc.5", "φ → η")
+    h6 = lb.hyp("syl33anc.6", "φ → ζ")
     h7 = lb.hyp(
         "syl321anc.7",
-        r"( ( ( ps /\ ch /\ th ) /\ ( ta /\ et ) /\ ze ) -> si )",
+        r"( ( ( ψ ∧ χ ∧ θ ) ∧ ( τ ∧ η ) ∧ ζ ) → σ )",
     )
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ta /\ et )",
+        r"φ → ( τ ∧ η )",
         h4,
         h5,
         ref="jca",
@@ -7418,7 +7418,7 @@ def prove_syl321anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> si",
+        "φ → σ",
         h1,
         h2,
         h3,
@@ -7449,20 +7449,20 @@ def prove_syl322anc(sys: System) -> Proof:
     set.mm proof: wa jca syl321anc.
     """
     lb = ProofBuilder(sys, "syl322anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl23anc.5", "ph -> et")
-    h6 = lb.hyp("syl33anc.6", "ph -> ze")
-    h7 = lb.hyp("syl133anc.7", "ph -> si")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl23anc.5", "φ → η")
+    h6 = lb.hyp("syl33anc.6", "φ → ζ")
+    h7 = lb.hyp("syl133anc.7", "φ → σ")
     h8 = lb.hyp(
         "syl322anc.8",
-        r"( ( ( ps /\ ch /\ th ) /\ ( ta /\ et ) /\ ( ze /\ si ) ) -> rh )",
+        r"( ( ( ψ ∧ χ ∧ θ ) ∧ ( τ ∧ η ) ∧ ( ζ ∧ σ ) ) → ρ )",
     )
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ze /\ si )",
+        r"φ → ( ζ ∧ σ )",
         h6,
         h7,
         ref="jca",
@@ -7470,7 +7470,7 @@ def prove_syl322anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> rh",
+        "φ → ρ",
         h1,
         h2,
         h3,
@@ -7501,16 +7501,16 @@ def prove_syl33anc(sys: System) -> Proof:
     set.mm proof: w3a 3jca syl13anc.
     """
     lb = ProofBuilder(sys, "syl33anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl23anc.5", "ph -> et")
-    h6 = lb.hyp("syl33anc.6", "ph -> ze")
-    h7 = lb.hyp("syl33anc.7", r"( ( ps /\ ch /\ th ) /\ ( ta /\ et /\ ze ) ) -> si")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl23anc.5", "φ → η")
+    h6 = lb.hyp("syl33anc.6", "φ → ζ")
+    h7 = lb.hyp("syl33anc.7", r"( ( ψ ∧ χ ∧ θ ) ∧ ( τ ∧ η ∧ ζ ) ) → σ")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ps /\ ch /\ th )",
+        r"φ → ( ψ ∧ χ ∧ θ )",
         h1,
         h2,
         h3,
@@ -7519,7 +7519,7 @@ def prove_syl33anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> si",
+        "φ → σ",
         s1,
         h4,
         h5,
@@ -7549,17 +7549,17 @@ def prove_syl331anc(sys: System) -> Proof:
     set.mm proof: w3a 3jca syl311anc.
     """
     lb = ProofBuilder(sys, "syl331anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl23anc.5", "ph -> et")
-    h6 = lb.hyp("syl33anc.6", "ph -> ze")
-    h7 = lb.hyp("syl331anc.7", "ph -> si")
-    h8 = lb.hyp("syl331anc.8", r"( ( ps /\ ch /\ th ) /\ ( ta /\ et /\ ze ) /\ si ) -> rh")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl23anc.5", "φ → η")
+    h6 = lb.hyp("syl33anc.6", "φ → ζ")
+    h7 = lb.hyp("syl331anc.7", "φ → σ")
+    h8 = lb.hyp("syl331anc.8", r"( ( ψ ∧ χ ∧ θ ) ∧ ( τ ∧ η ∧ ζ ) ∧ σ ) → ρ")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ta /\ et /\ ze )",
+        r"φ → ( τ ∧ η ∧ ζ )",
         h4,
         h5,
         h6,
@@ -7568,7 +7568,7 @@ def prove_syl331anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> rh",
+        "φ → ρ",
         h1,
         h2,
         h3,
@@ -7600,20 +7600,20 @@ def prove_syl332anc(sys: System) -> Proof:
     set.mm proof: wa jca syl331anc.
     """
     lb = ProofBuilder(sys, "syl332anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl23anc.5", "ph -> et")
-    h6 = lb.hyp("syl33anc.6", "ph -> ze")
-    h7 = lb.hyp("syl133anc.7", "ph -> si")
-    h8 = lb.hyp("syl233anc.8", "ph -> rh")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl23anc.5", "φ → η")
+    h6 = lb.hyp("syl33anc.6", "φ → ζ")
+    h7 = lb.hyp("syl133anc.7", "φ → σ")
+    h8 = lb.hyp("syl233anc.8", "φ → ρ")
     h9 = lb.hyp(
-        "syl332anc.9", r"( ( ps /\ ch /\ th ) /\ ( ta /\ et /\ ze ) /\ ( si /\ rh ) ) -> mu"
+        "syl332anc.9", r"( ( ψ ∧ χ ∧ θ ) ∧ ( τ ∧ η ∧ ζ ) ∧ ( σ ∧ ρ ) ) → μ"
     )
     s1 = lb.ref(
         "s1",
-        r"ph -> ( si /\ rh )",
+        r"φ → ( σ ∧ ρ )",
         h7,
         h8,
         ref="jca",
@@ -7621,7 +7621,7 @@ def prove_syl332anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> mu",
+        "φ → μ",
         h1,
         h2,
         h3,
@@ -7656,21 +7656,21 @@ def prove_syl333anc(sys: System) -> Proof:
     set.mm proof: w3a 3jca syl331anc.
     """
     lb = ProofBuilder(sys, "syl333anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl23anc.5", "ph -> et")
-    h6 = lb.hyp("syl33anc.6", "ph -> ze")
-    h7 = lb.hyp("syl133anc.7", "ph -> si")
-    h8 = lb.hyp("syl233anc.8", "ph -> rh")
-    h9 = lb.hyp("syl333anc.9", "ph -> mu")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl23anc.5", "φ → η")
+    h6 = lb.hyp("syl33anc.6", "φ → ζ")
+    h7 = lb.hyp("syl133anc.7", "φ → σ")
+    h8 = lb.hyp("syl233anc.8", "φ → ρ")
+    h9 = lb.hyp("syl333anc.9", "φ → μ")
     h10 = lb.hyp(
-        "syl333anc.10", r"( ( ps /\ ch /\ th ) /\ ( ta /\ et /\ ze ) /\ ( si /\ rh /\ mu ) ) -> la"
+        "syl333anc.10", r"( ( ψ ∧ χ ∧ θ ) ∧ ( τ ∧ η ∧ ζ ) ∧ ( σ ∧ ρ ∧ μ ) ) → λ"
     )
     s1 = lb.ref(
         "s1",
-        r"ph -> ( si /\ rh /\ mu )",
+        r"φ → ( σ ∧ ρ ∧ μ )",
         h7,
         h8,
         h9,
@@ -7679,7 +7679,7 @@ def prove_syl333anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> la",
+        "φ → λ",
         h1,
         h2,
         h3,
@@ -7710,15 +7710,15 @@ def prove_syl113anc(sys: System) -> Proof:
     set.mm proof: w3a 3jca syl3anc.
     """
     lb = ProofBuilder(sys, "syl113anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl23anc.5", "ph -> et")
-    h6 = lb.hyp("syl113anc.6", r"( ps /\ ch /\ ( th /\ ta /\ et ) ) -> ze")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl23anc.5", "φ → η")
+    h6 = lb.hyp("syl113anc.6", r"( ψ ∧ χ ∧ ( θ ∧ τ ∧ η ) ) → ζ")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( th /\ ta /\ et )",
+        r"φ → ( θ ∧ τ ∧ η )",
         h3,
         h4,
         h5,
@@ -7727,7 +7727,7 @@ def prove_syl113anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> ze",
+        "φ → ζ",
         h1,
         h2,
         s1,
@@ -7755,16 +7755,16 @@ def prove_syl123anc(sys: System) -> Proof:
     set.mm proof: wa jca syl113anc.
     """
     lb = ProofBuilder(sys, "syl123anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl23anc.5", "ph -> et")
-    h6 = lb.hyp("syl33anc.6", "ph -> ze")
-    h7 = lb.hyp("syl123anc.7", r"( ps /\ ( ch /\ th ) /\ ( ta /\ et /\ ze ) ) -> si")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl23anc.5", "φ → η")
+    h6 = lb.hyp("syl33anc.6", "φ → ζ")
+    h7 = lb.hyp("syl123anc.7", r"( ψ ∧ ( χ ∧ θ ) ∧ ( τ ∧ η ∧ ζ ) ) → σ")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ch /\ th )",
+        r"φ → ( χ ∧ θ )",
         h2,
         h3,
         ref="jca",
@@ -7772,7 +7772,7 @@ def prove_syl123anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> si",
+        "φ → σ",
         h1,
         s1,
         h4,
@@ -7801,15 +7801,15 @@ def prove_syl23anc(sys: System) -> Proof:
     set.mm proof: wa jca syl13anc.
     """
     lb = ProofBuilder(sys, "syl23anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl23anc.5", "ph -> et")
-    h6 = lb.hyp("syl23anc.6", r"( ( ps /\ ch ) /\ ( th /\ ta /\ et ) ) -> ze")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl23anc.5", "φ → η")
+    h6 = lb.hyp("syl23anc.6", r"( ( ψ ∧ χ ) ∧ ( θ ∧ τ ∧ η ) ) → ζ")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ps /\ ch )",
+        r"φ → ( ψ ∧ χ )",
         h1,
         h2,
         ref="jca",
@@ -7817,7 +7817,7 @@ def prove_syl23anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> ze",
+        "φ → ζ",
         s1,
         h3,
         h4,
@@ -7846,16 +7846,16 @@ def prove_syl231anc(sys: System) -> Proof:
     set.mm proof: wa jca syl131anc.
     """
     lb = ProofBuilder(sys, "syl231anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl23anc.5", "ph -> et")
-    h6 = lb.hyp("syl33anc.6", "ph -> ze")
-    h7 = lb.hyp("syl231anc.7", r"( ( ( ps /\ ch ) /\ ( th /\ ta /\ et ) /\ ze ) -> si )")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl23anc.5", "φ → η")
+    h6 = lb.hyp("syl33anc.6", "φ → ζ")
+    h7 = lb.hyp("syl231anc.7", r"( ( ( ψ ∧ χ ) ∧ ( θ ∧ τ ∧ η ) ∧ ζ ) → σ )")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ps /\ ch )",
+        r"φ → ( ψ ∧ χ )",
         h1,
         h2,
         ref="jca",
@@ -7863,7 +7863,7 @@ def prove_syl231anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> si",
+        "φ → σ",
         s1,
         h3,
         h4,
@@ -7894,17 +7894,17 @@ def prove_syl232anc(sys: System) -> Proof:
     set.mm proof: wa jca syl231anc.
     """
     lb = ProofBuilder(sys, "syl232anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl23anc.5", "ph -> et")
-    h6 = lb.hyp("syl33anc.6", "ph -> ze")
-    h7 = lb.hyp("syl133anc.7", "ph -> si")
-    h8 = lb.hyp("syl232anc.8", r"( ( ( ps /\ ch ) /\ ( th /\ ta /\ et ) /\ ( ze /\ si ) ) -> rh )")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl23anc.5", "φ → η")
+    h6 = lb.hyp("syl33anc.6", "φ → ζ")
+    h7 = lb.hyp("syl133anc.7", "φ → σ")
+    h8 = lb.hyp("syl232anc.8", r"( ( ( ψ ∧ χ ) ∧ ( θ ∧ τ ∧ η ) ∧ ( ζ ∧ σ ) ) → ρ )")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ze /\ si )",
+        r"φ → ( ζ ∧ σ )",
         h6,
         h7,
         ref="jca",
@@ -7912,7 +7912,7 @@ def prove_syl232anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> rh",
+        "φ → ρ",
         h1,
         h2,
         h3,
@@ -7945,21 +7945,21 @@ def prove_syl233anc(sys: System) -> Proof:
     set.mm proof: wa jca syl133anc.
     """
     lb = ProofBuilder(sys, "syl233anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl23anc.5", "ph -> et")
-    h6 = lb.hyp("syl33anc.6", "ph -> ze")
-    h7 = lb.hyp("syl133anc.7", "ph -> si")
-    h8 = lb.hyp("syl233anc.8", "ph -> rh")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl23anc.5", "φ → η")
+    h6 = lb.hyp("syl33anc.6", "φ → ζ")
+    h7 = lb.hyp("syl133anc.7", "φ → σ")
+    h8 = lb.hyp("syl233anc.8", "φ → ρ")
     h9 = lb.hyp(
         "syl233anc.9",
-        r"( ( ps /\ ch ) /\ ( th /\ ta /\ et ) /\ ( ze /\ si /\ rh ) ) -> mu",
+        r"( ( ψ ∧ χ ) ∧ ( θ ∧ τ ∧ η ) ∧ ( ζ ∧ σ ∧ ρ ) ) → μ",
     )
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ps /\ ch )",
+        r"φ → ( ψ ∧ χ )",
         h1,
         h2,
         ref="jca",
@@ -7967,7 +7967,7 @@ def prove_syl233anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> mu",
+        "φ → μ",
         s1,
         h3,
         h4,
@@ -7997,14 +7997,14 @@ def prove_syl112anc(sys: System) -> Proof:
     set.mm proof: wa jca syl3anc.
     """
     lb = ProofBuilder(sys, "syl112anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl112anc.5", r"( ps /\ ch /\ ( th /\ ta ) ) -> et")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl112anc.5", r"( ψ ∧ χ ∧ ( θ ∧ τ ) ) → η")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( th /\ ta )",
+        r"φ → ( θ ∧ τ )",
         h3,
         h4,
         ref="jca",
@@ -8012,7 +8012,7 @@ def prove_syl112anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> et",
+        "φ → η",
         h1,
         h2,
         s1,
@@ -8038,14 +8038,14 @@ def prove_syl121anc(sys: System) -> Proof:
     set.mm proof: wa jca syl3anc.
     """
     lb = ProofBuilder(sys, "syl121anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl121anc.5", r"( ps /\ ( ch /\ th ) /\ ta ) -> et")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl121anc.5", r"( ψ ∧ ( χ ∧ θ ) ∧ τ ) → η")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ch /\ th )",
+        r"φ → ( χ ∧ θ )",
         h2,
         h3,
         ref="jca",
@@ -8053,7 +8053,7 @@ def prove_syl121anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> et",
+        "φ → η",
         h1,
         s1,
         h4,
@@ -8080,15 +8080,15 @@ def prove_syl122anc(sys: System) -> Proof:
     set.mm proof: wa jca syl121anc.
     """
     lb = ProofBuilder(sys, "syl122anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl23anc.5", "ph -> et")
-    h6 = lb.hyp("syl122anc.6", r"( ps /\ ( ch /\ th ) /\ ( ta /\ et ) ) -> ze")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl23anc.5", "φ → η")
+    h6 = lb.hyp("syl122anc.6", r"( ψ ∧ ( χ ∧ θ ) ∧ ( τ ∧ η ) ) → ζ")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ta /\ et )",
+        r"φ → ( τ ∧ η )",
         h4,
         h5,
         ref="jca",
@@ -8096,7 +8096,7 @@ def prove_syl122anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> ze",
+        "φ → ζ",
         h1,
         h2,
         h3,
@@ -8124,15 +8124,15 @@ def prove_syl221anc(sys: System) -> Proof:
     set.mm proof: wa jca syl211anc.
     """
     lb = ProofBuilder(sys, "syl221anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl23anc.5", "ph -> et")
-    h6 = lb.hyp("syl221anc.6", r"( ( ps /\ ch ) /\ ( th /\ ta ) /\ et ) -> ze")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl23anc.5", "φ → η")
+    h6 = lb.hyp("syl221anc.6", r"( ( ψ ∧ χ ) ∧ ( θ ∧ τ ) ∧ η ) → ζ")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( th /\ ta )",
+        r"φ → ( θ ∧ τ )",
         h3,
         h4,
         ref="jca",
@@ -8140,7 +8140,7 @@ def prove_syl221anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> ze",
+        "φ → ζ",
         h1,
         h2,
         s1,
@@ -8169,16 +8169,16 @@ def prove_syl222anc(sys: System) -> Proof:
     1-Jan-2013.)  set.mm proof: wa jca syl221anc.
     """
     lb = ProofBuilder(sys, "syl222anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl23anc.5", "ph -> et")
-    h6 = lb.hyp("syl33anc.6", "ph -> ze")
-    h7 = lb.hyp("syl222anc.7", r"( ( ps /\ ch ) /\ ( th /\ ta ) /\ ( et /\ ze ) ) -> si")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl23anc.5", "φ → η")
+    h6 = lb.hyp("syl33anc.6", "φ → ζ")
+    h7 = lb.hyp("syl222anc.7", r"( ( ψ ∧ χ ) ∧ ( θ ∧ τ ) ∧ ( η ∧ ζ ) ) → σ")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( et /\ ze )",
+        r"φ → ( η ∧ ζ )",
         h5,
         h6,
         ref="jca",
@@ -8186,7 +8186,7 @@ def prove_syl222anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> si",
+        "φ → σ",
         h1,
         h2,
         h3,
@@ -8217,20 +8217,20 @@ def prove_syl223anc(sys: System) -> Proof:
     1-Jan-2013.)  set.mm proof: wa jca syl213anc.
     """
     lb = ProofBuilder(sys, "syl223anc")
-    h1 = lb.hyp("syl3anc.1", "ph -> ps")
-    h2 = lb.hyp("syl3anc.2", "ph -> ch")
-    h3 = lb.hyp("syl3anc.3", "ph -> th")
-    h4 = lb.hyp("syl3Xanc.4", "ph -> ta")
-    h5 = lb.hyp("syl23anc.5", "ph -> et")
-    h6 = lb.hyp("syl33anc.6", "ph -> ze")
-    h7 = lb.hyp("syl133anc.7", "ph -> si")
+    h1 = lb.hyp("syl3anc.1", "φ → ψ")
+    h2 = lb.hyp("syl3anc.2", "φ → χ")
+    h3 = lb.hyp("syl3anc.3", "φ → θ")
+    h4 = lb.hyp("syl3Xanc.4", "φ → τ")
+    h5 = lb.hyp("syl23anc.5", "φ → η")
+    h6 = lb.hyp("syl33anc.6", "φ → ζ")
+    h7 = lb.hyp("syl133anc.7", "φ → σ")
     h8 = lb.hyp(
         "syl223anc.8",
-        r"( ( ps /\ ch ) /\ ( th /\ ta ) /\ ( et /\ ze /\ si ) ) -> rh",
+        r"( ( ψ ∧ χ ) ∧ ( θ ∧ τ ) ∧ ( η ∧ ζ ∧ σ ) ) → ρ",
     )
     s1 = lb.ref(
         "s1",
-        r"ph -> ( th /\ ta )",
+        r"φ → ( θ ∧ τ )",
         h3,
         h4,
         ref="jca",
@@ -8238,7 +8238,7 @@ def prove_syl223anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> rh",
+        "φ → ρ",
         h1,
         h2,
         s1,
@@ -8267,14 +8267,14 @@ def prove_syl1111anc(sys: System) -> Proof:
     set.mm proof: wa jca syl21anc.
     """
     lb = ProofBuilder(sys, "syl1111anc")
-    h1 = lb.hyp("syl1111anc.1", "ph -> ps")
-    h2 = lb.hyp("syl1111anc.2", "ph -> ch")
-    h3 = lb.hyp("syl1111anc.3", "ph -> th")
-    h4 = lb.hyp("syl1111anc.4", "ph -> ta")
-    h5 = lb.hyp("syl1111anc.5", r"( ( ( ( ps /\ ch ) /\ th ) /\ ta ) -> et )")
+    h1 = lb.hyp("syl1111anc.1", "φ → ψ")
+    h2 = lb.hyp("syl1111anc.2", "φ → χ")
+    h3 = lb.hyp("syl1111anc.3", "φ → θ")
+    h4 = lb.hyp("syl1111anc.4", "φ → τ")
+    h5 = lb.hyp("syl1111anc.5", r"( ( ( ( ψ ∧ χ ) ∧ θ ) ∧ τ ) → η )")
     s1 = lb.ref(
         "s1",
-        r"ph -> ( ps /\ ch )",
+        r"φ → ( ψ ∧ χ )",
         h1,
         h2,
         ref="jca",
@@ -8282,7 +8282,7 @@ def prove_syl1111anc(sys: System) -> Proof:
     )
     res = lb.ref(
         "res",
-        "ph -> et",
+        "φ → η",
         s1,
         h3,
         h4,
@@ -8308,17 +8308,17 @@ def prove_mpsyl4anc(sys: System) -> Proof:
     set.mm proof: a1i syl1111anc.
     """
     lb = ProofBuilder(sys, "mpsyl4anc")
-    h1 = lb.hyp("mpsyl4anc.1", "ph")
-    h2 = lb.hyp("mpsyl4anc.2", "ps")
-    h3 = lb.hyp("mpsyl4anc.3", "ch")
-    h4 = lb.hyp("mpsyl4anc.4", "th -> ta")
-    h5 = lb.hyp("mpsyl4anc.5", r"( ( ( ( ph /\ ps ) /\ ch ) /\ ta ) -> et )")
-    s1 = lb.ref("s1", "th -> ph", h1, ref="a1i", note="a1i mpsyl4anc.1")
-    s2 = lb.ref("s2", "th -> ps", h2, ref="a1i", note="a1i mpsyl4anc.2")
-    s3 = lb.ref("s3", "th -> ch", h3, ref="a1i", note="a1i mpsyl4anc.3")
+    h1 = lb.hyp("mpsyl4anc.1", "φ")
+    h2 = lb.hyp("mpsyl4anc.2", "ψ")
+    h3 = lb.hyp("mpsyl4anc.3", "χ")
+    h4 = lb.hyp("mpsyl4anc.4", "θ → τ")
+    h5 = lb.hyp("mpsyl4anc.5", r"( ( ( ( φ ∧ ψ ) ∧ χ ) ∧ τ ) → η )")
+    s1 = lb.ref("s1", "θ → φ", h1, ref="a1i", note="a1i mpsyl4anc.1")
+    s2 = lb.ref("s2", "θ → ψ", h2, ref="a1i", note="a1i mpsyl4anc.2")
+    s3 = lb.ref("s3", "θ → χ", h3, ref="a1i", note="a1i mpsyl4anc.3")
     res = lb.ref(
         "res",
-        "th -> et",
+        "θ → η",
         s1,
         s2,
         s3,
@@ -8338,9 +8338,9 @@ def prove_olcs(sys: System) -> Proof:
     set.mm proof: orcoms orcs.
     """
     lb = ProofBuilder(sys, "olcs")
-    h1 = lb.hyp("olcs.1", "( ( ph ∨ ps ) -> ch )")
-    s1 = lb.ref("s1", "( ( ps ∨ ph ) -> ch )", h1, ref="orcoms", note="orcoms")
-    res = lb.ref("res", "( ps -> ch )", s1, ref="orcs", note="orcs")
+    h1 = lb.hyp("olcs.1", "( ( φ ∨ ψ ) → χ )")
+    s1 = lb.ref("s1", "( ( ψ ∨ φ ) → χ )", h1, ref="orcoms", note="orcoms")
+    res = lb.ref("res", "( ψ → χ )", s1, ref="orcs", note="orcs")
     return lb.build(res)
 
 
@@ -8352,10 +8352,10 @@ def prove_orcnd(sys: System) -> Proof:
     set.mm proof: orcomd olcnd.
     """
     lb = ProofBuilder(sys, "orcnd")
-    h1 = lb.hyp("orcnd.1", "( ph -> ( ps \\/ ch ) )")
-    h2 = lb.hyp("orcnd.2", "( ph -> -. ps )")
-    s1 = lb.ref("s1", "( ph -> ( ch \\/ ps ) )", h1, ref="orcomd", note="orcomd orcnd.1")
-    res = lb.ref("res", "( ph -> ch )", s1, h2, ref="olcnd", note="olcnd s1, orcnd.2")
+    h1 = lb.hyp("orcnd.1", "( φ → ( ψ ∨ χ ) )")
+    h2 = lb.hyp("orcnd.2", "( φ → ¬ ψ )")
+    s1 = lb.ref("s1", "( φ → ( χ ∨ ψ ) )", h1, ref="orcomd", note="orcomd orcnd.1")
+    res = lb.ref("res", "( φ → χ )", s1, h2, ref="olcnd", note="olcnd s1, orcnd.2")
     return lb.build(res)
 
 
@@ -8487,7 +8487,7 @@ def prove_mercolem2(sys: System) -> Proof:
     # ( ( ph -> ps ) -> ( ( ⊥ -> ch ) -> ( ph -> ps ) ) )  [ax-1]
     s1 = lb.ref(
         "s1",
-        "( ( ph -> ps ) -> ( ( ⊥ -> ch ) -> ( ph -> ps ) ) )",
+        "( ( φ → ψ ) → ( ( ⊥ → χ ) → ( φ → ψ ) ) )",
         ref="ax-1",
         note="ax-1",
     )
@@ -8495,7 +8495,7 @@ def prove_mercolem2(sys: System) -> Proof:
     # merco2 with phi=ph, psi=ps, chi=ch, th=(ph->ps), ta=ch, et=th
     s2 = lb.ref(
         "s2",
-        "( ( ( ph -> ps ) -> ( ( ⊥ -> ch ) -> ( ph -> ps ) ) ) -> ( ( ( ph -> ps ) -> ph ) -> ( ch -> ( th -> ph ) ) ) )",
+        "( ( ( φ → ψ ) → ( ( ⊥ → χ ) → ( φ → ψ ) ) ) → ( ( ( φ → ψ ) → φ ) → ( χ → ( θ → φ ) ) ) )",
         ref="merco2",
         note="merco2",
     )
@@ -8515,7 +8515,7 @@ def prove_mercolem5(sys: System) -> Proof:
     # Step 1: merco2 with phi=ph, psi=ph, chi=ph, th=ph, ta=ph, et=ph
     s1 = lb.ref(
         "s1",
-        "( ( ( ph -> ph ) -> ( ( ⊥ -> ph ) -> ph ) ) -> ( ( ph -> ph ) -> ( ph -> ( ph -> ph ) ) ) )",
+        "( ( ( φ → φ ) → ( ( ⊥ → φ ) → φ ) ) → ( ( φ → φ ) → ( φ → ( φ → φ ) ) ) )",
         ref="merco2",
         note="merco2",
     )
@@ -8523,7 +8523,7 @@ def prove_mercolem5(sys: System) -> Proof:
     # Step 3: merco2 with phi=ph, psi=ph, chi=ph, th=th, ta=ta, et=ch
     s3 = lb.ref(
         "s3",
-        "( ( ( ph -> ph ) -> ( ( ⊥ -> ph ) -> th ) ) -> ( ( th -> ph ) -> ( ta -> ( ch -> ph ) ) ) )",
+        "( ( ( φ → φ ) → ( ( ⊥ → φ ) → θ ) ) → ( ( θ → φ ) → ( τ → ( χ → φ ) ) ) )",
         ref="merco2",
         note="merco2",
     )
@@ -8532,7 +8532,7 @@ def prove_mercolem5(sys: System) -> Proof:
     #         chi=((th->ph)->(ta->(ch->ph))), th=th
     s4 = lb.ref(
         "s4",
-        "( ( ( ( ph -> ph ) -> ( ( ⊥ -> ph ) -> th ) ) -> ( ( th -> ph ) -> ( ta -> ( ch -> ph ) ) ) ) -> ( ( ( ⊥ -> ph ) -> th ) -> ( th -> ( ( th -> ph ) -> ( ta -> ( ch -> ph ) ) ) ) ) )",
+        "( ( ( ( φ → φ ) → ( ( ⊥ → φ ) → θ ) ) → ( ( θ → φ ) → ( τ → ( χ → φ ) ) ) ) → ( ( ( ⊥ → φ ) → θ ) → ( θ → ( ( θ → φ ) → ( τ → ( χ → φ ) ) ) ) ) )",
         ref="mercolem1",
         note="mercolem1",
     )
@@ -8549,7 +8549,7 @@ def prove_mercolem5(sys: System) -> Proof:
     #         chi=(⊥->ph), th=(⊥->ph)
     s6 = lb.ref(
         "s6",
-        "( ( ( th -> ( ( th -> ph ) -> ( ta -> ( ch -> ph ) ) ) ) -> th ) -> ( ( ⊥ -> ph ) -> ( ( ⊥ -> ph ) -> th ) ) )",
+        "( ( ( θ → ( ( θ → φ ) → ( τ → ( χ → φ ) ) ) ) → θ ) → ( ( ⊥ → φ ) → ( ( ⊥ → φ ) → θ ) ) )",
         ref="mercolem2",
         note="mercolem2",
     )
@@ -8559,7 +8559,7 @@ def prove_mercolem5(sys: System) -> Proof:
     #   where S = ((ph->ph)->((⊥->ph)->ph)) -> ((ph->ph)->(ph->(ph->ph)))
     s7 = lb.ref(
         "s7",
-        "( ( ( ( th -> ( ( th -> ph ) -> ( ta -> ( ch -> ph ) ) ) ) -> th ) -> ( ( ⊥ -> ph ) -> ( ( ⊥ -> ph ) -> th ) ) ) -> ( ( ( ( ⊥ -> ph ) -> th ) -> ( th -> ( ( th -> ph ) -> ( ta -> ( ch -> ph ) ) ) ) ) -> ( ( ( ( ph -> ph ) -> ( ( ⊥ -> ph ) -> ph ) ) -> ( ( ph -> ph ) -> ( ph -> ( ph -> ph ) ) ) ) -> ( ( ( ( ph -> ph ) -> ( ( ⊥ -> ph ) -> ph ) ) -> ( ( ph -> ph ) -> ( ph -> ( ph -> ph ) ) ) ) -> ( th -> ( ( th -> ph ) -> ( ta -> ( ch -> ph ) ) ) ) ) ) ) )",
+        "( ( ( ( θ → ( ( θ → φ ) → ( τ → ( χ → φ ) ) ) ) → θ ) → ( ( ⊥ → φ ) → ( ( ⊥ → φ ) → θ ) ) ) → ( ( ( ( ⊥ → φ ) → θ ) → ( θ → ( ( θ → φ ) → ( τ → ( χ → φ ) ) ) ) ) → ( ( ( ( φ → φ ) → ( ( ⊥ → φ ) → φ ) ) → ( ( φ → φ ) → ( φ → ( φ → φ ) ) ) ) → ( ( ( ( φ → φ ) → ( ( ⊥ → φ ) → φ ) ) → ( ( φ → φ ) → ( φ → ( φ → φ ) ) ) ) → ( θ → ( ( θ → φ ) → ( τ → ( χ → φ ) ) ) ) ) ) ) )",
         ref="merco2",
         note="merco2",
     )

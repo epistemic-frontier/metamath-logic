@@ -33,8 +33,8 @@ def prove_pm2_21fal(sys: System) -> Proof:
     """pm2.21fal: φ → F. .  Hyps: φ → ψ, φ → -. ψ."""
     lb = ProofBuilder(sys, "pm2.21fal")
     h1 = lb.hyp("pm2.21fal.1", "φ → ψ")
-    h2 = lb.hyp("pm2.21fal.2", "φ → -. ψ")
-    res = lb.ref("res", "φ → F.", h1, h2, ref="pm2.21dd", note="pm2.21dd")
+    h2 = lb.hyp("pm2.21fal.2", "φ → ¬ ψ")
+    res = lb.ref("res", "φ → ⊥", h1, h2, ref="pm2.21dd", note="pm2.21dd")
     return lb.build(res)
 
 
@@ -47,12 +47,12 @@ def prove_tbwlem3(sys: System) -> Proof:
     lb = ProofBuilder(sys, "tbwlem3")
 
     # tbw-ax3 with φ=ph, ψ=F.: P = ((ph → F.) → ph) → ph
-    s19 = lb.ref("s19", "( ( ( ph → F. ) → ph ) → ph )", ref="tbw-ax3", note="tbw-ax3")
+    s19 = lb.ref("s19", "( ( ( φ → ⊥ ) → φ ) → φ )", ref="tbw-ax3", note="tbw-ax3")
 
     # tbw-ax2 with φ=P, ψ=(P → ps): P → ((P → ps) → P)
     s27 = lb.ref(
         "s27",
-        "( ( ( ph → F. ) → ph ) → ph ) → ( ( ( ( ( ph → F. ) → ph ) → ph ) → ps ) → ( ( ( ph → F. ) → ph ) → ph ) )",
+        "( ( ( φ → ⊥ ) → φ ) → φ ) → ( ( ( ( ( φ → ⊥ ) → φ ) → φ ) → ψ ) → ( ( ( φ → ⊥ ) → φ ) → φ ) )",
         ref="tbw-ax2",
         note="tbw-ax2",
     )
@@ -61,7 +61,7 @@ def prove_tbwlem3(sys: System) -> Proof:
     #   ((P → ps) → P) → ((P → ps) → ((P → ps) → ps))
     s31 = lb.ref(
         "s31",
-        "( ( ( ( ( ph → F. ) → ph ) → ph ) → ps ) → ( ( ( ph → F. ) → ph ) → ph ) ) → ( ( ( ( ( ph → F. ) → ph ) → ph ) → ps ) → ( ( ( ( ( ph → F. ) → ph ) → ph ) → ps ) → ps ) )",
+        "( ( ( ( ( φ → ⊥ ) → φ ) → φ ) → ψ ) → ( ( ( φ → ⊥ ) → φ ) → φ ) ) → ( ( ( ( ( φ → ⊥ ) → φ ) → φ ) → ψ ) → ( ( ( ( ( φ → ⊥ ) → φ ) → φ ) → ψ ) → ψ ) )",
         ref="tbw-ax1",
         note="tbw-ax1",
     )
@@ -69,7 +69,7 @@ def prove_tbwlem3(sys: System) -> Proof:
     # tbwsyl with s27, s31: P → ((P → ps) → ((P → ps) → ps))
     s32 = lb.ref(
         "s32",
-        "( ( ( ph → F. ) → ph ) → ph ) → ( ( ( ( ( ph → F. ) → ph ) → ph ) → ps ) → ( ( ( ( ( ph → F. ) → ph ) → ph ) → ps ) → ps ) )",
+        "( ( ( φ → ⊥ ) → φ ) → φ ) → ( ( ( ( ( φ → ⊥ ) → φ ) → φ ) → ψ ) → ( ( ( ( ( φ → ⊥ ) → φ ) → φ ) → ψ ) → ψ ) )",
         s27,
         s31,
         ref="tbwsyl",
@@ -83,7 +83,7 @@ def prove_tbwlem3(sys: System) -> Proof:
     #   ((P → ps) → ((P → ps) → ps)) → ((((P → ps) → ps) → ps) → ((P → ps) → ps))
     s44 = lb.ref(
         "s44",
-        "( ( ( ( ( ph → F. ) → ph ) → ph ) → ps ) → ( ( ( ( ( ph → F. ) → ph ) → ph ) → ps ) → ps ) ) → ( ( ( ( ( ( ( ph → F. ) → ph ) → ph ) → ps ) → ps ) → ps ) → ( ( ( ( ( ph → F. ) → ph ) → ph ) → ps ) → ps ) )",
+        "( ( ( ( ( φ → ⊥ ) → φ ) → φ ) → ψ ) → ( ( ( ( ( φ → ⊥ ) → φ ) → φ ) → ψ ) → ψ ) ) → ( ( ( ( ( ( ( φ → ⊥ ) → φ ) → φ ) → ψ ) → ψ ) → ψ ) → ( ( ( ( ( φ → ⊥ ) → φ ) → φ ) → ψ ) → ψ ) )",
         ref="tbw-ax1",
         note="tbw-ax1",
     )
@@ -92,7 +92,7 @@ def prove_tbwlem3(sys: System) -> Proof:
     #   ((((P → ps) → ps) → ps) → ((P → ps) → ps)) → ((P → ps) → ps)
     s47 = lb.ref(
         "s47",
-        "( ( ( ( ( ( ( ph → F. ) → ph ) → ph ) → ps ) → ps ) → ps ) → ( ( ( ( ( ph → F. ) → ph ) → ph ) → ps ) → ps ) ) → ( ( ( ( ( ph → F. ) → ph ) → ph ) → ps ) → ps )",
+        "( ( ( ( ( ( ( φ → ⊥ ) → φ ) → φ ) → ψ ) → ψ ) → ψ ) → ( ( ( ( ( φ → ⊥ ) → φ ) → φ ) → ψ ) → ψ ) ) → ( ( ( ( ( φ → ⊥ ) → φ ) → φ ) → ψ ) → ψ )",
         ref="tbw-ax3",
         note="tbw-ax3",
     )
@@ -101,7 +101,7 @@ def prove_tbwlem3(sys: System) -> Proof:
     #   ((P → ps) → ((P → ps) → ps)) → ((P → ps) → ps)
     s48 = lb.ref(
         "s48",
-        "( ( ( ( ( ph → F. ) → ph ) → ph ) → ps ) → ( ( ( ( ( ph → F. ) → ph ) → ph ) → ps ) → ps ) ) → ( ( ( ( ( ph → F. ) → ph ) → ph ) → ps ) → ps )",
+        "( ( ( ( ( φ → ⊥ ) → φ ) → φ ) → ψ ) → ( ( ( ( ( φ → ⊥ ) → φ ) → φ ) → ψ ) → ψ ) ) → ( ( ( ( ( φ → ⊥ ) → φ ) → φ ) → ψ ) → ψ )",
         s44,
         s47,
         ref="tbwsyl",
@@ -284,9 +284,9 @@ def prove_tru(sys: System) -> Proof:
     Truth is provable.  (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "tru")
-    s1 = lb.ref("s1", "( ph -> ph )", ref="id", note="id")
-    s2 = lb.ref("s2", "( T. <-> ( ph -> ph ) )", ref="df-tru", note="df-tru")
-    res = lb.ref("res", "T.", s1, s2, ref="mpbir", note="mpbir")
+    s1 = lb.ref("s1", "( φ → φ )", ref="id", note="id")
+    s2 = lb.ref("s2", "( ⊤ ↔ ( φ → φ ) )", ref="df-tru", note="df-tru")
+    res = lb.ref("res", "⊤", s1, s2, ref="mpbir", note="mpbir")
     return lb.build(res)
 
 
@@ -297,11 +297,11 @@ def prove_truan(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "truan")
-    tru_step = lb.ref("tru_step", "T.", ref="tru", note="tru")
+    tru_step = lb.ref("tru_step", "⊤", ref="tru", note="tru")
     s_biantrur = lb.ref(
-        "s_biantrur", "( φ ↔ ( T. ∧ φ ) )", tru_step, ref="biantrur", note="biantrur"
+        "s_biantrur", "( φ ↔ ( ⊤ ∧ φ ) )", tru_step, ref="biantrur", note="biantrur"
     )
-    res = lb.ref("res", "( ( T. ∧ φ ) ↔ φ )", s_biantrur, ref="bicomi", note="bicomi")
+    res = lb.ref("res", "( ( ⊤ ∧ φ ) ↔ φ )", s_biantrur, ref="bicomi", note="bicomi")
     return lb.build(res)
 
 
@@ -400,9 +400,9 @@ def prove_bitru(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "bitru")
-    h1 = lb.hyp("bitru.1", "ph")
-    tru_step = lb.ref("tru_step", "T.", ref="tru", note="tru")
-    res = lb.ref("res", "( ph <-> T. )", h1, tru_step, ref="2th", note="2th")
+    h1 = lb.hyp("bitru.1", "φ")
+    tru_step = lb.ref("tru_step", "⊤", ref="tru", note="tru")
+    res = lb.ref("res", "( φ ↔ ⊤ )", h1, tru_step, ref="2th", note="2th")
     return lb.build(res)
 
 
@@ -413,8 +413,8 @@ def prove_falbifal(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "falbifal")
-    s_biid = lb.ref("s_biid", "( F. ↔ F. )", ref="biid", note="biid")
-    res = lb.ref("res", "( ( F. ↔ F. ) ↔ T. )", s_biid, ref="bitru", note="bitru")
+    s_biid = lb.ref("s_biid", "( ⊥ ↔ ⊥ )", ref="biid", note="biid")
+    res = lb.ref("res", "( ( ⊥ ↔ ⊥ ) ↔ ⊤ )", s_biid, ref="bitru", note="bitru")
     return lb.build(res)
 
 
@@ -425,8 +425,8 @@ def prove_falbitru(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "falbitru")
-    s1 = lb.ref("s1", "( F. ↔ ( F. ↔ T. ) )", ref="tbtru", note="tbtru")
-    res = lb.ref("res", "( ( F. ↔ T. ) ↔ F. )", s1, ref="bicomi", note="bicomi")
+    s1 = lb.ref("s1", "( ⊥ ↔ ( ⊥ ↔ ⊤ ) )", ref="tbtru", note="tbtru")
+    res = lb.ref("res", "( ( ⊥ ↔ ⊤ ) ↔ ⊥ )", s1, ref="bicomi", note="bicomi")
     return lb.build(res)
 
 
@@ -437,8 +437,8 @@ def prove_falimfal(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "falimfal")
-    s_id = lb.ref("s_id", "( F. → F. )", ref="id", note="id")
-    res = lb.ref("res", "( ( F. → F. ) ↔ T. )", s_id, ref="bitru", note="bitru")
+    s_id = lb.ref("s_id", "( ⊥ → ⊥ )", ref="id", note="id")
+    res = lb.ref("res", "( ( ⊥ → ⊥ ) ↔ ⊤ )", s_id, ref="bitru", note="bitru")
     return lb.build(res)
 
 
@@ -449,8 +449,8 @@ def prove_trubitru(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "trubitru")
-    s_biid = lb.ref("s_biid", "( T. ↔ T. )", ref="biid", note="biid")
-    res = lb.ref("res", "( ( T. ↔ T. ) ↔ T. )", s_biid, ref="bitru", note="bitru")
+    s_biid = lb.ref("s_biid", "( ⊤ ↔ ⊤ )", ref="biid", note="biid")
+    res = lb.ref("res", "( ( ⊤ ↔ ⊤ ) ↔ ⊤ )", s_biid, ref="bitru", note="bitru")
     return lb.build(res)
 
 
@@ -461,8 +461,8 @@ def prove_tbtru(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "tbtru")
-    tru_step = lb.ref("tru_step", "T.", ref="tru", note="tru")
-    res = lb.ref("res", "( ph <-> ( ph <-> T. ) )", tru_step, ref="tbt", note="tbt")
+    tru_step = lb.ref("tru_step", "⊤", ref="tru", note="tru")
+    res = lb.ref("res", "( φ ↔ ( φ ↔ ⊤ ) )", tru_step, ref="tbt", note="tbt")
     return lb.build(res)
 
 
@@ -474,9 +474,9 @@ def prove_nottru(sys: System) -> Proof:
     """
     lb = ProofBuilder(sys, "nottru")
     # df-fal: ( F. <-> -. T. )
-    df_fal = lb.ref("df_fal", "( F. <-> -. T. )", ref="df-fal", note="df-fal")
+    df_fal = lb.ref("df_fal", "( ⊥ ↔ ¬ ⊤ )", ref="df-fal", note="df-fal")
     # bicomi: from ( F. <-> -. T. ), deduce ( -. T. <-> F. )
-    res = lb.ref("res", "( -. T. <-> F. )", df_fal, ref="bicomi", note="bicomi")
+    res = lb.ref("res", "( ¬ ⊤ ↔ ⊥ )", df_fal, ref="bicomi", note="bicomi")
     return lb.build(res)
 
 
@@ -487,8 +487,8 @@ def prove_mptru(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "mptru")
-    h = lb.hyp("mptru.1", "T. → φ")
-    tru = lb.ref("tru", "T.", ref="tru", note="tru")
+    h = lb.hyp("mptru.1", "⊤ → φ")
+    tru = lb.ref("tru", "⊤", ref="tru", note="tru")
     res = lb.mp("res", tru, h, "MP tru, mptru.1")
     return lb.build(res)
 
@@ -500,10 +500,10 @@ def prove_fal(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "fal")
-    s_tru = lb.ref("s_tru", "T.", ref="tru", note="tru")
-    s_notnoti = lb.ref("s_notnoti", "-. -. T.", s_tru, ref="notnoti", note="notnoti")
-    s_df_fal = lb.ref("s_df_fal", "( F. <-> -. T. )", ref="df-fal", note="df-fal")
-    res = lb.ref("res", "-. F.", s_notnoti, s_df_fal, ref="mtbir", note="mtbir")
+    s_tru = lb.ref("s_tru", "⊤", ref="tru", note="tru")
+    s_notnoti = lb.ref("s_notnoti", "¬ ¬ ⊤", s_tru, ref="notnoti", note="notnoti")
+    s_df_fal = lb.ref("s_df_fal", "( ⊥ ↔ ¬ ⊤ )", ref="df-fal", note="df-fal")
+    res = lb.ref("res", "¬ ⊥", s_notnoti, s_df_fal, ref="mtbir", note="mtbir")
     return lb.build(res)
 
 
@@ -514,8 +514,8 @@ def prove_falim(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "falim")
-    s_fal = lb.ref("s_fal", "-. F.", ref="fal", note="fal")
-    res = lb.ref("res", "( F. → φ )", s_fal, ref="pm2.21i", note="pm2.21i")
+    s_fal = lb.ref("s_fal", "¬ ⊥", ref="fal", note="fal")
+    res = lb.ref("res", "( ⊥ → φ )", s_fal, ref="pm2.21i", note="pm2.21i")
     return lb.build(res)
 
 
@@ -526,8 +526,8 @@ def prove_falimd(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "falimd")
-    s1 = lb.ref("s1", "( F. → ψ )", ref="falim", note="falim")
-    res = lb.ref("res", "( φ ∧ F. ) → ψ", s1, ref="adantl", note="adantl")
+    s1 = lb.ref("s1", "( ⊥ → ψ )", ref="falim", note="falim")
+    res = lb.ref("res", "( φ ∧ ⊥ ) → ψ", s1, ref="adantl", note="adantl")
     return lb.build(res)
 
 
@@ -538,7 +538,7 @@ def prove_tbw_ax4(sys: System) -> Proof:
     (Contributed by Anthony Hart, 16-Aug-2011.)
     """
     lb = ProofBuilder(sys, "tbw-ax4")
-    res = lb.ref("res", "( F. → φ )", ref="falim", note="falim")
+    res = lb.ref("res", "( ⊥ → φ )", ref="falim", note="falim")
     return lb.build(res)
 
 
@@ -564,18 +564,18 @@ def prove_tbwlem2(sys: System) -> Proof:
     # tbw-ax1 with φ=φ, ψ=(ψ → F.), χ=χ
     s1 = lb.ref(
         "s1",
-        "( φ → ( ψ → F. ) ) → ( ( ( ψ → F. ) → χ ) → ( φ → χ ) )",
+        "( φ → ( ψ → ⊥ ) ) → ( ( ( ψ → ⊥ ) → χ ) → ( φ → χ ) )",
         ref="tbw-ax1",
         note="tbw-ax1",
     )
 
     # tbw-ax4 with φ=χ
-    s2 = lb.ref("s2", "F. → χ", ref="tbw-ax4", note="tbw-ax4")
+    s2 = lb.ref("s2", "⊥ → χ", ref="tbw-ax4", note="tbw-ax4")
 
     # tbw-ax1 with φ=ψ, ψ=F., χ=χ
     s3 = lb.ref(
         "s3",
-        "( ψ → F. ) → ( ( F. → χ ) → ( ψ → χ ) )",
+        "( ψ → ⊥ ) → ( ( ⊥ → χ ) → ( ψ → χ ) )",
         ref="tbw-ax1",
         note="tbw-ax1",
     )
@@ -583,7 +583,7 @@ def prove_tbwlem2(sys: System) -> Proof:
     # tbwlem1 with φ=(ψ → F.), ψ=(F. → χ), χ=(ψ → χ)
     s4 = lb.ref(
         "s4",
-        "( ( ψ → F. ) → ( ( F. → χ ) → ( ψ → χ ) ) ) → ( ( F. → χ ) → ( ( ψ → F. ) → ( ψ → χ ) ) )",
+        "( ( ψ → ⊥ ) → ( ( ⊥ → χ ) → ( ψ → χ ) ) ) → ( ( ⊥ → χ ) → ( ( ψ → ⊥ ) → ( ψ → χ ) ) )",
         ref="tbwlem1",
         note="tbwlem1",
     )
@@ -597,7 +597,7 @@ def prove_tbwlem2(sys: System) -> Proof:
     # tbwlem1 with φ=(ψ → F.), ψ=ψ, χ=χ
     s7 = lb.ref(
         "s7",
-        "( ( ψ → F. ) → ( ψ → χ ) ) → ( ψ → ( ( ψ → F. ) → χ ) )",
+        "( ( ψ → ⊥ ) → ( ψ → χ ) ) → ( ψ → ( ( ψ → ⊥ ) → χ ) )",
         ref="tbwlem1",
         note="tbwlem1",
     )
@@ -608,7 +608,7 @@ def prove_tbwlem2(sys: System) -> Proof:
     # tbw-ax1 with φ=ψ, ψ=((ψ → F.) → χ), χ=(φ → χ)
     s9 = lb.ref(
         "s9",
-        "( ψ → ( ( ψ → F. ) → χ ) ) → ( ( ( ( ψ → F. ) → χ ) → ( φ → χ ) ) → ( ψ → ( φ → χ ) ) )",
+        "( ψ → ( ( ψ → ⊥ ) → χ ) ) → ( ( ( ( ψ → ⊥ ) → χ ) → ( φ → χ ) ) → ( ψ → ( φ → χ ) ) )",
         ref="tbw-ax1",
         note="tbw-ax1",
     )
@@ -619,7 +619,7 @@ def prove_tbwlem2(sys: System) -> Proof:
     # tbwsyl with s1, s10
     s11 = lb.ref(
         "s11",
-        "( φ → ( ψ → F. ) ) → ( ψ → ( φ → χ ) )",
+        "( φ → ( ψ → ⊥ ) ) → ( ψ → ( φ → χ ) )",
         s1,
         s10,
         ref="tbwsyl",
@@ -637,7 +637,7 @@ def prove_tbwlem2(sys: System) -> Proof:
     # tbwsyl with s11, s12
     res = lb.ref(
         "res",
-        "( φ → ( ψ → F. ) ) → ( ( ( φ → χ ) → θ ) → ( ψ → θ ) )",
+        "( φ → ( ψ → ⊥ ) ) → ( ( ( φ → χ ) → θ ) → ( ψ → θ ) )",
         s11,
         s12,
         ref="tbwsyl",
@@ -665,14 +665,14 @@ def prove_tbw_bijust(sys: System) -> Proof:
 
     s2 = lb.ref(
         "s2",
-        "¬ ( ψ → φ ) → ( ( ψ → φ ) → F. )",
+        "¬ ( ψ → φ ) → ( ( ψ → φ ) → ⊥ )",
         ref="pm2.21",
         note="pm2.21",
     )
 
     s3 = lb.ref(
         "s3",
-        "( ( φ → ψ ) → ¬ ( ψ → φ ) ) → ( ( φ → ψ ) → ( ( ψ → φ ) → F. ) )",
+        "( ( φ → ψ ) → ¬ ( ψ → φ ) ) → ( ( φ → ψ ) → ( ( ψ → φ ) → ⊥ ) )",
         s2,
         ref="imim2i",
         note="imim2i",
@@ -687,14 +687,14 @@ def prove_tbw_bijust(sys: System) -> Proof:
 
     s5 = lb.ref(
         "s5",
-        "F. → ¬ ( ψ → φ )",
+        "⊥ → ¬ ( ψ → φ )",
         ref="falim",
         note="falim",
     )
 
     s6 = lb.ref(
         "s6",
-        "( ( ψ → φ ) → F. ) → ¬ ( ψ → φ )",
+        "( ( ψ → φ ) → ⊥ ) → ¬ ( ψ → φ )",
         s4,
         s5,
         ref="ja",
@@ -703,7 +703,7 @@ def prove_tbw_bijust(sys: System) -> Proof:
 
     s7 = lb.ref(
         "s7",
-        "( ( φ → ψ ) → ( ( ψ → φ ) → F. ) ) → ( ( φ → ψ ) → ¬ ( ψ → φ ) )",
+        "( ( φ → ψ ) → ( ( ψ → φ ) → ⊥ ) ) → ( ( φ → ψ ) → ¬ ( ψ → φ ) )",
         s6,
         ref="imim2i",
         note="imim2i",
@@ -711,7 +711,7 @@ def prove_tbw_bijust(sys: System) -> Proof:
 
     s8 = lb.ref(
         "s8",
-        "( ( φ → ψ ) → ¬ ( ψ → φ ) ) ↔ ( ( φ → ψ ) → ( ( ψ → φ ) → F. ) )",
+        "( ( φ → ψ ) → ¬ ( ψ → φ ) ) ↔ ( ( φ → ψ ) → ( ( ψ → φ ) → ⊥ ) )",
         s3,
         s7,
         ref="impbii",
@@ -720,7 +720,7 @@ def prove_tbw_bijust(sys: System) -> Proof:
 
     s9 = lb.ref(
         "s9",
-        "¬ ( ( φ → ψ ) → ¬ ( ψ → φ ) ) ↔ ¬ ( ( φ → ψ ) → ( ( ψ → φ ) → F. ) )",
+        "¬ ( ( φ → ψ ) → ¬ ( ψ → φ ) ) ↔ ¬ ( ( φ → ψ ) → ( ( ψ → φ ) → ⊥ ) )",
         s8,
         ref="notbii",
         note="notbii",
@@ -728,28 +728,28 @@ def prove_tbw_bijust(sys: System) -> Proof:
 
     s10 = lb.ref(
         "s10",
-        "¬ ( ( φ → ψ ) → ( ( ψ → φ ) → F. ) ) → ( ( ( φ → ψ ) → ( ( ψ → φ ) → F. ) ) → F. )",
+        "¬ ( ( φ → ψ ) → ( ( ψ → φ ) → ⊥ ) ) → ( ( ( φ → ψ ) → ( ( ψ → φ ) → ⊥ ) ) → ⊥ )",
         ref="pm2.21",
         note="pm2.21",
     )
 
     s11 = lb.ref(
         "s11",
-        "¬ ( ( φ → ψ ) → ( ( ψ → φ ) → F. ) ) → ( ( ( ( φ → ψ ) → ( ( ψ → φ ) → F. ) ) → F. ) → ¬ ( ( φ → ψ ) → ( ( ψ → φ ) → F. ) ) )",
+        "¬ ( ( φ → ψ ) → ( ( ψ → φ ) → ⊥ ) ) → ( ( ( ( φ → ψ ) → ( ( ψ → φ ) → ⊥ ) ) → ⊥ ) → ¬ ( ( φ → ψ ) → ( ( ψ → φ ) → ⊥ ) ) )",
         ref="ax-1",
         note="ax-1",
     )
 
     s12 = lb.ref(
         "s12",
-        "F. → ( ( ( ( φ → ψ ) → ( ( ψ → φ ) → F. ) ) → F. ) → ¬ ( ( φ → ψ ) → ( ( ψ → φ ) → F. ) ) )",
+        "⊥ → ( ( ( ( φ → ψ ) → ( ( ψ → φ ) → ⊥ ) ) → ⊥ ) → ¬ ( ( φ → ψ ) → ( ( ψ → φ ) → ⊥ ) ) )",
         ref="falim",
         note="falim",
     )
 
     s13 = lb.ref(
         "s13",
-        "( ( ( φ → ψ ) → ( ( ψ → φ ) → F. ) ) → F. ) → ( ( ( ( φ → ψ ) → ( ( ψ → φ ) → F. ) ) → F. ) → ¬ ( ( φ → ψ ) → ( ( ψ → φ ) → F. ) ) )",
+        "( ( ( φ → ψ ) → ( ( ψ → φ ) → ⊥ ) ) → ⊥ ) → ( ( ( ( φ → ψ ) → ( ( ψ → φ ) → ⊥ ) ) → ⊥ ) → ¬ ( ( φ → ψ ) → ( ( ψ → φ ) → ⊥ ) ) )",
         s11,
         s12,
         ref="ja",
@@ -758,7 +758,7 @@ def prove_tbw_bijust(sys: System) -> Proof:
 
     s14 = lb.ref(
         "s14",
-        "( ( ( φ → ψ ) → ( ( ψ → φ ) → F. ) ) → F. ) → ¬ ( ( φ → ψ ) → ( ( ψ → φ ) → F. ) )",
+        "( ( ( φ → ψ ) → ( ( ψ → φ ) → ⊥ ) ) → ⊥ ) → ¬ ( ( φ → ψ ) → ( ( ψ → φ ) → ⊥ ) )",
         s13,
         ref="pm2.43i",
         note="pm2.43i",
@@ -766,7 +766,7 @@ def prove_tbw_bijust(sys: System) -> Proof:
 
     s15 = lb.ref(
         "s15",
-        "¬ ( ( φ → ψ ) → ( ( ψ → φ ) → F. ) ) ↔ ( ( ( φ → ψ ) → ( ( ψ → φ ) → F. ) ) → F. )",
+        "¬ ( ( φ → ψ ) → ( ( ψ → φ ) → ⊥ ) ) ↔ ( ( ( φ → ψ ) → ( ( ψ → φ ) → ⊥ ) ) → ⊥ )",
         s10,
         s14,
         ref="impbii",
@@ -775,7 +775,7 @@ def prove_tbw_bijust(sys: System) -> Proof:
 
     res = lb.ref(
         "res",
-        "( φ ↔ ψ ) ↔ ( ( ( φ → ψ ) → ( ( ψ → φ ) → F. ) ) → F. )",
+        "( φ ↔ ψ ) ↔ ( ( ( φ → ψ ) → ( ( ψ → φ ) → ⊥ ) ) → ⊥ )",
         s1,
         s9,
         s15,
@@ -797,18 +797,18 @@ def prove_tbw_negdf(sys: System) -> Proof:
     lb = ProofBuilder(sys, "tbw-negdf")
 
     # Forward direction: ( ¬ φ → ( φ → F. ) )
-    s_fwd = lb.ref("s_fwd", "¬ φ → ( φ → F. )", ref="pm2.21", note="pm2.21")
+    s_fwd = lb.ref("s_fwd", "¬ φ → ( φ → ⊥ )", ref="pm2.21", note="pm2.21")
 
     # Reverse direction: ( ( φ → F. ) → ¬ φ )
     # ja with ja.1: ¬ φ → ¬ φ, ja.2: F. → ¬ φ
     s_id = lb.ref("s_id", "¬ φ → ¬ φ", ref="id", note="id")
-    s_falim = lb.ref("s_falim", "F. → ¬ φ", ref="falim", note="falim")
-    s_rev = lb.ref("s_rev", "( φ → F. ) → ¬ φ", s_id, s_falim, ref="ja", note="ja")
+    s_falim = lb.ref("s_falim", "⊥ → ¬ φ", ref="falim", note="falim")
+    s_rev = lb.ref("s_rev", "( φ → ⊥ ) → ¬ φ", s_id, s_falim, ref="ja", note="ja")
 
     # Combine forward and reverse with impbii: ( ¬ φ ↔ ( φ → F. ) )
     s_equiv = lb.ref(
         "s_equiv",
-        "( ¬ φ ↔ ( φ → F. ) )",
+        "( ¬ φ ↔ ( φ → ⊥ ) )",
         s_fwd,
         s_rev,
         ref="impbii",
@@ -818,7 +818,7 @@ def prove_tbw_negdf(sys: System) -> Proof:
     # tbw-bijust with substitution {φ:=¬ φ, ψ:=(φ → F.)}
     s_tbw = lb.ref(
         "s_tbw",
-        "( ( ¬ φ ↔ ( φ → F. ) ) ↔ ( ( ( ¬ φ → ( φ → F. ) ) → ( ( ( φ → F. ) → ¬ φ ) → F. ) ) → F. ) )",
+        "( ( ¬ φ ↔ ( φ → ⊥ ) ) ↔ ( ( ( ¬ φ → ( φ → ⊥ ) ) → ( ( ( φ → ⊥ ) → ¬ φ ) → ⊥ ) ) → ⊥ ) )",
         ref="tbw-bijust",
         note="tbw-bijust",
     )
@@ -826,7 +826,7 @@ def prove_tbw_negdf(sys: System) -> Proof:
     # mpbi: result
     res = lb.ref(
         "res",
-        "( ( ( ¬ φ → ( φ → F. ) ) → ( ( ( φ → F. ) → ¬ φ ) → F. ) ) → F. )",
+        "( ( ( ¬ φ → ( φ → ⊥ ) ) → ( ( ( φ → ⊥ ) → ¬ φ ) → ⊥ ) ) → ⊥ )",
         s_equiv,
         s_tbw,
         ref="mpbi",
@@ -843,8 +843,8 @@ def prove_dfnot(sys: System) -> Proof:
     (Contributed by NM, 27-Mar-1995.)
     """
     lb = ProofBuilder(sys, "dfnot")
-    mtt_step = lb.ref("mtt_step", "( -. F. -> ( -. ph <-> ( ph -> F. ) ) )", ref="mtt", note="mtt")
-    fal_step = lb.ref("fal_step", "-. F.", ref="fal", note="fal")
+    mtt_step = lb.ref("mtt_step", "( ¬ ⊥ → ( ¬ φ ↔ ( φ → ⊥ ) ) )", ref="mtt", note="mtt")
+    fal_step = lb.ref("fal_step", "¬ ⊥", ref="fal", note="fal")
     res = lb.mp("res", fal_step, mtt_step, "ax-mp")
     return lb.build(res)
 
@@ -856,8 +856,8 @@ def prove_notfal(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "notfal")
-    s_fal = lb.ref("s_fal", "-. F.", ref="fal", note="fal")
-    res = lb.ref("res", "( -. F. <-> T. )", s_fal, ref="bitru", note="bitru")
+    s_fal = lb.ref("s_fal", "¬ ⊥", ref="fal", note="fal")
+    res = lb.ref("res", "( ¬ ⊥ ↔ ⊤ )", s_fal, ref="bitru", note="bitru")
     return lb.build(res)
 
 
@@ -868,8 +868,8 @@ def prove_trud(sys: System) -> Proof:
     antecedent.  (Contributed by FL, 5-Mar-1993.)
     """
     lb = ProofBuilder(sys, "trud")
-    s_tru = lb.ref("s_tru", "T.", ref="tru", note="tru")
-    res = lb.ref("res", "( ph -> T. )", s_tru, ref="a1i", note="a1i")
+    s_tru = lb.ref("s_tru", "⊤", ref="tru", note="tru")
+    res = lb.ref("res", "( φ → ⊤ )", s_tru, ref="a1i", note="a1i")
     return lb.build(res)
 
 
@@ -880,8 +880,8 @@ def prove_falimtru(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "falimtru")
-    s1 = lb.ref("s1", "( F. → T. )", ref="trud", note="trud")
-    res = lb.ref("res", "( ( F. → T. ) ↔ T. )", s1, ref="bitru", note="bitru")
+    s1 = lb.ref("s1", "( ⊥ → ⊤ )", ref="trud", note="trud")
+    res = lb.ref("res", "( ( ⊥ → ⊤ ) ↔ ⊤ )", s1, ref="bitru", note="bitru")
     return lb.build(res)
 
 
@@ -892,8 +892,8 @@ def prove_trut(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "trut")
-    s_tru = lb.ref("s_tru", "T.", ref="tru", note="tru")
-    res = lb.ref("res", "( ph <-> ( T. -> ph ) )", s_tru, ref="a1bi", note="a1bi")
+    s_tru = lb.ref("s_tru", "⊤", ref="tru", note="tru")
+    res = lb.ref("res", "( φ ↔ ( ⊤ → φ ) )", s_tru, ref="a1bi", note="a1bi")
     return lb.build(res)
 
 
@@ -904,8 +904,8 @@ def prove_truimfal(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "truimfal")
-    s1 = lb.ref("s1", "( F. ↔ ( T. → F. ) )", ref="trut", note="trut")
-    res = lb.ref("res", "( ( T. → F. ) ↔ F. )", s1, ref="bicomi", note="bicomi")
+    s1 = lb.ref("s1", "( ⊥ ↔ ( ⊤ → ⊥ ) )", ref="trut", note="trut")
+    res = lb.ref("res", "( ( ⊤ → ⊥ ) ↔ ⊥ )", s1, ref="bicomi", note="bicomi")
     return lb.build(res)
 
 
@@ -916,8 +916,8 @@ def prove_truimtru(sys: System) -> Proof:
     (Contributed by NM, 5-Aug-1993.)
     """
     lb = ProofBuilder(sys, "truimtru")
-    s1 = lb.ref("s1", "( T. → T. )", ref="trud", note="trud")
-    res = lb.ref("res", "( ( T. → T. ) ↔ T. )", s1, ref="bitru", note="bitru")
+    s1 = lb.ref("s1", "( ⊤ → ⊤ )", ref="trud", note="trud")
+    res = lb.ref("res", "( ( ⊤ → ⊤ ) ↔ ⊤ )", s1, ref="bitru", note="bitru")
     return lb.build(res)
 
 
@@ -1007,9 +1007,9 @@ def prove_dftru2(sys: System) -> Proof:
     (Proof modification is discouraged.)
     """
     lb = ProofBuilder(sys, "dftru2")
-    s_tru = lb.ref("s_tru", "T.", ref="tru", note="tru")
+    s_tru = lb.ref("s_tru", "⊤", ref="tru", note="tru")
     s_id = lb.ref("s_id", "( φ → φ )", ref="id", note="id")
-    res = lb.ref("res", "( T. ↔ ( φ → φ ) )", s_tru, s_id, ref="2th", note="2th")
+    res = lb.ref("res", "( ⊤ ↔ ( φ → φ ) )", s_tru, s_id, ref="2th", note="2th")
     return lb.build(res)
 
 
@@ -1062,15 +1062,15 @@ def prove_merco1(sys: System) -> Proof:
     s44 = lb.ref("s44", "( ¬ χ → ( ¬ θ → ¬ χ ) )", ref="ax-1", note="ax-1")
 
     # falim: F. → (¬θ → ¬χ)
-    s46 = lb.ref("s46", "( F. → ( ¬ θ → ¬ χ ) )", ref="falim", note="falim")
+    s46 = lb.ref("s46", "( ⊥ → ( ¬ θ → ¬ χ ) )", ref="falim", note="falim")
 
     # ja from s44 and s46: (χ → F.) → (¬θ → ¬χ)
-    s47 = lb.ref("s47", "( ( χ → F. ) → ( ¬ θ → ¬ χ ) )", s44, s46, ref="ja", note="ja")
+    s47 = lb.ref("s47", "( ( χ → ⊥ ) → ( ¬ θ → ¬ χ ) )", s44, s46, ref="ja", note="ja")
 
     # imim2i from s47: ((φ → ψ) → (χ → F.)) → ((φ → ψ) → (¬θ → ¬χ))
     s48 = lb.ref(
         "s48",
-        "( ( ( φ → ψ ) → ( χ → F. ) ) → ( ( φ → ψ ) → ( ¬ θ → ¬ χ ) ) )",
+        "( ( ( φ → ψ ) → ( χ → ⊥ ) ) → ( ( φ → ψ ) → ( ¬ θ → ¬ χ ) ) )",
         s47,
         ref="imim2i",
         note="imim2i",
@@ -1079,7 +1079,7 @@ def prove_merco1(sys: System) -> Proof:
     # imim1i from s48: (((φ → ψ) → (¬θ → ¬χ)) → θ) → (((φ → ψ) → (χ → F.)) → θ)
     s49 = lb.ref(
         "s49",
-        "( ( ( ( φ → ψ ) → ( ¬ θ → ¬ χ ) ) → θ ) → ( ( ( φ → ψ ) → ( χ → F. ) ) → θ ) )",
+        "( ( ( ( φ → ψ ) → ( ¬ θ → ¬ χ ) ) → θ ) → ( ( ( φ → ψ ) → ( χ → ⊥ ) ) → θ ) )",
         s48,
         ref="imim1i",
         note="imim1i",
@@ -1088,7 +1088,7 @@ def prove_merco1(sys: System) -> Proof:
     # imim1i from s49: ((((φ → ψ) → (χ → F.)) → θ) → τ) → ((((φ → ψ) → (¬θ → ¬χ)) → θ) → τ)
     s50 = lb.ref(
         "s50",
-        "( ( ( ( ( φ → ψ ) → ( χ → F. ) ) → θ ) → τ ) → ( ( ( ( φ → ψ ) → ( ¬ θ → ¬ χ ) ) → θ ) → τ ) )",
+        "( ( ( ( ( φ → ψ ) → ( χ → ⊥ ) ) → θ ) → τ ) → ( ( ( ( φ → ψ ) → ( ¬ θ → ¬ χ ) ) → θ ) → τ ) )",
         s49,
         ref="imim1i",
         note="imim1i",
@@ -1107,7 +1107,7 @@ def prove_merco1(sys: System) -> Proof:
     # ((((φ → ψ) → (χ → F.)) → θ) → τ) → ((τ → φ) → (χ → φ))
     res = lb.ref(
         "res",
-        "( ( ( ( ( φ → ψ ) → ( χ → F. ) ) → θ ) → τ ) → ( ( τ → φ ) → ( χ → φ ) ) )",
+        "( ( ( ( ( φ → ψ ) → ( χ → ⊥ ) ) → θ ) → τ ) → ( ( τ → φ ) → ( χ → φ ) ) )",
         s50,
         s56,
         ref="syl",
@@ -1126,13 +1126,13 @@ def prove_merco2(sys: System) -> Proof:
     lb = ProofBuilder(sys, "merco2")
 
     # Step 1: falim with φ:=χ.  (F. → χ)
-    s1 = lb.ref("s1", "( F. → χ )", ref="falim", note="falim")
+    s1 = lb.ref("s1", "( ⊥ → χ )", ref="falim", note="falim")
 
     # Step 2: pm2.04 with φ:=(φ→ψ), ψ:=(F.→χ), χ:=θ.
     # (((φ→ψ) → ((F.→χ) → θ)) → ((F.→χ) → ((φ→ψ) → θ)))
     s2 = lb.ref(
         "s2",
-        "( ( ( φ → ψ ) → ( ( F. → χ ) → θ ) ) → ( ( F. → χ ) → ( ( φ → ψ ) → θ ) ) )",
+        "( ( ( φ → ψ ) → ( ( ⊥ → χ ) → θ ) ) → ( ( ⊥ → χ ) → ( ( φ → ψ ) → θ ) ) )",
         ref="pm2.04",
         note="pm2.04",
     )
@@ -1141,7 +1141,7 @@ def prove_merco2(sys: System) -> Proof:
     # (((φ→ψ) → ((F.→χ) → θ)) → ((φ→ψ) → θ))
     s3 = lb.ref(
         "s3",
-        "( ( ( φ → ψ ) → ( ( F. → χ ) → θ ) ) → ( ( φ → ψ ) → θ ) )",
+        "( ( ( φ → ψ ) → ( ( ⊥ → χ ) → θ ) ) → ( ( φ → ψ ) → θ ) )",
         s1,
         s2,
         ref="mpi",
@@ -1152,7 +1152,7 @@ def prove_merco2(sys: System) -> Proof:
     # (((φ→ψ) → θ) → (¬φ → θ))
     s4 = lb.ref(
         "s4",
-        "( ( ( φ → ψ ) → θ ) → ( -. φ → θ ) )",
+        "( ( ( φ → ψ ) → θ ) → ( ¬ φ → θ ) )",
         ref="jarl",
         note="jarl",
     )
@@ -1190,7 +1190,7 @@ def prove_merco2(sys: System) -> Proof:
     # (((φ→ψ) → ((F.→χ) → θ)) → ((θ → φ) → φ))
     s8 = lb.ref(
         "s8",
-        "( ( ( φ → ψ ) → ( ( F. → χ ) → θ ) ) → ( ( θ → φ ) → φ ) )",
+        "( ( ( φ → ψ ) → ( ( ⊥ → χ ) → θ ) ) → ( ( θ → φ ) → φ ) )",
         s3,
         s6,
         s7,
@@ -1202,7 +1202,7 @@ def prove_merco2(sys: System) -> Proof:
     # (((φ→ψ) → ((F.→χ) → θ)) → ((θ → φ) → (τ → φ)))
     s9 = lb.ref(
         "s9",
-        "( ( ( φ → ψ ) → ( ( F. → χ ) → θ ) ) → ( ( θ → φ ) → ( τ → φ ) ) )",
+        "( ( ( φ → ψ ) → ( ( ⊥ → χ ) → θ ) ) → ( ( θ → φ ) → ( τ → φ ) ) )",
         s8,
         ref="a1dd",
         note="a1dd",
@@ -1212,7 +1212,7 @@ def prove_merco2(sys: System) -> Proof:
     # (η → (((φ→ψ) → ((F.→χ) → θ)) → ((θ → φ) → (τ → φ))))
     s10 = lb.ref(
         "s10",
-        "( η → ( ( ( φ → ψ ) → ( ( F. → χ ) → θ ) ) → ( ( θ → φ ) → ( τ → φ ) ) ) )",
+        "( η → ( ( ( φ → ψ ) → ( ( ⊥ → χ ) → θ ) ) → ( ( θ → φ ) → ( τ → φ ) ) ) )",
         s9,
         ref="a1i",
         note="a1i",
@@ -1222,7 +1222,7 @@ def prove_merco2(sys: System) -> Proof:
     # (((φ→ψ) → ((F.→χ) → θ)) → ((θ → φ) → (τ → (η → φ))))
     res = lb.ref(
         "res",
-        "( ( ( φ → ψ ) → ( ( F. → χ ) → θ ) ) → ( ( θ → φ ) → ( τ → ( η → φ ) ) ) )",
+        "( ( ( φ → ψ ) → ( ( ⊥ → χ ) → θ ) ) → ( ( θ → φ ) → ( τ → ( η → φ ) ) ) )",
         s10,
         ref="com4l",
         note="com4l",
@@ -1238,8 +1238,8 @@ def prove_merco1lem1(sys: System) -> Proof:
     (Contributed by Anthony Hart, 17-Sep-2011.)
     """
     lb = ProofBuilder(sys, "merco1lem1")
-    s1 = lb.ref("s1", "( F. → χ )", ref="falim", note="falim")
-    res = lb.ref("res", "( φ → ( F. → χ ) )", s1, ref="a1i", note="a1i")
+    s1 = lb.ref("s1", "( ⊥ → χ )", ref="falim", note="falim")
+    res = lb.ref("res", "( φ → ( ⊥ → χ ) )", s1, ref="a1i", note="a1i")
     return lb.build(res)
 
 

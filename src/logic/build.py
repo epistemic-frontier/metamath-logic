@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Mapping
+from contextlib import nullcontext
 from dataclasses import dataclass
 
 from skfd.api_v2 import BuildContextV2
@@ -15,6 +16,7 @@ from skfd.proof import Proof
 from logic.predicate.hilbert import PredicateSystem
 from logic.predicate.hilbert._builtins import PredicateBuiltins
 from logic.predicate.hilbert._structures import variable_sort
+from logic.predicate.hilbert.axioms import PREDICATE_AXIOMS
 from logic.predicate.hilbert.theorems import SETMM_TO_PREDICATE_THEOREMS
 from logic.propositional.hilbert import System, _extend_names
 from logic.propositional.hilbert._structures import Imp, phi, psi
@@ -191,286 +193,74 @@ def build(ctx: BuildContextV2) -> None:
         mm.e(mm.sym.label("ax-gen.1"), tc=provable, expr=[ph])
         mm.a(mm.sym.label("ax-gen"), tc=provable, expr=[builtins_pred.forall, vx_wal, ph])
 
-    # ax-11: ∀ x ∀ y φ → ∀ y ∀ x φ
-    vy_ax11, wvy_ax11 = object_variable("vy.ax11")
+    # Reserve public variables in their historical $v order before compiling
+    # any predicate expressions (which intern their own schematic variables).
+    axiom_vars = {
+        name: mm.sym.var(name) for spec in PREDICATE_AXIOMS for _, name in spec.setvars
+    }
+    vx_weu = mm.sym.var("vx.weu")
+    vx_wmo = mm.sym.var("vx.wmo")
+    vx_wnf = mm.sym.var("vx.wnf")
+    vy_wsb = mm.sym.var("vy.wsb")
+    vx_wsb = mm.sym.var("vx.wsb")
+    vx_dfex = mm.sym.var("vx.dfex")
+    vx_dfnf = mm.sym.var("vx.dfnf")
+    vx_dfmo = mm.sym.var("vx.dfmo")
+    vy_dfmo = mm.sym.var("vy.dfmo")
+    vz_dfmo = mm.sym.var("vz.dfmo")
+    vx_dfeu = mm.sym.var("vx.dfeu")
+    vt_dfsb = mm.sym.var("vt.dfsb")
+    vx_dfsb = mm.sym.var("vx.dfsb")
+    vy_dfsb = mm.sym.var("vy.dfsb")
+    vz_dfsb = mm.sym.var("vz.dfsb")
 
-    ax_11_label = mm.sym.label("ax-11")
-    mm.a(
-        ax_11_label,
-        tc=provable,
-        expr=[
-            builtins.lp,
-            builtins_pred.forall,
-            vx_wal,
-            builtins_pred.forall,
-            vy_ax11,
-            ph,
-            builtins.imp,
-            builtins_pred.forall,
-            vy_ax11,
-            builtins_pred.forall,
-            vx_wal,
-            ph,
-            builtins.rp,
-        ],
-    )
+    predicate_compiled_axioms = predicate_system.compile_axioms()
+    symbols = mm.interner.symbol_table()
 
-    # ax-10: ¬ ∀ x φ → ∀ x ¬ ∀ x φ
-    ax_10_label = mm.sym.label("ax-10")
-    mm.a(
-        ax_10_label,
-        tc=provable,
-        expr=[
-            builtins.lp,
-            builtins.neg,
-            builtins_pred.forall,
-            vx_wal,
-            ph,
-            builtins.imp,
-            builtins_pred.forall,
-            vx_wal,
-            builtins.neg,
-            builtins_pred.forall,
-            vx_wal,
-            ph,
-            builtins.rp,
-        ],
-    )
+    def bind_setvar(var: SymbolId) -> SymbolId:
+        return mm.f(mm.sym.label(symbols[var].local_name), tc=setvar, var=var)
 
-    # ax-4: ∀ x ( φ → ψ ) → ( ∀ x φ → ∀ x ψ )
-    vx_ax4, wvx_ax4 = object_variable("vx.ax4")
+    # Only emission renames the template variables. Declare each floating
+    # hypothesis once, in first-use order, reusing wal's x where required.
+    axiom_floats = {vx_wal: wvx_wal}
+    for spec in PREDICATE_AXIOMS:
+        bindings = {"ph": ph, "ps": ps}
+        for name, floating in spec.setvars:
+            variable = axiom_vars[floating]
+            if variable not in axiom_floats:
+                axiom_floats[variable] = bind_setvar(variable)
+            bindings[name] = variable
+        statement = predicate_compiled_axioms[spec.label]
+        tokens = [
+            bindings[symbols[token].local_name] if symbols[token].kind == "Var" else token
+            for token in statement.tokens
+        ]
+        with mm.block() if spec.distinct else nullcontext():
+            for first, second in spec.distinct:
+                mm.d(bindings[first], bindings[second])
+            mm.a(mm.sym.label(spec.label), tc=provable, expr=tokens)
 
-    ax_4_label = mm.sym.label("ax-4")
-    mm.a(
-        ax_4_label,
-        tc=provable,
-        expr=[
-            builtins.lp,
-            builtins_pred.forall,
-            vx_ax4,
-            builtins.lp,
-            ph,
-            builtins.imp,
-            ps,
-            builtins.rp,
-            builtins.imp,
-            builtins.lp,
-            builtins_pred.forall,
-            vx_ax4,
-            ph,
-            builtins.imp,
-            builtins_pred.forall,
-            vx_ax4,
-            ps,
-            builtins.rp,
-            builtins.rp,
-        ],
-    )
-    # ax-5: φ → ∀ x φ
-    ax_5_label = mm.sym.label("ax-5")
-    with mm.block():
-        for left, right in _active_dv_pairs("ax-5", {"ph": ph, "x": vx_wal}):
-            mm.d(left, right)
-        mm.a(
-            ax_5_label,
-            tc=provable,
-            expr=[
-                builtins.lp,
-                ph,
-                builtins.imp,
-                builtins_pred.forall,
-                vx_wal,
-                ph,
-                builtins.rp,
-            ],
-        )
-
-    # ax-6: ¬ ∀ x ¬ x = y
-    vx_ax6, wvx_ax6 = object_variable("vx.ax6")
-    vy_ax6, wvy_ax6 = object_variable("vy.ax6")
-
-    ax_6_label = mm.sym.label("ax-6")
-    mm.a(
-        ax_6_label,
-        tc=provable,
-        expr=[
-            builtins.neg,
-            builtins_pred.forall,
-            vx_ax6,
-            builtins.neg,
-            vx_ax6,
-            builtins_pred.eq,
-            vy_ax6,
-        ],
-    )
-
-    # ax-12: x = y → ( ∀ y φ → ∀ x ( x = y → φ ) )
-    vx_ax12, wvx_ax12 = object_variable("vx.ax12")
-    vy_ax12, wvy_ax12 = object_variable("vy.ax12")
-
-    ax_12_label = mm.sym.label("ax-12")
-    mm.a(
-        ax_12_label,
-        tc=provable,
-        expr=[
-            builtins.lp,
-            vx_ax12,
-            builtins_pred.eq,
-            vy_ax12,
-            builtins.imp,
-            builtins.lp,
-            builtins_pred.forall,
-            vy_ax12,
-            ph,
-            builtins.imp,
-            builtins_pred.forall,
-            vx_ax12,
-            builtins.lp,
-            vx_ax12,
-            builtins_pred.eq,
-            vy_ax12,
-            builtins.imp,
-            ph,
-            builtins.rp,
-            builtins.rp,
-            builtins.rp,
-        ],
-    )
-
-    # ax-7: x = y → ( x = z → y = z )
-    vx_ax7, wvx_ax7 = object_variable("vx.ax7")
-    vy_ax7, wvy_ax7 = object_variable("vy.ax7")
-    vz_ax7, wvz_ax7 = object_variable("vz.ax7")
-
-    ax_7_label = mm.sym.label("ax-7")
-    mm.a(
-        ax_7_label,
-        tc=provable,
-        expr=[
-            builtins.lp,
-            vx_ax7,
-            builtins_pred.eq,
-            vy_ax7,
-            builtins.imp,
-            builtins.lp,
-            vx_ax7,
-            builtins_pred.eq,
-            vz_ax7,
-            builtins.imp,
-            vy_ax7,
-            builtins_pred.eq,
-            vz_ax7,
-            builtins.rp,
-            builtins.rp,
-        ],
-    )
-
-    # ax-8: x = y → ( x e. z → y e. z )
-    vx_ax8, wvx_ax8 = object_variable("vx.ax8")
-    vy_ax8, wvy_ax8 = object_variable("vy.ax8")
-    vz_ax8, wvz_ax8 = object_variable("vz.ax8")
-
-    ax_8_label = mm.sym.label("ax-8")
-    mm.a(
-        ax_8_label,
-        tc=provable,
-        expr=[
-            builtins.lp,
-            vx_ax8,
-            builtins_pred.eq,
-            vy_ax8,
-            builtins.imp,
-            builtins.lp,
-            vx_ax8,
-            builtins_pred.elem,
-            vz_ax8,
-            builtins.imp,
-            vy_ax8,
-            builtins_pred.elem,
-            vz_ax8,
-            builtins.rp,
-            builtins.rp,
-        ],
-    )
-
-    # ax-9: x = y → ( z e. x → z e. y )
-    vx_ax9, wvx_ax9 = object_variable("vx.ax9")
-    vy_ax9, wvy_ax9 = object_variable("vy.ax9")
-    vz_ax9, wvz_ax9 = object_variable("vz.ax9")
-
-    ax_9_label = mm.sym.label("ax-9")
-    mm.a(
-        ax_9_label,
-        tc=provable,
-        expr=[
-            builtins.lp,
-            vx_ax9,
-            builtins_pred.eq,
-            vy_ax9,
-            builtins.imp,
-            builtins.lp,
-            vz_ax9,
-            builtins_pred.elem,
-            vx_ax9,
-            builtins.imp,
-            vz_ax9,
-            builtins_pred.elem,
-            vy_ax9,
-            builtins.rp,
-            builtins.rp,
-        ],
-    )
-    # ax-13: ¬ x = y → ( y = z → ∀ x y = z )
-    vx_ax13, wvx_ax13 = object_variable("vx.ax13")
-    vy_ax13, wvy_ax13 = object_variable("vy.ax13")
-    vz_ax13, wvz_ax13 = object_variable("vz.ax13")
-
-    ax_13_label = mm.sym.label("ax-13")
-    mm.a(
-        ax_13_label,
-        tc=provable,
-        expr=[
-            builtins.lp,
-            builtins.neg,
-            vx_ax13,
-            builtins_pred.eq,
-            vy_ax13,
-            builtins.imp,
-            builtins.lp,
-            vy_ax13,
-            builtins_pred.eq,
-            vz_ax13,
-            builtins.imp,
-            builtins_pred.forall,
-            vx_ax13,
-            vy_ax13,
-            builtins_pred.eq,
-            vz_ax13,
-            builtins.rp,
-            builtins.rp,
-        ],
-    )
     # weu: there exists a unique (wff)
-    vx_weu, wvx_weu = object_variable("vx.weu")
+    wvx_weu = bind_setvar(vx_weu)
 
     weu_label = mm.sym.label("weu")
     mm.a(weu_label, tc=wff, expr=[builtins_pred.eu, vx_weu, ph])
 
     # wmo: there exists at most one (wff)
-    vx_wmo, wvx_wmo = object_variable("vx.wmo")
+    wvx_wmo = bind_setvar(vx_wmo)
 
     wmo_label = mm.sym.label("wmo")
     mm.a(wmo_label, tc=wff, expr=[builtins_pred.moeu, vx_wmo, ph])
 
     # wnf: not-free (wff)
-    vx_wnf, wvx_wnf = object_variable("vx.wnf")
+    wvx_wnf = bind_setvar(vx_wnf)
 
     wnf_label = mm.sym.label("wnf")
     mm.a(wnf_label, tc=wff, expr=[builtins_pred.nf, vx_wnf, ph])
 
     # wsb: proper substitution (wff)
-    vy_wsb, wvy_wsb = object_variable("vy.wsb")
-    vx_wsb, wvx_wsb = object_variable("vx.wsb")
+    wvy_wsb = bind_setvar(vy_wsb)
+    wvx_wsb = bind_setvar(vx_wsb)
 
     wsb_label = mm.sym.label("wsb")
     mm.a(
@@ -480,7 +270,7 @@ def build(ctx: BuildContextV2) -> None:
     )
 
     # df-ex: existential quantifier definition
-    vx_dfex, wvx_dfex = object_variable("vx.dfex")
+    wvx_dfex = bind_setvar(vx_dfex)
 
     df_ex_label = mm.sym.label("df-ex")
     mm.a(
@@ -502,7 +292,7 @@ def build(ctx: BuildContextV2) -> None:
     )
 
     # df-nf: not-free definition
-    vx_dfnf, wvx_dfnf = object_variable("vx.dfnf")
+    wvx_dfnf = bind_setvar(vx_dfnf)
 
     df_nf_label = mm.sym.label("df-nf")
     mm.a(
@@ -528,10 +318,10 @@ def build(ctx: BuildContextV2) -> None:
     )
 
     # df-mo: "exists at most one" definition
-    vx_dfmo, wvx_dfmo = object_variable("vx.dfmo")
+    wvx_dfmo = bind_setvar(vx_dfmo)
 
-    vy_dfmo, wvy_dfmo = object_variable("vy.dfmo")
-    vz_dfmo, wvz_dfmo = object_variable("vz.dfmo")
+    wvy_dfmo = bind_setvar(vy_dfmo)
+    wvz_dfmo = bind_setvar(vz_dfmo)
 
     df_mo_label = mm.sym.label("df-mo")
     df_mo_justification = (
@@ -592,7 +382,7 @@ def build(ctx: BuildContextV2) -> None:
         )
 
     # df-eu: "there exists a unique" definition
-    vx_dfeu, wvx_dfeu = object_variable("vx.dfeu")
+    wvx_dfeu = bind_setvar(vx_dfeu)
 
     df_eu_label = mm.sym.label("df-eu")
     mm.a(
@@ -618,10 +408,10 @@ def build(ctx: BuildContextV2) -> None:
     )
 
     # df-sb: proper substitution definition
-    vt_dfsb, wvt_dfsb = object_variable("vt.dfsb")
-    vx_dfsb, wvx_dfsb = object_variable("vx.dfsb")
-    vy_dfsb, wvy_dfsb = object_variable("vy.dfsb")
-    vz_dfsb, wvz_dfsb = object_variable("vz.dfsb")
+    wvt_dfsb = bind_setvar(vt_dfsb)
+    wvx_dfsb = bind_setvar(vx_dfsb)
+    wvy_dfsb = bind_setvar(vy_dfsb)
+    wvz_dfsb = bind_setvar(vz_dfsb)
 
     df_sb_label = mm.sym.label("df-sb")
     df_sb_expr = (
@@ -843,7 +633,6 @@ def build(ctx: BuildContextV2) -> None:
         floating_by_var=floating_by_var,
     )
 
-    predicate_compiled_axioms = predicate_system.compile_axioms()
     # wel is a wff syntax proof. The other registry entries prove |- statements.
     wel = SETMM_TO_PREDICATE_THEOREMS["wel"](predicate_system)
     predicate_foundations = {
@@ -929,7 +718,6 @@ def build(ctx: BuildContextV2) -> None:
             ),
         ),
         **{f"ax-{number}": compiled_axioms[f"ax-{number}"] for number in range(1, 4)},
-        **{f"ax-{number}": predicate_compiled_axioms[f"ax-{number}"] for number in range(4, 14)},
     }
     predicate_constructed: dict[str, Proof] = {}
     predicate_excluded: dict[str, str] = {}
@@ -1053,7 +841,7 @@ def build(ctx: BuildContextV2) -> None:
             # ProofScaffold 0.0.10 requests wcel for every bare membership.
             # Our authoring fragment has setvar operands, so use the derived wel.
             "wcel": mm.sym.label("wel"),
-            **{f"ax-{number}": mm.sym.label(f"ax-{number}") for number in range(4, 14)},
+            **{label: mm.sym.label(label) for label in predicate_compiled_axioms},
         },
         floating_by_var=predicate_floating_by_var,
         active_dv_pairs_by_label=predicate_active_dv,
@@ -1108,18 +896,9 @@ def build(ctx: BuildContextV2) -> None:
         "ax-1",
         "ax-2",
         "ax-3",
-        "ax-4",
         "ax-mp",
         "ax-gen",
-        "ax-5",
-        "ax-6",
-        "ax-10",
-        "ax-11",
-        "ax-12",
-        "ax-7",
-        "ax-8",
-        "ax-9",
-        "ax-13",
+        *predicate_compiled_axioms,
         "df-ex",
         "df-nf",
         "df-mo",
@@ -1145,10 +924,7 @@ def build(ctx: BuildContextV2) -> None:
         wvx_wmo,
         wvx_weu,
         wvx_wex,
-        wvx_wal,
-        wvx_ax6,
-        wvy_ax6,
-        wvx_ax4,
+        *axiom_floats.values(),
         wvx_wnf,
         wvx_dfex,
         wvx_dfnf,
@@ -1163,21 +939,6 @@ def build(ctx: BuildContextV2) -> None:
         wcel_cB,
         wceq_cA,
         wceq_cB,
-        wvy_ax11,
-        wvx_ax12,
-        wvy_ax12,
-        wvx_ax7,
-        wvy_ax7,
-        wvz_ax7,
-        wvx_ax8,
-        wvy_ax8,
-        wvz_ax8,
-        wvx_ax9,
-        wvy_ax9,
-        wvz_ax9,
-        wvx_ax13,
-        wvy_ax13,
-        wvz_ax13,
         wvy_wsb,
         wvx_wsb,
         wvt_dfsb,

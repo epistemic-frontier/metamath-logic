@@ -16,7 +16,7 @@ These are the rules we optimize everything else around:
 1. **Single build entrypoint**: packages expose `build(ctx)` only.
 2. **SymbolId-only across package boundaries**: cross-package interaction is `SymbolId` only, not raw string tokens.
 3. **ASCII canonical artifacts**: IR and emitted `.mm` are ASCII-only and deterministic.
-4. **Unicode is authoring-only**: Unicode may appear in authoring surfaces, but must enter the canonical world only through `NameResolver/Lexicon`, producing machine-readable mapping artifacts.
+4. **Unicode is authoring-only**. The parser's constructor registry resolves connective aliases. The name resolver canonicalizes variable names. See §7 for the mapping artifact.
 5. **Auto-$f by default**: authors do not hand-write repetitive `$v/$f`.
 
 ## 1. Layer Model (Where Things Belong)
@@ -169,10 +169,8 @@ Rule:
 
 - If a formula is “core API surface” (axioms, key definitions), prefer constructor-based Expr.
 - If a formula is “proof script glue” and readability improves, parser strings are acceptable.
-- Parser string style:
-  - Unicode authoring style (e.g. `φ`, `ψ`, `→`, `¬`, `∧`) is preferred for new examples and public-facing proof scripts.
-  - ASCII/set.mm shorthands such as `ph`, `ps`, `->`, and `-.` remain supported and are common in current migration code and tests.
-  - Emitted IR and `.mm` are always ASCII canonical after name resolution.
+- All new and modified repository-owned formula literals **MUST** use the canonical Unicode spellings in §7. This applies to `ProofBuilder.hyp`, `ref`, `raw` and direct `wff(...)` calls.
+- The parser continues to accept ASCII/set.mm input from clients and compatibility fixtures. IR and emitted `.mm` remain canonical ASCII.
 
 ### 4.2 Keep the symbol set minimal and explicit
 
@@ -242,17 +240,27 @@ See: [`logic/build.py`](src/logic/build.py)
 
 ### 7.1 What authors may write
 
-- Unicode variables and connectives are allowed in authoring surfaces.
-- Display choices should be ergonomic for humans.
+| Parser compatibility spellings | Required authoring spellings |
+| --- | --- |
+| `ph ps ch th ta et ze si rh mu la ka` | `φ ψ χ θ τ η ζ σ ρ μ λ κ` |
+| `-> -. /\ \/ <-> T. F.` | `→ ¬ ∧ ∨ ↔ ⊤ ⊥` |
+| `A. E. E! E* F/ e.` | `∀ ∃ ∃! ∃* Ⅎ ∈` |
+| `-/\ -\/ \/_` | `⊼ ⊽ ⊻` |
+
+Keep ordinary set variables, equality, substitutions, and constructors without Unicode aliases unchanged.
+Labels, step names, notes, Python identifiers and emission tokens are outside this rule.
+
+Run `python tools/check_notation.py` before committing. CI requires zero violations.
+Use `--fix` to rewrite simple single-line literals. Review adjacent strings and f-strings
+manually. The checker joins adjacent literals and checks static portions of dynamic
+formulas without executing code. Only a dedicated parser compatibility test may
+use `# notation: allow-ascii` on the line ending the formula argument.
 
 ### 7.2 What artifacts must contain
 
 - IR and `.mm` are ASCII canonical only.
-- Any Unicode used during authoring must be recorded via the `NameResolver` mapping artifact (`*.names.json`).
-
-Practical rule:
-
-- If you create any new Unicode alias, update the lexicon policy (toolchain-side), not ad-hoc in a proof script.
+- In `*.names.json`, `used` records mappings made by `NameResolver`, including Greek variable aliases. The `@symbol` registry resolves connective aliases before name resolution. A connective can appear in the lexicon's `display` table without a corresponding `used` entry.
+- Register new connective aliases through `@symbol` and variable aliases through the lexicon. Keep the checker and equivalence tests in sync.
 
 ## 8. Determinism Rules
 

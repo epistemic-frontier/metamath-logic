@@ -4,7 +4,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
-from skfd.authoring.dsl import DEFAULT_BUILDERS, CompileEnv, Expr, RequireRegistry
+from skfd.authoring.dsl import CompileEnv, Expr, RequireRegistry
 from skfd.authoring.formula import Wff
 from skfd.authoring.typing import HypothesisAny
 from skfd.core.symbols import SymbolInterner
@@ -14,6 +14,7 @@ from ._builtins import PredicateBuiltins
 from ._internal import _apply as _apply_impl
 from ._internal import _compile as _compile_impl
 from ._internal import _compile_axioms as _compile_axioms_impl
+from ._internal import _predicate_builders
 from .axioms import make_axioms
 
 
@@ -55,7 +56,7 @@ class PredicateSystem:
                 interner=self.interner,
                 names=self.names,
                 builtins=self.builtins,
-                ctor_builders=DEFAULT_BUILDERS.all(),
+                ctor_builders=_predicate_builders(self, registry, origin_module_id, origin_ref),
                 origin_module_id=origin_module_id,
                 origin_ref=origin_ref,
             ),

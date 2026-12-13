@@ -27,6 +27,9 @@ uv add metamath-logic
   proofs, all emitted into the verifier-checked build.
 - Propositional syntax/helpers beyond the foundation frame: `wa`, `wo`, `wb`,
   `wtru`, `wfal`, `mp`, `idi`, `a1ii`.
+- [Predicate sorts and scope](docs/PREDICATE_HILBERT_MODULES.md#predicate-sorts-and-scope).
+  In this checkout quantifiers take a `setvar` and a `wff`. Downstream units
+  import the typecode from logic and declare their own local variables.
 - A migration guide for the logic layer refactor.
 
 ## Migration guide
@@ -55,5 +58,6 @@ For a concise verification of the current checkout, run:
 uv run --no-sync skfd verify --level 1 metamath-logic
 ```
 
-Latest result: 2,681 declared proofs, 5,341 emitted proofs, and 0
-declared-but-unemitted; `mmverify`, `metamath`, and `knife` all pass.
+The current monolith contains 2,684 `$p` statements, including all 2,681
+registry entries. The driver's 5,341 emitted labels also count declarations
+and hypotheses. The local verification gate uses `mmverify`.

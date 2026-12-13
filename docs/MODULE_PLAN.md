@@ -11,10 +11,11 @@ The implementation is split into `logic.propositional.hilbert` and
 `logic.predicate.hilbert`. Their registries contain 1,779 and 902 proofs,
 respectively (2,681 total), and the complete registry is emitted.
 
-The source closure audit reports 2,681 unique `prove_*` identities, all in the
-registries, with 0 support-only and 0 uncovered. Latest verification reports
-2,681 declared, 5,341 emitted, and 0
-declared-but-unemitted proofs. `mmverify`, `metamath`, and `knife` pass.
+All 2,681 registered constructors have corresponding `$p` statements. The
+monolith has 2,684 proofs including `idi`, `a1ii` and `weq`. ProofScaffold
+0.0.10 counts 5,341 emitted labels when it includes hypotheses and axioms.
+The [predicate sort contract](PREDICATE_HILBERT_MODULES.md#predicate-sorts-and-scope)
+covers all 902 predicate entries, with `wel` now derived from `cv` and `wcel`.
 
 Propositional mathematical content is divided by connective among
 `implication.py`, `negation.py`, `equivalence.py`, `conjunction.py`,
@@ -31,10 +32,11 @@ logic/predicate/hilbert/
   _internal.py      # internal processing
   axioms.py         # public axiom schemas
   lemmas.py         # public proof constructors
+  definitions.py    # additional predicate proofs
   theorems.py       # public registry
 ```
 
-There is no predicate `system.py` or `definitions.py`. Axiom proof labels use
+The package facade exposes `PredicateSystem`. Axiom proof labels use
 canonical set.mm spelling `ax-1` through `ax-13`; names such as `A1` and `AX5`
 are only Python-safe Expr identifiers.
 

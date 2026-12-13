@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from skfd.authoring.formula import Wff
+from skfd.authoring.formula import Class, Formula, Sort, Wff
 from skfd.core.symbols import SymbolId, SymbolInterner
 
 from logic.propositional.hilbert._builtins import PropositionalBuiltins
@@ -37,7 +37,6 @@ class PredicateBuiltins:
     nf: SymbolId  # "F/"
     eq: SymbolId  # "="
     elem: SymbolId  # "e."
-    cv: SymbolId  # "cv"
     sb_lb: SymbolId  # "["
     sb_slash: SymbolId  # "/"
     sb_rb: SymbolId  # "]"
@@ -67,12 +66,6 @@ class PredicateBuiltins:
         )
         elem = interner.intern(
             origin_module_id=origin_module_id, local_name="e.", kind="Const", origin_ref=origin_ref
-        )
-        cv = interner.intern(
-            origin_module_id=origin_module_id,
-            local_name="class-of",
-            kind="Const",
-            origin_ref=origin_ref,
         )
         nf = interner.intern(
             origin_module_id=origin_module_id, local_name="F/", kind="Const", origin_ref=origin_ref
@@ -109,52 +102,52 @@ class PredicateBuiltins:
             nf=nf,
             eq=eq,
             elem=elem,
-            cv=cv,
             sb_lb=sb_lb,
             sb_slash=sb_slash,
             sb_rb=sb_rb,
         )
 
 
-def forall2(b: PredicateBuiltins, x: Wff, phi: Wff) -> Wff:
+def forall2(b: PredicateBuiltins, x: Formula[Sort], phi: Formula[Sort]) -> Wff:
     """Construct A. x φ."""
     return Wff("wff", (b.forall, *x.tokens, *phi.tokens))
 
 
-def exist(b: PredicateBuiltins, x: Wff, phi: Wff) -> Wff:
+def exist(b: PredicateBuiltins, x: Formula[Sort], phi: Formula[Sort]) -> Wff:
     """Construct E. x φ."""
     return Wff("wff", (b.exist, *x.tokens, *phi.tokens))
 
 
-def eu(b: PredicateBuiltins, x: Wff, phi: Wff) -> Wff:
+def eu(b: PredicateBuiltins, x: Formula[Sort], phi: Formula[Sort]) -> Wff:
     """Construct E! x φ."""
     return Wff("wff", (b.eu, *x.tokens, *phi.tokens))
 
 
-def moeu(b: PredicateBuiltins, x: Wff, phi: Wff) -> Wff:
+def moeu(b: PredicateBuiltins, x: Formula[Sort], phi: Formula[Sort]) -> Wff:
     """Construct E* x φ."""
     return Wff("wff", (b.moeu, *x.tokens, *phi.tokens))
 
 
-def eq(b: PredicateBuiltins, x: Wff, y: Wff) -> Wff:
+def eq(b: PredicateBuiltins, x: Formula[Sort], y: Formula[Sort]) -> Wff:
     return Wff("wff", (*x.tokens, b.eq, *y.tokens))
 
 
-def elem(b: PredicateBuiltins, x: Wff, z: Wff) -> Wff:
+def elem(b: PredicateBuiltins, x: Formula[Sort], z: Formula[Sort]) -> Wff:
     return Wff("wff", (*x.tokens, b.elem, *z.tokens))
 
 
-def cv(b: PredicateBuiltins, x: Wff) -> Wff:
+def cv(b: PredicateBuiltins, x: Formula[Sort]) -> Class:
     """Construct class expression from setvar x."""
-    return Wff("class", (b.cv, *x.tokens))
+    # cv is a syntax proof label, not an expression token.
+    return Class("class", x.tokens)
 
 
-def nf(b: PredicateBuiltins, x: Wff, phi: Wff) -> Wff:
+def nf(b: PredicateBuiltins, x: Formula[Sort], phi: Formula[Sort]) -> Wff:
     """Construct F/ x φ."""
     return Wff("wff", (b.nf, *x.tokens, *phi.tokens))
 
 
-def wsb(b: PredicateBuiltins, y: Wff, x: Wff, phi: Wff) -> Wff:
+def wsb(b: PredicateBuiltins, y: Formula[Sort], x: Formula[Sort], phi: Formula[Sort]) -> Wff:
     """Construct [ y / x ] φ."""
     return Wff("wff", (b.sb_lb, *y.tokens, b.sb_slash, *x.tokens, b.sb_rb, *phi.tokens))
 

@@ -7,12 +7,14 @@ from dataclasses import dataclass
 from skfd.api_v2 import BuildContextV2
 from skfd.authoring.emit import emit_axioms, emit_lowered_lemmas
 from skfd.authoring.formula import Wff
+from skfd.authoring.typing import CLS, SETVAR
 from skfd.builder_v2 import MMBuilderV2
 from skfd.core.symbols import SymbolId, SymbolInterner
 from skfd.proof import Proof
 
 from logic.predicate.hilbert import PredicateSystem
 from logic.predicate.hilbert._builtins import PredicateBuiltins
+from logic.predicate.hilbert._structures import variable_sort
 from logic.predicate.hilbert.theorems import SETMM_TO_PREDICATE_THEOREMS
 from logic.propositional.hilbert import System, _extend_names
 from logic.propositional.hilbert._structures import Imp, phi, psi
@@ -67,7 +69,9 @@ def build(ctx: BuildContextV2) -> None:
     coverage = getattr(ctx, "coverage", None)
     if coverage is not None:
         coverage.declare_registry("propositional-hilbert", SETMM_TO_HILBERT_LEMMAS)
-        coverage.declare_registry("predicate-hilbert", SETMM_TO_PREDICATE_THEOREMS)
+        coverage.declare_registry(
+            "predicate-hilbert", SETMM_TO_PREDICATE_THEOREMS, require_verified=True
+        )
 
     wff = prelude["wff"]
     provable = prelude["|-"]
@@ -132,77 +136,52 @@ def build(ctx: BuildContextV2) -> None:
     wif_label = mm.sym.label("wif")
     mm.a(wif_label, tc=wff, expr=[builtins.if_, ph, ps, ch])
 
-    # Predicate syntax: class variables + wcel
-    LOGIC_MODULE = "logic"
-    cA = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="cA", kind="Var", origin_ref=0
-    )
-    cB = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="cB", kind="Var", origin_ref=0
-    )
-    wcel_cA = mm.f(mm.sym.label("wcel.cA"), tc=wff, var=cA)
-    wcel_cB = mm.f(mm.sym.label("wcel.cB"), tc=wff, var=cB)
+    # Object-language sorts belong to logic. Keep the public axiom-local
+    # floating labels, including the order of the two slots in wsb.
+    setvar = mm.sym.const(SETVAR)
+    class_ = mm.sym.const(CLS)
+
+    def object_variable(name: str) -> tuple[SymbolId, SymbolId]:
+        var = mm.sym.var(name)
+        return var, mm.f(mm.sym.label(name), tc=setvar, var=var)
 
     builtins_pred = predicate_system.builtins
+    cA = mm.sym.var("cA")
+    cB = mm.sym.var("cB")
+    wcel_cA = mm.f(mm.sym.label("wcel.cA"), tc=class_, var=cA)
+    wcel_cB = mm.f(mm.sym.label("wcel.cB"), tc=class_, var=cB)
     wcel = mm.sym.label("wcel")
     mm.a(wcel, tc=wff, expr=[cA, builtins_pred.elem, cB])
 
-    # Equality: class variables + wceq
-    cA_eq = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="cA.wceq", kind="Var", origin_ref=0
-    )
-    cB_eq = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="cB.wceq", kind="Var", origin_ref=0
-    )
-    wceq_cA = mm.f(mm.sym.label("wceq.cA"), tc=wff, var=cA_eq)
-    wceq_cB = mm.f(mm.sym.label("wceq.cB"), tc=wff, var=cB_eq)
-
+    cA_eq = mm.sym.var("cA.wceq")
+    cB_eq = mm.sym.var("cB.wceq")
+    wceq_cA = mm.f(mm.sym.label("wceq.cA"), tc=class_, var=cA_eq)
+    wceq_cB = mm.f(mm.sym.label("wceq.cB"), tc=class_, var=cB_eq)
     wceq = mm.sym.label("wceq")
     mm.a(wceq, tc=wff, expr=[cA_eq, builtins_pred.eq, cB_eq])
 
-    # cv: promote a setvar to a class.  Unlike the formula constructors above,
-    # this syntax axiom has distinct Metamath typecodes and no expression token.
-    setvar = mm.sym.const("setvar")
-    class_ = mm.sym.const("class")
-    vx_cv = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vx.cv", kind="Var", origin_ref=0
-    )
-    wvx_cv = mm.f(mm.sym.label("vx.cv"), tc=setvar, var=vx_cv)
-
+    vx_cv, wvx_cv = object_variable("vx.cv")
     cv = mm.sym.label("cv")
     mm.a(cv, tc=class_, expr=[vx_cv])
 
-    # weq: wff x = y
-    vx_weq = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vx.weq", kind="Var", origin_ref=0
+    # cv changes the typecode without adding a token. Derive weq and wel
+    # from the class formation rules, with no new syntax axioms.
+    vx_weq, wvx_weq = object_variable("vx.weq")
+    vy_weq, wvy_weq = object_variable("vy.weq")
+    mm.p(
+        mm.sym.label("weq"),
+        tc=wff,
+        expr=[vx_weq, builtins_pred.eq, vy_weq],
+        proof=[wvx_weq, cv, wvy_weq, cv, wceq],
     )
-    wvx_weq = mm.f(mm.sym.label("vx.weq"), tc=wff, var=vx_weq)
-    vy_weq = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vy.weq", kind="Var", origin_ref=0
-    )
-    wvy_weq = mm.f(mm.sym.label("vy.weq"), tc=wff, var=vy_weq)
-
-    weq_label = mm.sym.label("weq")
-    mm.a(weq_label, tc=wff, expr=[vx_weq, builtins_pred.eq, vy_weq])
-
-    # wel: membership wff specialized from class membership to set variables.
-    wel_label = mm.sym.label("wel")
-    wel_statement = Wff("wff", (vx_weq, builtins_pred.elem, vy_weq))
-    mm.a(wel_label, tc=wff, expr=wel_statement.tokens)
 
     # wex: existential quantifier (wff)
-    vx_wex = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vx.wex", kind="Var", origin_ref=0
-    )
-    wvx_wex = mm.f(mm.sym.label("vx.wex"), tc=wff, var=vx_wex)
+    vx_wex, wvx_wex = object_variable("vx.wex")
 
     wex_label = mm.sym.label("wex")
     mm.a(wex_label, tc=wff, expr=[builtins_pred.exist, vx_wex, ph])
     # wal: universal quantifier (wff)
-    vx_wal = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vx.wal", kind="Var", origin_ref=0
-    )
-    wvx_wal = mm.f(mm.sym.label("vx.wal"), tc=wff, var=vx_wal)
+    vx_wal, wvx_wal = object_variable("vx.wal")
 
     wal_label = mm.sym.label("wal")
     mm.a(wal_label, tc=wff, expr=[builtins_pred.forall, vx_wal, ph])
@@ -213,10 +192,7 @@ def build(ctx: BuildContextV2) -> None:
         mm.a(mm.sym.label("ax-gen"), tc=provable, expr=[builtins_pred.forall, vx_wal, ph])
 
     # ax-11: ∀ x ∀ y φ → ∀ y ∀ x φ
-    vy_ax11 = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vy.ax11", kind="Var", origin_ref=0
-    )
-    wvy_ax11 = mm.f(mm.sym.label("vy.ax11"), tc=wff, var=vy_ax11)
+    vy_ax11, wvy_ax11 = object_variable("vy.ax11")
 
     ax_11_label = mm.sym.label("ax-11")
     mm.a(
@@ -262,10 +238,7 @@ def build(ctx: BuildContextV2) -> None:
     )
 
     # ax-4: ∀ x ( φ → ψ ) → ( ∀ x φ → ∀ x ψ )
-    vx_ax4 = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vx.ax4", kind="Var", origin_ref=0
-    )
-    wvx_ax4 = mm.f(mm.sym.label("vx.ax4"), tc=wff, var=vx_ax4)
+    vx_ax4, wvx_ax4 = object_variable("vx.ax4")
 
     ax_4_label = mm.sym.label("ax-4")
     mm.a(
@@ -313,14 +286,8 @@ def build(ctx: BuildContextV2) -> None:
         )
 
     # ax-6: ¬ ∀ x ¬ x = y
-    vx_ax6 = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vx.ax6", kind="Var", origin_ref=0
-    )
-    wvx_ax6 = mm.f(mm.sym.label("vx.ax6"), tc=wff, var=vx_ax6)
-    vy_ax6 = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vy.ax6", kind="Var", origin_ref=0
-    )
-    wvy_ax6 = mm.f(mm.sym.label("vy.ax6"), tc=wff, var=vy_ax6)
+    vx_ax6, wvx_ax6 = object_variable("vx.ax6")
+    vy_ax6, wvy_ax6 = object_variable("vy.ax6")
 
     ax_6_label = mm.sym.label("ax-6")
     mm.a(
@@ -338,14 +305,8 @@ def build(ctx: BuildContextV2) -> None:
     )
 
     # ax-12: x = y → ( ∀ y φ → ∀ x ( x = y → φ ) )
-    vx_ax12 = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vx.ax12", kind="Var", origin_ref=0
-    )
-    wvx_ax12 = mm.f(mm.sym.label("vx.ax12"), tc=wff, var=vx_ax12)
-    vy_ax12 = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vy.ax12", kind="Var", origin_ref=0
-    )
-    wvy_ax12 = mm.f(mm.sym.label("vy.ax12"), tc=wff, var=vy_ax12)
+    vx_ax12, wvx_ax12 = object_variable("vx.ax12")
+    vy_ax12, wvy_ax12 = object_variable("vy.ax12")
 
     ax_12_label = mm.sym.label("ax-12")
     mm.a(
@@ -377,18 +338,9 @@ def build(ctx: BuildContextV2) -> None:
     )
 
     # ax-7: x = y → ( x = z → y = z )
-    vx_ax7 = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vx.ax7", kind="Var", origin_ref=0
-    )
-    wvx_ax7 = mm.f(mm.sym.label("vx.ax7"), tc=wff, var=vx_ax7)
-    vy_ax7 = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vy.ax7", kind="Var", origin_ref=0
-    )
-    wvy_ax7 = mm.f(mm.sym.label("vy.ax7"), tc=wff, var=vy_ax7)
-    vz_ax7 = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vz.ax7", kind="Var", origin_ref=0
-    )
-    wvz_ax7 = mm.f(mm.sym.label("vz.ax7"), tc=wff, var=vz_ax7)
+    vx_ax7, wvx_ax7 = object_variable("vx.ax7")
+    vy_ax7, wvy_ax7 = object_variable("vy.ax7")
+    vz_ax7, wvz_ax7 = object_variable("vz.ax7")
 
     ax_7_label = mm.sym.label("ax-7")
     mm.a(
@@ -414,18 +366,9 @@ def build(ctx: BuildContextV2) -> None:
     )
 
     # ax-8: x = y → ( x e. z → y e. z )
-    vx_ax8 = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vx.ax8", kind="Var", origin_ref=0
-    )
-    wvx_ax8 = mm.f(mm.sym.label("vx.ax8"), tc=wff, var=vx_ax8)
-    vy_ax8 = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vy.ax8", kind="Var", origin_ref=0
-    )
-    wvy_ax8 = mm.f(mm.sym.label("vy.ax8"), tc=wff, var=vy_ax8)
-    vz_ax8 = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vz.ax8", kind="Var", origin_ref=0
-    )
-    wvz_ax8 = mm.f(mm.sym.label("vz.ax8"), tc=wff, var=vz_ax8)
+    vx_ax8, wvx_ax8 = object_variable("vx.ax8")
+    vy_ax8, wvy_ax8 = object_variable("vy.ax8")
+    vz_ax8, wvz_ax8 = object_variable("vz.ax8")
 
     ax_8_label = mm.sym.label("ax-8")
     mm.a(
@@ -451,18 +394,9 @@ def build(ctx: BuildContextV2) -> None:
     )
 
     # ax-9: x = y → ( z e. x → z e. y )
-    vx_ax9 = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vx.ax9", kind="Var", origin_ref=0
-    )
-    wvx_ax9 = mm.f(mm.sym.label("vx.ax9"), tc=wff, var=vx_ax9)
-    vy_ax9 = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vy.ax9", kind="Var", origin_ref=0
-    )
-    wvy_ax9 = mm.f(mm.sym.label("vy.ax9"), tc=wff, var=vy_ax9)
-    vz_ax9 = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vz.ax9", kind="Var", origin_ref=0
-    )
-    wvz_ax9 = mm.f(mm.sym.label("vz.ax9"), tc=wff, var=vz_ax9)
+    vx_ax9, wvx_ax9 = object_variable("vx.ax9")
+    vy_ax9, wvy_ax9 = object_variable("vy.ax9")
+    vz_ax9, wvz_ax9 = object_variable("vz.ax9")
 
     ax_9_label = mm.sym.label("ax-9")
     mm.a(
@@ -487,18 +421,9 @@ def build(ctx: BuildContextV2) -> None:
         ],
     )
     # ax-13: ¬ x = y → ( y = z → ∀ x y = z )
-    vx_ax13 = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vx.ax13", kind="Var", origin_ref=0
-    )
-    wvx_ax13 = mm.f(mm.sym.label("vx.ax13"), tc=wff, var=vx_ax13)
-    vy_ax13 = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vy.ax13", kind="Var", origin_ref=0
-    )
-    wvy_ax13 = mm.f(mm.sym.label("vy.ax13"), tc=wff, var=vy_ax13)
-    vz_ax13 = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vz.ax13", kind="Var", origin_ref=0
-    )
-    wvz_ax13 = mm.f(mm.sym.label("vz.ax13"), tc=wff, var=vz_ax13)
+    vx_ax13, wvx_ax13 = object_variable("vx.ax13")
+    vy_ax13, wvy_ax13 = object_variable("vy.ax13")
+    vz_ax13, wvz_ax13 = object_variable("vz.ax13")
 
     ax_13_label = mm.sym.label("ax-13")
     mm.a(
@@ -526,41 +451,26 @@ def build(ctx: BuildContextV2) -> None:
         ],
     )
     # weu: there exists a unique (wff)
-    vx_weu = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vx.weu", kind="Var", origin_ref=0
-    )
-    wvx_weu = mm.f(mm.sym.label("vx.weu"), tc=wff, var=vx_weu)
+    vx_weu, wvx_weu = object_variable("vx.weu")
 
     weu_label = mm.sym.label("weu")
     mm.a(weu_label, tc=wff, expr=[builtins_pred.eu, vx_weu, ph])
 
     # wmo: there exists at most one (wff)
-    vx_wmo = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vx.wmo", kind="Var", origin_ref=0
-    )
-    wvx_wmo = mm.f(mm.sym.label("vx.wmo"), tc=wff, var=vx_wmo)
+    vx_wmo, wvx_wmo = object_variable("vx.wmo")
 
     wmo_label = mm.sym.label("wmo")
     mm.a(wmo_label, tc=wff, expr=[builtins_pred.moeu, vx_wmo, ph])
 
     # wnf: not-free (wff)
-    vx_wnf = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vx.wnf", kind="Var", origin_ref=0
-    )
-    wvx_wnf = mm.f(mm.sym.label("vx.wnf"), tc=wff, var=vx_wnf)
+    vx_wnf, wvx_wnf = object_variable("vx.wnf")
 
     wnf_label = mm.sym.label("wnf")
     mm.a(wnf_label, tc=wff, expr=[builtins_pred.nf, vx_wnf, ph])
 
     # wsb: proper substitution (wff)
-    vy_wsb = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vy.wsb", kind="Var", origin_ref=0
-    )
-    wvy_wsb = mm.f(mm.sym.label("vy.wsb"), tc=wff, var=vy_wsb)
-    vx_wsb = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vx.wsb", kind="Var", origin_ref=0
-    )
-    wvx_wsb = mm.f(mm.sym.label("vx.wsb"), tc=wff, var=vx_wsb)
+    vy_wsb, wvy_wsb = object_variable("vy.wsb")
+    vx_wsb, wvx_wsb = object_variable("vx.wsb")
 
     wsb_label = mm.sym.label("wsb")
     mm.a(
@@ -570,10 +480,7 @@ def build(ctx: BuildContextV2) -> None:
     )
 
     # df-ex: existential quantifier definition
-    vx_dfex = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vx.dfex", kind="Var", origin_ref=0
-    )
-    wvx_dfex = mm.f(mm.sym.label("vx.dfex"), tc=wff, var=vx_dfex)
+    vx_dfex, wvx_dfex = object_variable("vx.dfex")
 
     df_ex_label = mm.sym.label("df-ex")
     mm.a(
@@ -595,10 +502,7 @@ def build(ctx: BuildContextV2) -> None:
     )
 
     # df-nf: not-free definition
-    vx_dfnf = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vx.dfnf", kind="Var", origin_ref=0
-    )
-    wvx_dfnf = mm.f(mm.sym.label("vx.dfnf"), tc=wff, var=vx_dfnf)
+    vx_dfnf, wvx_dfnf = object_variable("vx.dfnf")
 
     df_nf_label = mm.sym.label("df-nf")
     mm.a(
@@ -624,19 +528,10 @@ def build(ctx: BuildContextV2) -> None:
     )
 
     # df-mo: "exists at most one" definition
-    vx_dfmo = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vx.dfmo", kind="Var", origin_ref=0
-    )
-    wvx_dfmo = mm.f(mm.sym.label("vx.dfmo"), tc=wff, var=vx_dfmo)
+    vx_dfmo, wvx_dfmo = object_variable("vx.dfmo")
 
-    vy_dfmo = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vy.dfmo", kind="Var", origin_ref=0
-    )
-    wvy_dfmo = mm.f(mm.sym.label("vy.dfmo"), tc=wff, var=vy_dfmo)
-    vz_dfmo = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vz.dfmo", kind="Var", origin_ref=0
-    )
-    wvz_dfmo = mm.f(mm.sym.label("vz.dfmo"), tc=wff, var=vz_dfmo)
+    vy_dfmo, wvy_dfmo = object_variable("vy.dfmo")
+    vz_dfmo, wvz_dfmo = object_variable("vz.dfmo")
 
     df_mo_label = mm.sym.label("df-mo")
     df_mo_justification = (
@@ -697,10 +592,7 @@ def build(ctx: BuildContextV2) -> None:
         )
 
     # df-eu: "there exists a unique" definition
-    vx_dfeu = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vx.dfeu", kind="Var", origin_ref=0
-    )
-    wvx_dfeu = mm.f(mm.sym.label("vx.dfeu"), tc=wff, var=vx_dfeu)
+    vx_dfeu, wvx_dfeu = object_variable("vx.dfeu")
 
     df_eu_label = mm.sym.label("df-eu")
     mm.a(
@@ -726,22 +618,10 @@ def build(ctx: BuildContextV2) -> None:
     )
 
     # df-sb: proper substitution definition
-    vt_dfsb = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vt.dfsb", kind="Var", origin_ref=0
-    )
-    wvt_dfsb = mm.f(mm.sym.label("vt.dfsb"), tc=wff, var=vt_dfsb)
-    vx_dfsb = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vx.dfsb", kind="Var", origin_ref=0
-    )
-    wvx_dfsb = mm.f(mm.sym.label("vx.dfsb"), tc=wff, var=vx_dfsb)
-    vy_dfsb = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vy.dfsb", kind="Var", origin_ref=0
-    )
-    wvy_dfsb = mm.f(mm.sym.label("vy.dfsb"), tc=wff, var=vy_dfsb)
-    vz_dfsb = mm.interner.intern(
-        origin_module_id=LOGIC_MODULE, local_name="vz.dfsb", kind="Var", origin_ref=0
-    )
-    wvz_dfsb = mm.f(mm.sym.label("vz.dfsb"), tc=wff, var=vz_dfsb)
+    vt_dfsb, wvt_dfsb = object_variable("vt.dfsb")
+    vx_dfsb, wvx_dfsb = object_variable("vx.dfsb")
+    vy_dfsb, wvy_dfsb = object_variable("vy.dfsb")
+    vz_dfsb, wvz_dfsb = object_variable("vz.dfsb")
 
     df_sb_label = mm.sym.label("df-sb")
     df_sb_expr = (
@@ -964,9 +844,11 @@ def build(ctx: BuildContextV2) -> None:
     )
 
     predicate_compiled_axioms = predicate_system.compile_axioms()
+    # wel is a wff syntax proof. The other registry entries prove |- statements.
+    wel = SETMM_TO_PREDICATE_THEOREMS["wel"](predicate_system)
     predicate_foundations = {
         "ax-gen": Wff("wff", (builtins_pred.forall, vx_wal, ph)),
-        "wel": wel_statement,
+        "wel": wel.statement,
         "df-sb": Wff("wff", df_sb_expr),
         "df-ex": Wff(
             "wff",
@@ -1086,7 +968,7 @@ def build(ctx: BuildContextV2) -> None:
         )
 
     predicate_floating_by_var: dict[SymbolId, SymbolId] = {}
-    predicate_vars: set[SymbolId] = set()
+    predicate_vars = set(mm.auto.vars_in(wel.statement.tokens))
     for proof in predicate_constructed.values():
         for step in proof.steps:
             predicate_vars.update(mm.auto.vars_in(step.wff.tokens))
@@ -1118,7 +1000,7 @@ def build(ctx: BuildContextV2) -> None:
         local_name = mm.interner.symbol_table()[var].local_name
         predicate_floating_by_var[var] = mm.f(
             mm.sym.label(f"predicate.w{local_name}"),
-            tc=wff,
+            tc=setvar if variable_sort(local_name) == SETVAR else wff,
             var=var,
         )
     predicate_vars_by_name = {
@@ -1129,6 +1011,21 @@ def build(ctx: BuildContextV2) -> None:
         for label in predicate_constructed
         if label in ACTIVE_DV_PAIRS
     }
+
+    left, right = predicate_vars_by_name["x"], predicate_vars_by_name["y"]
+    if (
+        wel.statement.tokens != (left, builtins_pred.elem, right)
+        or len(wel.steps) != 1
+        or wel.steps[0].ref != "wcel"
+        or wel.steps[0].args
+    ):
+        raise ValueError("wel must apply wcel to two set variables promoted with cv")
+    mm.p(
+        mm.sym.label("wel"),
+        tc=wff,
+        expr=wel.statement.tokens,
+        proof=[predicate_floating_by_var[left], cv, predicate_floating_by_var[right], cv, wcel],
+    )
 
     predicate_provider = _PredicateEmissionProvider(
         interner=mm.interner,
@@ -1153,6 +1050,9 @@ def build(ctx: BuildContextV2) -> None:
             "ax-1": ax_1,
             "ax-2": ax_2,
             "ax-3": ax_3,
+            # ProofScaffold 0.0.10 requests wcel for every bare membership.
+            # Our authoring fragment has setvar operands, so use the derived wel.
+            "wcel": mm.sym.label("wel"),
             **{f"ax-{number}": mm.sym.label(f"ax-{number}") for number in range(4, 14)},
         },
         floating_by_var=predicate_floating_by_var,
@@ -1228,6 +1128,20 @@ def build(ctx: BuildContextV2) -> None:
         *sorted(constructed.keys()),
     ]
     mm.export(
+        # Downstream units share typecodes and syntax. They declare their
+        # own floating hypotheses inside their own Metamath scopes.
+        setvar,
+        class_,
+        builtins_pred.forall,
+        builtins_pred.exist,
+        builtins_pred.eu,
+        builtins_pred.moeu,
+        builtins_pred.nf,
+        builtins_pred.sb_lb,
+        builtins_pred.sb_slash,
+        builtins_pred.sb_rb,
+        builtins_pred.eq,
+        builtins_pred.elem,
         wvx_wmo,
         wvx_weu,
         wvx_wex,

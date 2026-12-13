@@ -15,7 +15,7 @@ from ._internal import _apply as _apply_impl
 from ._internal import _compile as _compile_impl
 from ._internal import _compile_axioms as _compile_axioms_impl
 from ._internal import _predicate_builders
-from .axioms import make_axioms
+from .axioms import PREDICATE_AXIOMS, make_axioms
 
 
 @dataclass(frozen=True)
@@ -75,7 +75,7 @@ class PredicateSystem:
 
 # Predicate axiom labels are canonical set.mm labels throughout the system.
 SETMM_TO_PREDICATE_AXIOMS: Mapping[str, str] = {
-    f"ax-{number}": f"ax-{number}" for number in range(4, 14)
+    spec.label: spec.label for spec in PREDICATE_AXIOMS
 }
 
 

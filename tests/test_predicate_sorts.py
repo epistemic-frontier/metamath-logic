@@ -4,9 +4,11 @@ from __future__ import annotations
 
 from io import StringIO
 from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 from skfd.authoring.dsl import DEFAULT_REQUIRE, Constructor, compile_wff
+from skfd.authoring.emit import emit_lowered_lemmas
 from skfd.authoring.parsing import wff
 from skfd.authoring.typing import CLS, SETVAR, WFF, PreludeTypingError
 from skfd.core.symbols import SymbolInterner
@@ -15,7 +17,7 @@ from skfd.proof import ProofBuilder
 from skfd.verifier import mmverify
 
 import logic.build as logic
-from logic.predicate.hilbert import PredicateSystem, make
+from logic.predicate.hilbert import SETMM_TO_PREDICATE_AXIOMS, PredicateSystem, make
 from logic.predicate.hilbert._structures import (
     All,
     Cv,
@@ -101,6 +103,61 @@ def test_entire_predicate_registry_compiles(system: PredicateSystem) -> None:
         proof = constructor(system)
         assert proof.name == label
         assert proof.statement.sort == WFF
+
+
+def test_predicate_axiom_templates_match_emitted_frames(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Include even the axioms not referenced by this small proof closure.
+    monkeypatch.setattr(logic, "SETMM_TO_HILBERT_LEMMAS", {})
+    monkeypatch.setattr(
+        logic, "SETMM_TO_PREDICATE_THEOREMS", {"wel": SETMM_TO_PREDICATE_THEOREMS["wel"]}
+    )
+    runner = DriverRunner(Path(logic.__file__).resolve().parents[1], tmp_path)
+    with (
+        patch.object(
+            PredicateSystem,
+            "compile_axioms",
+            autospec=True,
+            side_effect=PredicateSystem.compile_axioms,
+        ) as compile_schemas,
+        patch.object(logic, "emit_lowered_lemmas", wraps=emit_lowered_lemmas) as lower,
+    ):
+        runner.execute_all()
+    compile_schemas.assert_called_once()
+    (provider,) = [
+        call.args[1]
+        for call in lower.call_args_list
+        if isinstance(call.args[1], logic._PredicateEmissionProvider)
+    ]
+    templates = provider.compile_axioms()
+    symbols = provider.interner.symbol_table()
+    runner.verify_package("metamath-logic", conformance_level=1)
+    exports = runner.exports_by_pkg["metamath-logic"]
+    db = mmverify.MM()
+    db.read(mmverify.toks(StringIO((tmp_path / "metamath-logic_full.mm").read_text("ascii"))))
+
+    assert set(SETMM_TO_PREDICATE_AXIOMS) == {f"ax-{n}" for n in range(4, 14)}
+    for label in SETMM_TO_PREDICATE_AXIOMS:
+        assert label in exports
+        kind, (distinct, floating, essential, conclusion) = db.labels[label]
+        assert kind == "$a" and not essential
+        template = [symbols[token].local_name for token in templates[label].tokens]
+        # Freeze the historical public bindings independently of the emitter.
+        bindings = {
+            name: "vx.wal"
+            if name == "x" and label in {"ax-5", "ax-10", "ax-11"}
+            else f"v{name}.{label.replace('-', '')}"
+            for name in ("x", "y", "z")
+            if name in template
+        }
+        assert set(bindings.values()) <= exports.keys()
+        assert conclusion == ["|-", *(bindings.get(name, name) for name in template)], label
+        assert list(floating) == [
+            *((WFF, name) for name in ("ph", "ps") if name in template),
+            *((SETVAR, name) for name in bindings.values()),
+        ], label
+        assert distinct == ({("ph", "vx.wal")} if label == "ax-5" else set()), label
 
 
 def test_emitted_frames_and_substitutions(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

@@ -37,16 +37,20 @@ if TYPE_CHECKING:
 def _apply_constructor(
     registry: RequireRegistry,
     setvars: frozenset[SymbolId],
-    op: str,
+    key: Constructor | str,
     builder: BuilderFn,
     builtins: PredicateBuiltins,
     args: Sequence[Formula[Sort]],
 ) -> Formula[Sort]:
-    # The pinned DSL lowers all bare variables to wff atoms. Recover the sort
-    # from the declaration, never from the position in which the atom occurs.
-    spec = registry.spec_for(Constructor(op, len(args)))
+    # Older builder registries expose names. Preserve exact constructor keys
+    # when available, including the arity used to select the builder.
+    ctor = Constructor(key, len(args)) if isinstance(key, str) else key
+    op = ctor.name
+    spec = registry.spec_for(ctor)
     if spec is None:
         raise PreludeTypingError(f"undeclared constructor {op!r}/{len(args)}")
+    # The pinned DSL lowers all bare variables to wff atoms. Recover the sort
+    # from the declaration, never from the position in which the atom occurs.
     checked = []
     for i, (arg, expected) in enumerate(zip(args, spec.sig.in_sorts, strict=True), 1):
         if arg.sort == WFF and len(arg.tokens) == 1 and arg.tokens[0] in setvars:
@@ -65,7 +69,7 @@ def _predicate_builders(
     registry: RequireRegistry,
     origin_module_id: str,
     origin_ref: Any,
-) -> dict[str, BuilderFn]:
+) -> dict[Constructor | str, BuilderFn]:
     """Check constructor calls in this environment only, including direct DSL calls."""
     setvars = frozenset(
         system.interner.intern(

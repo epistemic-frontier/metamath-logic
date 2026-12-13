@@ -39,3 +39,7 @@ jobs:
 
       - name: Verify (skfd)
         run: uv run --frozen skfd verify --level 1 metamath-logic
+
+      - name: Replay the locked build and check downstream hypothesis scope
+        if: matrix.python-version == '3.12'
+        run: bash tools/check_mmverify.sh

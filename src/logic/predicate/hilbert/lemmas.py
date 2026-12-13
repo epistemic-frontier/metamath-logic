@@ -15593,8 +15593,8 @@ def prove_wel(sys: System) -> Proof:
     (Contributed by NM, 24-Jan-1993.)
     """
     lb = ProofBuilder(sys, "wel")
-    s1 = lb.ref("s1", "cv x", ref="cv", note="cv")
-    res = lb.ref("res", "cv x e. y", s1, ref="wcel", note="wcel")
+    # Both cv applications are syntax proofs, not provability hypotheses.
+    res = lb.ref("res", "cv x ∈ cv y", ref="wcel", note="cv, cv, wcel")
     return lb.build(res)
 
 

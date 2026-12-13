@@ -60,8 +60,10 @@ module plans.
 
 - `wal`, `cv`, and `wceq` are predicate/equality-owned even though set.mm
   introduces them before the main predicate section.
-- Predicate syntax must eventually distinguish `setvar`, `class`, and `wff`.
-  Do not encode long-term predicate semantics as generic `WFF` placeholders.
+- Predicate syntax distinguishes `setvar`, `class`, and `wff`. Check both
+  constructor input sorts and emitted `$f` hypotheses. A binder requires a
+  declared set variable. Keep the invalid substitutions in
+  [the regression tests](../tests/test_predicate_sorts.py).
 - `$d` side conditions must be represented before migrating proofs that rely on
   distinct-variable constraints.
 - `df-tru` may use a short-term propositional abstraction for `T.`, but the
@@ -101,8 +103,9 @@ release artifact. Before a release, regenerate it once with
 `uv run --no-sync python tools/generate_lemma_catalogue.py` and validate the
 checked-in result with the same command plus `--check`.
 
-The current gate is expected to report 2,681 declared, 5,341 emitted, and 0
-declared-but-unemitted proofs.
+The current gate reports 2,681 declared proofs, 5,341 emitted labels and 0
+missing declarations. Confirm proof status by checking the actual `$p`
+statements. A matching axiom label alone also satisfies the driver's label check.
 
 ## Counting and Roadmap Guardrails
 

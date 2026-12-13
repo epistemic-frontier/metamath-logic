@@ -1,51 +1,55 @@
-# Propositional Hilbert Module Map
+# Propositional Hilbert modules
 
-This document records the implemented module boundaries for propositional
-material from `set.mm` in `logic.propositional.hilbert`.
+[Module map](MODULE_PLAN.md) · [Authoring guide](../AUTHORING_STYLE_GUIDE.md) · [Catalogue](../LEMMA_CATALOGUE.md)
 
-Engineering guardrails for applying this plan live in
-`docs/ENGINEERING_GUARDRAILS.md`.
+The [`System` facade](../src/logic/propositional/hilbert/__init__.py) compiles
+expressions and checks rule applications. The prelude provides `wn` and `wi`.
+Logic supplies the remaining connective syntax, the
+[axiom and definition schemas](../src/logic/propositional/hilbert/axioms.py)
+and the emitted `ax-mp` rule. `ProofBuilder.mp` checks an application of that
+rule during authoring.
 
-The current package is still Hilbert-based. The alternative axiomatization
-sections are therefore represented as derivability results inside the Hilbert
-environment, not as independent proof kernels.
+## Finding a proof
 
-| set.mm section | set.mm range | Target module |
-| --- | ---: | --- |
-| Biconditional calculus | 2412-4049 | `logic.propositional.hilbert.equivalence` |
-| Conjunction calculus | 4050-7377 | `logic.propositional.hilbert.conjunction` |
-| True and false constants | 12175-12503 | `logic.propositional.hilbert.constants` |
-| Truth tables | 12504-12795 | `logic.propositional.hilbert.truth_tables` |
-| Half and full adders | 12796-13043 | `logic.propositional.hilbert.adder` |
-| Other axiomatizations | 13044-14487 | `logic.propositional.hilbert.axiomatizations` |
-| Stoic logic | 14488-14760 | `logic.propositional.hilbert.stoic` |
+Use [`SETMM_TO_HILBERT_LEMMAS`](../src/logic/propositional/hilbert/theorems.py)
+for lookup by label. The [catalogue](../LEMMA_CATALOGUE.md) links to the exact
+function, even when older proofs live outside the expected section.
 
-## Registry Pattern
+| Topic | Examples | Where to look |
+| --- | --- | --- |
+| Implication and inference | `a1i`, `syl`, `id` | [implication.py](../src/logic/propositional/hilbert/implication.py) |
+| Negation and contraposition | `mto`, `pm2.18i` | [negation.py](../src/logic/propositional/hilbert/negation.py) |
+| Biconditionals | `biimpi` | [equivalence.py](../src/logic/propositional/hilbert/equivalence.py) |
+| Conjunction | `simpl` | [conjunction.py](../src/logic/propositional/hilbert/conjunction.py) |
+| Disjunction | `orc` | [disjunction.py](../src/logic/propositional/hilbert/disjunction.py) |
+| Constants and truth tables | `truimtru` | [constants.py](../src/logic/propositional/hilbert/constants.py) |
+| Half and full adders | `cad1` | [adder.py](../src/logic/propositional/hilbert/adder.py) |
+| Alternative axiomatizations | `nic-dfneg` | [axiomatizations/nicod.py](../src/logic/propositional/hilbert/axiomatizations/nicod.py) |
+| Stoic logic | `stoic1a`, `stoic3` | [stoic.py](../src/logic/propositional/hilbert/stoic.py) |
 
-Category modules own proof constructors. `lemmas.py` re-exports those
-constructors, and `theorems.py` explicitly maps every canonical set.mm label to
-its constructor. Category modules do not define per-module registries.
+[syllogism.py](../src/logic/propositional/hilbert/syllogism.py) holds legacy
+proofs. Place new `syl` variants with implication. The
+[truth_tables.py](../src/logic/propositional/hilbert/truth_tables.py) placeholder
+has an empty map. Alternative axiomatizations are proved within the same
+Hilbert system.
 
-```python
-from .lemmas import prove_df_fal, prove_df_tru
+## Adding a theorem
 
-SETMM_TO_HILBERT_LEMMAS = {
-    "df-tru": prove_df_tru,
-    "df-fal": prove_df_fal,
-}
-```
+1. Put one `prove_*` constructor in the module for the statement's `set.mm`
+   section. Keep related inference and deduction forms together. Use
+   `ref="label"` for dependencies across modules.
+2. Add the label to that module's `MIGRATION_THEOREMS` where available.
+   [theorems.py](../src/logic/propositional/hilbert/theorems.py) combines the
+   legacy mapping, `ADDER_MIGRATIONS` and the imported category maps. If a new
+   category needs a map, include it in the merge and keep duplicate detection.
+3. Leave [lemmas.py](../src/logic/propositional/hilbert/lemmas.py) as a
+   compatibility import path. Check that the label resolves, the proof's
+   name matches, and the [database audit](ENGINEERING_GUARDRAILS.md#audit-the-proof-labels)
+   finds its `$p`.
 
-## Current status
+## The truth constant
 
-The propositional registry contains 1,779 proofs and every row is emitted.
-Connective lowering and the late modules are integrated; there are no
-registered-only propositional proofs. `dfifp4` is registered and emitted, and
-the canonical `mto` replaces the former duplicate package-local
-`prove_modus_tollens`.
-
-## Boundary Notes
-
-`df-tru` in set.mm uses temporary predicate/equality syntax (`wal`, `cv`,
-`wceq`). The short-term propositional package should keep `T.` and `F.` as
-nullary propositional constructors. A later fidelity layer can connect this to
-`logic.predicate` once predicate/equality migration is mature.
+The propositional schema for `df-tru` uses `⊤ ↔ ( φ → φ )`. The upstream
+snapshot substitutes a particular quantified equality for `φ`. Logic keeps
+`⊤` and `⊥` nullary, so propositional proofs can run without object variables.
+See the [snapshot comparison](LOGIC_MIGRATION_GUIDE.md#differences-from-the-snapshot).

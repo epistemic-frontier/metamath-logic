@@ -1,134 +1,94 @@
-# Engineering Guardrails for set.mm Migration
+# Verifying and maintaining metamath-logic
 
-These guardrails keep the `metamath-logic` migration incremental, verifiable,
-and safe to review. They apply to the propositional and predicate Hilbert
-module plans.
+[Build commands](../README.md#verification) · [Authoring guide](../AUTHORING_STYLE_GUIDE.md) · [Module map](MODULE_PLAN.md)
 
-## Source of Truth
+## Pick the check that matches the change
 
-- `set.mm/set.mm` labels are the canonical external labels.
-- Module maps document ownership only; they do not imply a theorem is migrated.
-- A theorem counts as migrated only when its constructor is registered and the
-  build emits it into a verifier-checked artifact.
-- A syntax/axiom/definition counts as migrated only when `build(ctx)` emits the
-  matching Metamath assertion with the set.mm label or an explicitly documented
-  package-local label.
+Start with `uv sync --locked --dev --python 3.12` at the repository root.
+Run the [full CI sequence](../README.md#verification) before submitting a
+proof or builder change. Use the focused checks below while iterating.
 
-## Package Boundaries
+| Change | Focused check | What it catches |
+| --- | --- | --- |
+| Formula spelling | `uv run --frozen python tools/check_notation.py` and [test_notation.py](../tests/test_notation.py) | Noncanonical literals, accidental edits outside formulas and changes to compiled tokens |
+| Registration | [test_proof_surface.py](../tests/test_proof_surface.py) and the [database audit](#audit-the-proof-labels) | Registry overlap, unresolved references and missing proofs |
+| Binder, axiom or syntax | [test_predicate_sorts.py](../tests/test_predicate_sorts.py) | Invalid sorts, changes in mandatory hypothesis order, formula drift and missing `$d` pairs |
+| Downstream use of `$f` | [check_mmverify.sh](../tools/check_mmverify.sh) after a fresh level 1 build | Duplicate or expired hypotheses and missing binder types |
+| Documentation and catalogue | Run the examples, follow source links and [check the generator](#refresh-the-catalogue) | Broken examples, incorrect anchors and stale rows |
 
-- `metamath-prelude` owns only the foundation frame and stable base tokens.
-- `logic.propositional.hilbert` owns propositional connectives, Hilbert proof
-  constructors, and alternative propositional axiomatization derivations.
-- `logic.predicate.hilbert` owns `setvar`, quantifiers, equality and membership
-  predicates, not-free reasoning, substitution, and predicate axiom schemes.
-- Set-theory packages may depend on predicate syntax and theorems, but predicate
-  migration must not depend on ZF-specific axioms.
-- Alternative axiomatizations start as derivability results inside the current
-  Hilbert packages. Do not create independent proof kernels until there is a
-  concrete need for separately runnable systems.
-
-## Registry Guardrails
-
-- Proof constructors have one owning module. Propositional `lemmas.py`
-  re-exports its category constructors; predicate constructors live directly
-  in predicate `lemmas.py`.
-- Each package exposes its single authoritative aggregate from `theorems.py`:
-  - `SETMM_TO_HILBERT_LEMMAS`
-  - `SETMM_TO_PREDICATE_THEOREMS`
-- Registry keys must be exact set.mm labels.
-- A constructor registered under label `L` must produce proof name `L`.
-- Do not register a theorem until its constructor can be validated locally.
-- Registered entries must be emitted and covered by verification.
-- Registry aggregation order must be deterministic. Prefer explicit module maps
-  over `globals()` collection.
-- New predicate migrations are added to `MIGRATION_THEOREMS` beside their
-  implementations in predicate `lemmas.py`; predicate `theorems.py` keeps the
-  frozen legacy bucket and aggregates that local map with duplicate detection.
-
-## Build and Emission Guardrails
-
-- Skeleton modules may import cleanly and expose empty registries, but they must
-  not change `build(ctx)` behavior.
-- A module may be connected to `build(ctx)` only after:
-  - its syntax constructors lower to the intended token sequence,
-  - its direct dependencies are emitted or dependency-provided,
-  - unresolved references fail fast during build.
-- Keep registry size and total emitted proof surface distinct; emitted support
-  proofs make the latter larger.
-
-## Predicate-Specific Guardrails
-
-- `wal`, `cv`, and `wceq` are predicate/equality-owned even though set.mm
-  introduces them before the main predicate section.
-- Predicate syntax distinguishes `setvar`, `class`, and `wff`. Check both
-  constructor input sorts and emitted `$f` hypotheses. A binder requires a
-  declared set variable. Keep the invalid substitutions in
-  [the regression tests](../tests/test_predicate_sorts.py).
-- `$d` side conditions must be represented before migrating proofs that rely on
-  distinct-variable constraints.
-- `df-tru` may use a short-term propositional abstraction for `T.`, but the
-  faithful bridge to `wal`, `cv`, and `wceq` must remain documented.
-- `e.` is predicate syntax; ZF set theory gives it mathematical content later.
-
-## Verification Gates
-
-Run the smallest useful gate for the change, and document anything skipped.
-
-For documentation-only changes:
+For example, run the two most relevant tests after changing a predicate
+formula, then rebuild the database.
 
 ```bash
-uv run --no-sync ruff check docs/MODULE_PLAN.md docs/PROPOSITIONAL_HILBERT_MODULES.md docs/PREDICATE_HILBERT_MODULES.md docs/ENGINEERING_GUARDRAILS.md
+uv run --frozen python -m pytest tests/test_predicate_sorts.py tests/test_notation.py
+uv run --frozen skfd verify --level 1 metamath-logic
+bash tools/check_mmverify.sh
 ```
 
-For internal-structure or import-only Python changes:
+## Audit the proof labels
+
+The driver's coverage line compares declared labels with emitted labels.
+A matching `$a` can satisfy a label lookup even when a theorem should have a
+proof. After the locked build, run this from the repository root to compare
+the actual `$p` statements with both registries.
 
 ```bash
-python3 -m compileall -q src/logic/propositional src/logic/predicate
-uv run --no-sync ruff check src/logic/propositional src/logic/predicate docs
-uv run --no-sync python -c 'from logic.propositional.hilbert import axiomatizations'
-uv run --no-sync python -c 'from logic.predicate.hilbert import PredicateSystem'
+uv run --frozen python - <<'PY'
+from pathlib import Path
+from skfd.verifier import mmverify
+from logic.predicate.hilbert.theorems import SETMM_TO_PREDICATE_THEOREMS
+from logic.propositional.hilbert.theorems import SETMM_TO_HILBERT_LEMMAS
+
+mmverify.verbosity = 0
+db = mmverify.MM()
+with Path("target/metamath-logic_full.mm").open(encoding="ascii") as stream:
+    db.read(mmverify.toks(stream))
+
+registered = SETMM_TO_HILBERT_LEMMAS.keys() | SETMM_TO_PREDICATE_THEOREMS.keys()
+proved = {label for label, (kind, _) in db.labels.items() if kind == "$p"}
+assert not registered - proved, sorted(registered - proved)
+assert proved - registered == {"idi", "a1ii", "weq"}, sorted(proved - registered)
+print(len(registered), "registered,", len(proved), "proved")
+PY
 ```
 
-For theorem registry changes:
+The current result is `2681 registered, 2684 proved`. The
+[module map](MODULE_PLAN.md#reading-the-counts) explains the counts.
+For changes to notation or internal representation, save both
+`target/metamath-logic_full.mm` and `target/metamath-logic_full.names.json`
+from the base revision and compare them byte for byte after rebuilding.
+When a frame intentionally changes, check each affected consumer.
+
+## Why the scope check is separate
+
+The locked verifier in ProofScaffold 0.0.10 can accept some uses of
+inactive or duplicate floating hypotheses. [The replay script](../tools/check_mmverify.sh)
+keeps the build artifact and selects [revision `6804843`](https://github.com/epistemic-frontier/proof-scaffold/commit/6804843c100f7609259e856f8e41880820cde61b)
+for one `uv` invocation. It reruns the ordinary tests and
+[four consumer cases](../tests/check_mmverify.py). One uses a new binder
+and the ambient `wph`. The others must fail for a duplicate `$f`, a missing
+binder type and a reference to an inactive hypothesis.
+
+ProofScaffold [v0.0.16](https://github.com/epistemic-frontier/proof-scaffold/tree/v0.0.16)
+also includes those scope checks. The package dependency and the temporary
+override are pinned independently. Use Python 3.12 to match the
+[CI job](../.github/workflows/ci.yml) that runs the replay.
+
+## Refresh the catalogue
+
+[The generator](../tools/generate_lemma_catalogue.py) resolves source links
+from the registered functions and audits `prove_*` definitions. Duplicate
+constructor names, unregistered functions and missing definitions cause
+generation to fail. Run it when preparing a release or updating the index.
 
 ```bash
-uv run --no-sync ruff check .
-uv run --no-sync mypy .
-uv run --no-sync python -m pytest
-uv run --no-sync skfd verify --level 1 metamath-logic
+uv run --frozen python tools/generate_lemma_catalogue.py
+uv run --frozen python tools/generate_lemma_catalogue.py --check
 ```
 
-Routine theorem migrations do not edit `LEMMA_CATALOGUE.md`; it is a derived
-release artifact. Before a release, regenerate it once with
-`uv run --no-sync python tools/generate_lemma_catalogue.py` and validate the
-checked-in result with the same command plus `--check`.
-
-The current gate reports 2,681 declared proofs, 5,341 emitted labels and 0
-missing declarations. Confirm proof status by checking the actual `$p`
-statements. A matching axiom label alone also satisfies the driver's label check.
-
-## Counting and Roadmap Guardrails
-
-- When adding a new migration slice, record:
-  - set.mm line range,
-  - `$p` target count,
-  - `$a` target count,
-  - target module,
-  - current blocker.
-- Update `MODULE_PLAN.md` whenever the migration status, target module, or
-  priority changes.
-- Update the relevant module map when ownership boundaries move.
-- Regenerate `LEMMA_CATALOGUE.md` once during release preparation after all
-  Hilbert registry and lowering-filter changes have landed.
-
-## Definition of Done
-
-A migrated slice is done only when:
-
-- syntax and theorem labels align with set.mm or documented aliases,
-- constructors validate against the local proof registry,
-- emitted artifacts verify with the configured Metamath verifier,
-- dependency closure is explicit,
-- module ownership is documented,
-- roadmap counts and status are updated,
-- tests cover the new public surface or the residual risk is stated.
+Review and commit the generated [catalogue](../LEMMA_CATALOGUE.md). The
+[ordinary test](../tests/test_catalogue_sync.py) allows new proofs to wait
+for the next refresh, but checks the existing rows against current labels.
+The [release workflow](../.github/workflows/release.yml) requires an exact
+match with `--check`. Generation reads Python sources and registries. Use the
+[database audit](#audit-the-proof-labels) to establish actual proof coverage.

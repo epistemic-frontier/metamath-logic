@@ -25,7 +25,7 @@ def test_lemma_catalogue_contains_only_current_registry_entries() -> None:
         | set(SETMM_TO_HILBERT_RULES)
         | set(SETMM_TO_HILBERT_LEMMAS)
         | set(SETMM_TO_PREDICATE_THEOREMS)
-        | {"wo", "wtru", "wfal", "idi", "a1ii"}
+        | {"wo", "wtru", "wfal", "idi", "a1ii", "weq"}
     )
     # The catalogue is a release artifact, not part of each proof transaction.
     # During parallel migration it may lag the live registries, but every row it

@@ -61,18 +61,14 @@ When a frame intentionally changes, check each affected consumer.
 
 ## Why the scope check is separate
 
-The locked verifier in ProofScaffold 0.0.10 can accept some uses of
-inactive or duplicate floating hypotheses. [The replay script](../tools/check_mmverify.sh)
-keeps the build artifact and selects [revision `6804843`](https://github.com/epistemic-frontier/proof-scaffold/commit/6804843c100f7609259e856f8e41880820cde61b)
-for one `uv` invocation. It reruns the ordinary tests and
+ProofScaffold 0.1.0 checks active hypotheses in ordinary and compressed
+proofs. [The replay script](../tools/check_mmverify.sh) uses the same
+dependency lock as the main build. It reruns the ordinary tests and
 [four consumer cases](../tests/check_mmverify.py). One uses a new binder
 and the ambient `wph`. The others must fail for a duplicate `$f`, a missing
 binder type and a reference to an inactive hypothesis.
 
-ProofScaffold [v0.0.16](https://github.com/epistemic-frontier/proof-scaffold/tree/v0.0.16)
-also includes those scope checks. The package dependency and the temporary
-override are pinned independently. Use Python 3.12 to match the
-[CI job](../.github/workflows/ci.yml) that runs the replay.
+Run the replay with Python 3.12 to match [CI](../.github/workflows/ci.yml).
 
 ## Refresh the catalogue
 

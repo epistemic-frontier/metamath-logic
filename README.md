@@ -16,10 +16,8 @@ project, run `uv add metamath-logic`. The Python import is `logic`.
 
 **Working from source.** The changes to binder types, predicate axioms and
 notation described here landed **after** [v0.0.7](https://github.com/epistemic-frontier/metamath-logic/tree/v0.0.7).
-The [package metadata](pyproject.toml) still reports `0.0.7`.
-To use the updated code, run the following commands from the root of a
-[source checkout](https://github.com/epistemic-frontier/metamath-logic).
-The lock uses `proof-scaffold==0.0.10` and `metamath-prelude==0.0.5`.
+Version `0.0.8` requires Python 3.11 or newer, `proof-scaffold==0.1.0` and
+`metamath-prelude==0.0.8`. Run these commands from the source checkout.
 
 ```bash
 uv sync --locked --dev --python 3.12
@@ -68,9 +66,8 @@ The level 1 command builds `target/metamath-logic_full.mm` and checks it with
 `mmverify`. Its companion `target/metamath-logic_full.names.json` records name
 mappings. To verify a proof change after setup, rerun the level 1 command.
 
-The final script needs that freshly built database. It temporarily selects a
-[scope-aware ProofScaffold revision](https://github.com/epistemic-frontier/proof-scaffold/commit/6804843c100f7609259e856f8e41880820cde61b)
-to exercise downstream uses of floating hypotheses. The lock stays unchanged.
+The final script checks the freshly built database against four downstream
+floating-hypothesis cases with the same locked verifier.
 [CI](.github/workflows/ci.yml) runs the main checks on Python 3.11–3.14 and
 this extra check on 3.12.
 

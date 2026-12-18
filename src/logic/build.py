@@ -905,6 +905,7 @@ def build(ctx: BuildContextV2) -> None:
         "df-eu",
         "df-sb",
         *sorted(constructed.keys()),
+        *sorted(predicate_constructed.keys()),
     ]
     mm.export(
         # Downstream units share typecodes and syntax. They declare their
